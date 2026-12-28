@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 3,
+  "packId": "demo",
+  "packVersion": 1,
+  "title": "サンプル・登録不可",
+  "createdAt": "2026-12-29T00:00:00Z",
+  "sample": true,
+  "cards": [
+    {
+      "cardId": "demo0",
+      "subject": "science",
+      "category": "物理",
+      "questionType": "flashcard",
+      "prompt": "動作確認用の架空問題 0",
+      "answer": "A",
+      "explanation": "テスト用の記号です。",
+      "priority": 3,
+      "knowledgeKey": "example0",
+      "verificationStatus": "verified"
+    },
+    {
+      "cardId": "demo1",
+      "subject": "japanese",
+      "category": "漢字の書き",
+      "questionType": "writing",
+      "prompt": "動作確認用の架空問題 1",
+      "answer": "A",
+      "explanation": "テスト用の記号です。",
+      "priority": 3,
+      "knowledgeKey": "example1",
+      "verificationStatus": "verified"
+    },
+    {
+      "cardId": "demo2",
+      "subject": "math",
+      "category": "単位換算",
+      "questionType": "shortAnswer",
+      "prompt": "動作確認用の架空問題 2",
+      "answer": "A",
+      "explanation": "テスト用の記号です。",
+      "priority": 3,
+      "knowledgeKey": "example2",
+      "verificationStatus": "verified",
+      "acceptedAnswers": [
+        "A",
+        "a"
+      ]
+    },
+    {
+      "cardId": "demo3",
+      "subject": "science",
+      "category": "地学",
+      "questionType": "multipleChoice",
+      "prompt": "動作確認用の架空問題 3",
+      "answer": "A",
+      "explanation": "テスト用の記号です。",
+      "priority": 3,
+      "knowledgeKey": "example3",
+      "verificationStatus": "verified",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    }
+  ],
+  "focusIds": [
+    "demo0",
+    "demo1",
+    "demo2",
+    "demo3"
+  ]
+}
