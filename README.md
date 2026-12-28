@@ -1,27 +1,25 @@
-# Science Sprint — Web v1.0
+# Science Sprint — Web v2.0.0
+理科の暗記・復習に集中するためのオフライン優先PWA。追加料金やXcodeは不要。既存 v1.0 の学習データキー（science-sprint-web-v1）を保持しています。
 
-iPad / iPhone / Mac Safari 向けの静的PWA。Xcode、サーバー、APIキー、7日ごとの署名は不要です。
+## GitHub Pages
+同じリポジトリの main ブランチ直下へ index.html と sw.js を含む公開ファイルをアップロードし、コミットしてください。既存の画像とマニフェストを保持します。Pages の URL は変更しません。index.html 内に JavaScript、CSS、60問のカード本体が同梱されるため、app.js の有無に依存しません。app.js/style.css/cards.json は編集用ソースとしても同梱しています。編集後は index.html 内にも反映してください。
 
-## GitHub Pagesで公開する
-1. ZIPを解凍。GitHubで新規リポジトリ science-sprint を作成（GitHub Freeの場合は原則Public）。
-2. Add file → Upload files で、解凍フォルダ**の中身**をすべてアップロード（index.html と sw.js がリポジトリの最上位になるようにする）。Commit changes。
-3. Settings → Pages → Build and deployment → Source: Deploy from a branch → main / (root) → Save。
-4. Pages画面に表示されるHTTPSのURLを開く。
-5. iPadのSafariで同URLを開き、オフライン準備完了の表示を待つ。共有 → ホーム画面に追加（Webアプリとして開く選択があれば有効）。
-6. ホーム画面のアイコンから起動し、オンラインで初回キャッシュを確認。その後機内モードで起動、回答、完全終了・再開、履歴確認をテスト。
+初回オンライン起動、設定でオフライン準備完了、iPad Safari の共有→ホーム画面に追加。学習記録を維持するため、サイトデータやホーム画面アプリを削除しないでください。更新はアプリをオンラインで開き、閉じて再度開くと反映されることがあります。バージョンは下部フッターまたはページソースで確認できます。
 
-公式: https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site
-https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+## 学習
+- 60問、4分野、4択・自力想起、選択直後に自動記録、確信度、誤答再挑戦
+- 1/3/7/14日間隔の簡易復習、今日の目標5/10/15/20問、連続日数、XP、レベル
+- 3分チャレンジ、途中セッション再開、分野別分析、入試日
+- JSONのバックアップ・復元、問題パック追加、重複拒否
+- オリジナル六角形ロゴの回転演出（スキップ可能）、ダークモード、モーション軽減、外部キーボード、対応端末の問題読み上げ
 
-## 機能
-60問（旧Swift版から移行、内部DB ID/個別優先フラグ除外）、4択・カード、自信度、誤答再出題、初回と再挑戦区別、1/3/7/14日復習間隔（暫定）、弱点、タイムチャレンジ、XP、レベル、連続学習、分野別正答率、入試日、端末内自動保存、途中再開、JSONバックアップ/復元、追加問題パック、元画像を利用した疑似3Dロゴ回転、ダークモード、モーション軽減設定。
-Swift版の学習履歴は移行していません。
-学習データはlocalStorage。端末・Safariプロファイル・サイトURLごとに独立し、サイトデータ削除、容量不足、OSによる削除等による消失があり得ます。定期的にJSONバックアップを保管してください。別端末へは手動で移行できます。複数タブで同時に学習しないでください。
+## データ
+学習記録はローカル保存。オンラインになっても個人データをGitHub等へ転送しません。同期用の認証済みバックエンドと競合解決が未接続のため、端末間の自動同期は未実装です。DE-FORCE からの追加は問題パックJSONで受け付けます。各カードの id, category, topic, prompt, answer, explanation, options（正解を1つ含む4選択肢）が必須。既存cards.jsonと同様の形式。正確性確認後に取り込むこと。公開リポジトリに個人の学習ログ、バックアップ、原本、APIキー、DB情報を置かないこと。
 
-## 更新・教材追加
-設定 → 問題パックJSONを追加。cards.jsonと同じ配列形式で、既存IDと重複しない新規カードのみ追加できます。各カードは id, category（物理/化学/生物/地学）, topic, prompt, answer, explanation, options（正解1つの4択）を持ちます。正答・解説の講師レビューをしてから取り込むこと。
-公開教材を更新する場合は cards.json を更新し、sw.js の CACHE 名を新しいバージョンに変更して一緒にコミット。旧タブをすべて閉じて開き直すことで更新が反映されます。アプリのサイトを削除しないでください。
+端末保存はOSのストレージ制限・サイトデータ削除等によって失われる可能性があります。定期的にJSONをエクスポートしてください。複数タブの並行学習は避けてください。読み上げのオフライン動作は端末の音声エンジン依存です。Apple純正ウィジェット・Live Activities・Dynamic Island・Handoff・ネイティブ認証などはPWAでは同等に実装できないため、ネイティブ版要件として維持します。
 
-## 公開時の注意
-GitHub Pages は公開サイトです。個人の学習ログ・バックアップ、塾の原本、正式DBのID、トークン、APIキーをアップロードしないでください。一般知識カードの独立講師レビューは未実施です。
-DE-FORCE自動同期、Google認証、サーバーへの学習記録送信は実装していません。オンライン時の再接続では公開アプリ更新を確認するだけです。Apple純正ウィジェット、Dynamic Island、Handoff、Siriネイティブ連携などはPWAでは同等の実装ができないため未実装。音声/手書き/AR/実験シミュレーションも未実装。ネイティブ版の採用要件は維持。
+## 開発テスト
+node tests/regression.cjs
+node tests/sw-regression.cjs
+
+テストはNodeのVMによるDOM/ストレージ/キャッシュ代替環境です。本番Safari、実際のService Worker、iPad/iPhoneのホーム画面アプリ、機内モードの検証とは異なります。
