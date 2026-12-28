@@ -104,6 +104,7 @@ assert ev('state.attempts.length')==1
 click('pause')
 assert '復元' in put(old,'import')
 assert ev('state')==dict(old,version=3)
+assert ev('dueAt(state.attempts[0].cardId)===state.attempts[0].at+DAY')
 print('Migration, pending answer, offline reboot and old restore OK')
 assert 'サンプル' in put(sample)
 assert ev('cards.length')==60
@@ -120,6 +121,7 @@ for bad in [dict(sample,cards=sample['cards']*2),dict(sample,cards=[{}]),dict(sa
 assert '登録' in put(dict(sample,packVersion=2))
 legacy=dict(ev('base[0]'),id='legacy')
 assert '登録' in put([legacy])
+assert '登録' in put(dict(title='legacy',cards=[legacy]))
 assert ev('cards.length')==65
 print('Pack compatibility, replay, invalid content, revision OK')
 click('nav:home')
@@ -145,7 +147,7 @@ assert t.input_value('#short')=='a'
 click('submit')
 assert ev("state.attempts.at(-1).correct")
 click('next')
-ev("""()=>{const button=document.querySelector('[data-act="answer:0"]');button.click();button.click()}""")
+ev("""()=>{const button=document.querySelectorAll('.option')[state.session.order.indexOf('A')];button.click();button.click()}""")
 reopen()
 assert ev('state.attempts.length')==5
 click('resume')
@@ -155,6 +157,7 @@ click('flip')
 click('rate:2')
 assert ev('state.attempts.at(-1).stage')==0
 click('next')
+t.locator('main [data-act="nav:home"]').click()
 click('nav:analysis')
 click('nav:settings')
 with t.expect_download() as dl:
@@ -204,12 +207,21 @@ for pin in sample['focusIds']:
     click('tab:'+sub)
     t.locator('[data-pin="'+pin+'"]').uncheck()
 assert ev('pinned().length')==0
+assert t.locator('[data-act="start:focus"]').is_disabled()
 click('tab:science')
 t.locator('[data-pin="SPR-PHY-01"]').check()
 click('start:focus')
 assert ev("state.session.queue.length===1&&state.session.queue[0].id==='SPR-PHY-01'")
+assert ev("state.session.mode==='flash'")
+click('flip')
+click('pause')
+click('start:focus')
+click('flip')
+click('rate:2')
+assert ev("state.attempts.at(-1).priorReveal&&!state.attempts.at(-1).independent")
 if t.locator('[data-act="speak"]').count():
     click('speak')
+    print('Speech action invoked. Voice output not asserted')
 click('pause')
 for mode in ['flash','challenge']:
     click('start:'+mode)
@@ -221,6 +233,13 @@ for cat in ['化学','物理','生物','地学']:
         click('start:'+mode)
         assert ev("state.session.queue.every(q=>lookup(q.id).category===category)")
         click('pause')
+for option in range(4):
+    click('cat:物理')
+    click('start:catquiz')
+    click('answer:'+str(option))
+    assert ev('state.session.selected===state.session.order['+str(option)+']')
+    click('rate:'+str(option%3))
+    click('pause')
 click('tab:japanese')
 click('cat:ことわざ')
 assert '未収録' in t.inner_text('#main')
@@ -241,6 +260,7 @@ assert ev("""()=>{
 }""")
 ev("()=>{Storage.prototype.setItem=()=>{throw Error('full')}}")
 click('start:daily')
+assert '保存に失敗' in t.inner_text('[role=alert]')
 assert not ev('storageOK')
 assert ev('localStorage.getItem(OLD)')==oldraw
 assert not errors,errors
@@ -279,6 +299,49 @@ assert ev("state.attempts.at(-1).status==='思い出せなかった'")
 reopen()
 assert ev('state.attempts.length===1')
 assert not errors,errors
+# Confirm the actual input route distinguishes visually similar characters.
+jp=dict(sample['cards'][2],cardId='glyph',subject='japanese',category='語彙',
+        knowledgeKey='glyph',answer='土',acceptedAnswers=['土'])
+fixture=dict(sample,packId='glyph',cards=[jp],focusIds=['glyph'])
+assert '登録' in put(fixture)
+click('nav:home')
+click('start:focus')
+t.fill('#short','士')
+click('submit')
+assert ev("!state.attempts.at(-1).correct && state.attempts.at(-1).answer==='士'")
+click('next')
+t.fill('#short','土')
+click('submit')
+assert ev("state.attempts.at(-1).correct && !state.attempts.at(-1).independent")
+click('next')
+t.locator('main [data-act="nav:review"]').click()
+assert ev("page==='review'")
+click('nav:home')
+# Check force-free failed imports, due date clipping, and broken backup rejection.
+before=ev('state')
+assert '復元しました' not in put(dict(before,attempts=before['attempts']*2),'import')
+assert ev('state')==before
+assert ev("""()=>{
+ const a={cardId:'calendar',mode:'flash',at:Date.now(),rating:2,retry:false};
+ state.attempts.push(a);schedule(a);
+ const b={...a,at:offset(a.at,1)};
+ state.attempts.push(b);
+ const exam=offset(a.at,2);
+ state.exam=day(exam).split('-').map(v=>v.padStart(2,'0')).join('-');
+ schedule(b);
+ const ok=b.due===exam&&b.status==='別日に再現できた';
+ const c={...b,at:offset(b.at,1),rating:0};
+ state.attempts.push(c);schedule(c);
+ const relapse=c.stage===0&&c.due===midnight(c.at)&&c.tomorrow===offset(c.at,1);
+ state.exam='';state.attempts.splice(-3);return ok&&relapse
+}""")
+assert ev('''()=>{
+ const xs=cards.slice(0,7);
+ state.focus=xs.map(c=>c.id).concat('missing');
+ start('focus');
+ return state.session.queue.length===5&&state.session.queue.every(q=>xs.some(c=>c.id===q.id))
+}''')
+print('Glyph contrast, exam boundary, relapse and backup rejection OK')
 print('Actual rollback, clean install, mobile offline restart OK')
 browser.close()
 p.stop()
