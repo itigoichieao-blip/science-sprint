@@ -1,9 +1,9 @@
 'use strict';
-const CACHE = 'science-sprint-v3.1.1';
+const CACHE = 'science-sprint-v4.0.0';
 const CORE = ['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./launch.jpg'];
 const indexURL = () => new URL('./index.html', self.registration.scope).href;
 const expected = {
-  "index.html": "b9c97f2ed89ec8543dd57890fe4814061eb73221ccce090d2c9aa3bec6f299c6",
+  "index.html": "0f43c41818713fa0eee3e230b3cb7ca1351924bc33df24ce3854cf245bdca04d",
   "manifest.webmanifest": "75ccff3393f6141096820e61a5fed796fb78ed479f05bad515d7b1528658774a",
   "icon-192.png": "e8e54585df4c7ce2e82e93412f248f5a994b48cba806459f32b545087e5d7255",
   "icon-512.png": "91491042639cbec18d21e9084c7687df6644f2e34db38bb664ed02d1da6d5b2a",
