@@ -146,6 +146,22 @@
               "pattern": "^[a-zA-Z0-9_-]{1,80}$"
             },
             "uniqueItems": true
+          },
+          "learningRole": {
+            "enum": [
+              "why",
+              "approach",
+              "transfer"
+            ]
+          },
+          "visual": {
+            "enum": [
+              "count",
+              "train",
+              "salt",
+              "honorific",
+              "moon"
+            ]
           }
         },
         "oneOf": [
@@ -240,6 +256,35 @@
                 "required": [
                   "acceptedAnswers"
                 ]
+              }
+            }
+          },
+          {
+            "if": {
+              "anyOf": [
+                {
+                  "required": [
+                    "learningRole"
+                  ]
+                },
+                {
+                  "required": [
+                    "visual"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "required": [
+                "learningRole",
+                "visual",
+                "relatedCardIds"
+              ],
+              "properties": {
+                "relatedCardIds": {
+                  "minItems": 1,
+                  "maxItems": 1
+                }
               }
             }
           }
