@@ -35,9 +35,11 @@
 #updateNote:empty{display:none}
 
 .deep{margin:16px 0;min-width:0}.flash.revealed:disabled{opacity:1}.deep summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:bold}.concept{border-top:1px solid var(--line);padding-top:12px}.concept-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}.concept-grid span{padding:8px;background:var(--pale);border-radius:8px;font-size:14px}.concept-grid small{display:block;color:var(--sub)}.diagram{padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#163c50}.diagram svg{width:100%;height:auto;max-height:210px;display:block}.deep #visualStep{white-space:nowrap;flex-shrink:0}.deep #deepVisual .row button{flex:1;width:auto;min-width:0}.diagram p{font-size:14px;margin:8px 0 0}.numberline,.direction{display:flex;align-items:center;justify-content:space-around;gap:3px;padding:12px 0}.numberline span{display:flex;align-items:center;gap:5px}.numberline b,.direction b{background:#e1f3f4;border:1px solid #7ebac0;padding:8px;border-radius:8px}.mixbar{display:flex;overflow:hidden;border-radius:8px;height:35px;border:1px solid #50869b;margin:12px 0}
-</style><meta name="science-sprint-release" content="science-sprint-release-4.0.0"><title>Science Sprint</title></head>
+.blind-panel{margin-top:16px}.blind-count{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}.blind-count span{padding:10px;border:1px solid var(--line);border-radius:12px;font-size:12px;color:var(--sub)}.blind-count b{display:block;font-size:17px;color:var(--ink)}.insight summary{font-weight:700;cursor:pointer;padding:8px 0}.insight details details{margin-top:10px}.relation-diagram{padding:10px;border:1px solid var(--line);border-radius:14px;display:grid;gap:10px;margin:12px 0;overflow-wrap:anywhere}.relation-line{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px}.relation-node{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:7px 9px;max-width:100%;font-size:14px;line-height:1.5;text-align:center}.relation-arrow{font-weight:800;color:var(--ink);font-size:18px}.blind-panel .primary{min-height:48px}
+
+</style><meta name="science-sprint-release" content="science-sprint-release-4.1.0"><title>Science Sprint</title></head>
 <body><div id="launch" hidden aria-label="Science Sprint 起動中"><div class="launch-core"><div class="orbit"></div><div class="hex3d"><div class="hex face"></div><div class="hex back"></div><div class="hex edge"></div></div><div class="pulse"></div></div><h1>Science <em>Sprint.</em></h1><p>知る、その先へ。</p><div class="loadline"></div><button id="skip" class="plain">スキップ</button></div>
-<div class="shell"><aside id="sidebar"><div class="brand"><img src="./icon-192.png" alt=""><div>Science <em>Sprint.</em><small>理科・国語・算数</small></div></div><nav id="nav" aria-label="メインナビゲーション"></nav><div class="sidefoot"><span class="dot"></span> <span id="offlineDesktop">オフライン準備中</span><small>データはこの端末に保存</small></div></aside><div class="workspace"><header><div class="mobilebrand"><img src="./icon-192.png" alt="">Science <em>Sprint.</em></div><div id="topStats"></div></header><main id="main" tabindex="-1"><div class="panel stack"><h2>学習を準備しています</h2><p>画面が切り替わらない場合は再読み込みしてください。保存データは削除しないでください。</p><button class="primary" onclick="location.reload()">再読み込み</button><noscript>JavaScriptを有効にしてください。</noscript></div></main><footer>Science Sprint · Web v4.0.0</footer></div></div><div id="toast" role="status" aria-live="polite"></div><input type="file" id="file" hidden><script>
+<div class="shell"><aside id="sidebar"><div class="brand"><img src="./icon-192.png" alt=""><div>Science <em>Sprint.</em><small>理科・国語・算数</small></div></div><nav id="nav" aria-label="メインナビゲーション"></nav><div class="sidefoot"><span class="dot"></span> <span id="offlineDesktop">オフライン準備中</span><small>データはこの端末に保存</small></div></aside><div class="workspace"><header><div class="mobilebrand"><img src="./icon-192.png" alt="">Science <em>Sprint.</em></div><div id="topStats"></div></header><main id="main" tabindex="-1"><div class="panel stack"><h2>学習を準備しています</h2><p>画面が切り替わらない場合は再読み込みしてください。保存データは削除しないでください。</p><button class="primary" onclick="location.reload()">再読み込み</button><noscript>JavaScriptを有効にしてください。</noscript></div></main><footer>Science Sprint · Web v4.1.0</footer></div></div><div id="toast" role="status" aria-live="polite"></div><input type="file" id="file" hidden><script>
 (function(){const l=document.getElementById('launch'), b=document.getElementById('skip');let t;
  function hide(){clearTimeout(t);l.classList.remove('launch-active');l.classList.add('gone');l.hidden=true;}
  function show(){clearTimeout(t);l.hidden=false;l.classList.remove('gone','launch-active');void l.offsetHeight;l.classList.add('launch-active');t=setTimeout(hide,window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?120:2600);}
@@ -55,7 +57,7 @@ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fresh=()=>({version:3,attempts:[],custom:[],session:null,exam:'',sound:false});
 let state=fresh(), base=[], cards=[], page='home', category='', cacheReady=false, storageOK=true, importMode='backup', noticeTimer, result=null, timer=null;
 let loadError='';
-const RELEASE='4.0.0', CACHE='science-sprint-v4.0.0';
+const RELEASE='4.1.0', CACHE='science-sprint-v4.1.0';
 let swRegistration=null;
 const subjects={science:'理科',japanese:'国語',math:'算数'};
 const groups={science:CATS,japanese:['漢字の読み','漢字の書き','語彙','同音異義語','対義語、類義語','四字熟語','慣用句','ことわざ'],math:['公式','公式の成立条件','単位換算','頻出数値','その他の短時間暗記事項']};
@@ -68,8 +70,145 @@ const idOK=x=>typeof x==='string'&&/^[a-zA-Z0-9_-]{1,80}$/.test(x);
 const str=x=>typeof x==='string'&&x.trim().length>0&&x.length<1000;
 const list=(a,test)=>Array.isArray(a)&&a.every(test)&&unique(a).length===a.length;
 const version=n=>Number.isSafeInteger(n)&&n>0;
+const builtinInsights=[{"cardId":"SPR-PHY-01","cue":"物体の重さでなく排水の重さを見る","diagram":"水中の物体→押しのけた水→その重さ分の浮力","transferPrompt":"水を20g押しのける物体の浮力は何g重？","transferAnswer":"20g重"},{"cardId":"SPR-PHY-02","cue":"完全に沈んだ体積と液体の密度が一定か見る","diagram":"浅い位置：排水50cm³↔深い位置：排水50cm³＝浮力は同じ","transferPrompt":"同じ体積を沈めたまま水より密度が大きい液体に替えると浮力は？","transferAnswer":"大きくなる"},{"cardId":"SPR-PHY-03","cue":"自然長を引いた伸びだけを比例で扱う","diagram":"荷重1倍→伸び1倍↔荷重2倍→伸び2倍","transferPrompt":"比例範囲で50gで3cm伸びるばね。150gなら何cm伸びる？","transferAnswer":"9cm"},{"cardId":"SPR-PHY-04","cue":"荷重0の全長を確認する","diagram":"自然長＋伸び＝全長","transferPrompt":"自然長8cm、伸び3cmなら全長は？","transferAnswer":"11cm"},{"cardId":"SPR-PHY-05","cue":"支点から力の作用線までの垂直距離を見る","diagram":"左：20g重×6cm＝右：30g重×4cm","transferPrompt":"左10g重が支点から12cmの位置。右6cmでつり合う力は？","transferAnswer":"20g重"},{"cardId":"SPR-PHY-06","cue":"頂点と対辺の中点を結ぶ線を探す","diagram":"頂点A→辺BCの中点；頂点B→辺CAの中点；交点＝重心","transferPrompt":"均一な三角形で1本の中線上の重心は、頂点から中点までの何分の何？","transferAnswer":"3分の2"},{"cardId":"SPR-PHY-07","cue":"滑車が固定されているかを区別する","diagram":"重り↑↔手で引く向き↓；糸の張力は同じ","transferPrompt":"摩擦のない定滑車で60g重を持ち上げる力は？","transferAnswer":"60g重"},{"cardId":"SPR-PHY-08","cue":"分岐点に出入りする電流を合計する","diagram":"流入300mA→枝100mA＋枝200mA","transferPrompt":"流入0.5A、片方の枝が0.2A。他方は？","transferAnswer":"0.3A"},{"cardId":"SPR-PHY-09","cue":"測りたい部分と同じ電流が流れる経路を見る","diagram":"電池→電流計→豆電球→電池","transferPrompt":"豆電球の電流を測るとき電流計を両端につなぐか、途中に入れるか？","transferAnswer":"途中に直列に入れる"},{"cardId":"SPR-PHY-10","cue":"測りたい部品の両端の電位差を見る","diagram":"部品の左端↔電圧計↔部品の右端（並列）","transferPrompt":"豆電球の両端の電圧を調べたい。計器は何で、接続は？","transferAnswer":"電圧計、並列"},{"cardId":"SPR-PHY-11","cue":"鏡面ではなく法線から角度を測る","diagram":"入射光30°↔法線↔反射光30°","transferPrompt":"入射光が鏡面と20°なら法線との反射角は何度？","transferAnswer":"70°"},{"cardId":"SPR-PHY-12","cue":"入射光が光軸に平行かを見る","diagram":"平行光→凸レンズ→焦点","transferPrompt":"平行な太陽光を凸レンズに通し、一点付近に集める。レンズからその点までの距離は？","transferAnswer":"焦点距離"},{"cardId":"SPR-PHY-13","cue":"温度上昇と状態変化を区別する","diagram":"加熱→沸騰中：液体→気体；温度ほぼ一定","transferPrompt":"水と氷が共存して融けているとき、標準気圧で温度はおよそ？","transferAnswer":"0℃"},{"cardId":"SPR-PHY-14","cue":"1秒当たりの振動回数と振れ幅を区別する","diagram":"振動数大→音高い↔振幅大→音大きい","transferPrompt":"振動数を同じにして振幅だけ大きくした。主に変わるのは？","transferAnswer":"音の大きさ"},{"cardId":"SPR-PHY-15","cue":"質量を体積で割り単位をつける","diagram":"質量40g÷体積20cm³＝密度2g/cm³","transferPrompt":"質量45g、体積15cm³の密度は？","transferAnswer":"3g/cm³"},{"cardId":"SPR-CHE-01","cue":"酸の質量と中和液の濃さをそろえる","diagram":"同質量の酸A→塩基10g↔酸B→塩基20g","transferPrompt":"同質量の酸を中和する同濃度の塩基がA15g、B30g。酸の濃さA:Bは？","transferAnswer":"1:2"},{"cardId":"SPR-CHE-02","cue":"指示薬の色を酸性・中性・アルカリ性で対比する","diagram":"酸性：黄↔中性付近：緑↔アルカリ性：青","transferPrompt":"BTBが黄色の水溶液は酸性かアルカリ性か？","transferAnswer":"酸性"},{"cardId":"SPR-CHE-03","cue":"色が中間であることを確認する","diagram":"黄（酸性）→緑（中性付近）→青（アルカリ性）","transferPrompt":"酸性の液を中性付近になるまで中和したときBTBの色は？","transferAnswer":"緑色"},{"cardId":"SPR-CHE-04","cue":"溶けた溶質と溶媒の合計を分母にする","diagram":"溶質15g＋水85g＝溶液100g","transferPrompt":"15gの塩が85gの水に全て溶けたとき分母は何g？","transferAnswer":"100g"},{"cardId":"SPR-CHE-05","cue":"溶液の全質量を先に求める","diagram":"10g＋90g＝100g；10÷100×100＝10%","transferPrompt":"食塩20g、水180gの食塩水の濃度は？","transferAnswer":"10%"},{"cardId":"SPR-CHE-06","cue":"両方が反応できる成分量を比較する","diagram":"酸：不足↔塩基：余り→アルカリ性","transferPrompt":"同じ体積を混ぜ、塩基が過不足なく反応する量より多い場合、液性は？","transferAnswer":"アルカリ性"},{"cardId":"SPR-CHE-07","cue":"酸と塩基の組合せで生じる塩を区別する","diagram":"塩酸＋水酸化ナトリウム→塩化ナトリウム＋水","transferPrompt":"塩酸と水酸化ナトリウムの中和で食塩以外に生じる物質は？","transferAnswer":"水"},{"cardId":"SPR-CHE-08","cue":"白濁は気体そのものの色でなく生成物を見る","diagram":"二酸化炭素＋石灰水→炭酸カルシウムの粒→白濁","transferPrompt":"石灰水の白濁が示す典型的な気体は？","transferAnswer":"二酸化炭素"},{"cardId":"SPR-CHE-09","cue":"金属の種類と酸の組合せを見る","diagram":"亜鉛＋うすい塩酸→水素（気体）","transferPrompt":"亜鉛とうすい塩酸の反応を観察した。主に生じる気体の名称は？","transferAnswer":"水素"},{"cardId":"SPR-CHE-10","cue":"速さと最終生成量を分けて考える","diagram":"粒大：表面積小→遅い↔粉末：表面積大→速い；反応量同じ","transferPrompt":"同質量の亜鉛を粉末にして十分な同じ酸と反応させる。反応時間は一般に？","transferAnswer":"短くなる"},{"cardId":"SPR-CHE-11","cue":"余った物質でなく先に尽きる物質を見る","diagram":"A増加→反応増加→B使い切り→頭打ち","transferPrompt":"Bが使い切られた後、同条件で生成量をさらに増やすには何を増やす？","transferAnswer":"不足しているB"},{"cardId":"SPR-CHE-12","cue":"どちらの色の紙が何色に変わったか見る","diagram":"青リトマス→赤（酸性）↔赤リトマス→青（アルカリ性）","transferPrompt":"赤色リトマス紙を青に変える液性は？","transferAnswer":"アルカリ性"},{"cardId":"SPR-CHE-13","cue":"体積割合の大小を比べる","diagram":"空気およそ100：窒素78＋酸素21＋その他1","transferPrompt":"乾燥空気100Lに窒素はおよそ何L含まれる？","transferAnswer":"78L"},{"cardId":"SPR-CHE-14","cue":"燃える物質の元素と酸素が十分かを見る","diagram":"炭素→二酸化炭素；水素→水","transferPrompt":"炭素だけが十分な酸素で完全燃焼すると主に何ができる？","transferAnswer":"二酸化炭素"},{"cardId":"SPR-CHE-15","cue":"水と溶質の揮発性を区別する","diagram":"食塩水→水蒸気＋残る食塩","transferPrompt":"食塩水の水だけを蒸発させると、残る溶質の質量はどうなる？","transferAnswer":"変わらない"},{"cardId":"SPR-BIO-01","cue":"体表・呼吸・生活史で分類する","diagram":"ヤモリ：うろこ・肺→は虫類↔イモリ：幼生えら→両生類","transferPrompt":"ヤモリとトカゲはどちらも何類？","transferAnswer":"は虫類"},{"cardId":"SPR-BIO-02","cue":"幼生と成体の呼吸を区別する","diagram":"イモリ：幼生えら→成体肺・皮膚","transferPrompt":"カエルのように幼生期と成体で生活が変わるイモリは何類？","transferAnswer":"両生類"},{"cardId":"SPR-BIO-03","cue":"見た目だけでなく分類上の目を確認する","diagram":"カメムシ目：アブラムシ・セミ・カメムシ↔バッタ目：バッタ","transferPrompt":"セミとカメムシは同じ目か？","transferAnswer":"同じカメムシ目"},{"cardId":"SPR-BIO-04","cue":"発育零点を引き、負なら0とする","diagram":"日平均20℃−発育零点10℃＝有効10℃日","transferPrompt":"発育零点12℃、日平均9℃の日の有効温度は？","transferAnswer":"0℃"},{"cardId":"SPR-BIO-05","cue":"発芽と発芽後の成長条件を分ける","diagram":"水＋酸素＋適温→一般的な発芽","transferPrompt":"水も適温もあるが酸素がない。一般的な発芽は可能か？","transferAnswer":"発芽しにくい"},{"cardId":"SPR-BIO-06","cue":"光合成の材料と生成物を分ける","diagram":"水＋二酸化炭素＋光→有機物＋酸素","transferPrompt":"光合成で放出される主な気体は？","transferAnswer":"酸素"},{"cardId":"SPR-BIO-07","cue":"光合成の有無と呼吸の有無を別々に見る","diagram":"昼：光合成＋呼吸↔夜：呼吸","transferPrompt":"暗い部屋の植物は通常光合成と呼吸のどちらを続ける？","transferAnswer":"呼吸"},{"cardId":"SPR-BIO-08","cue":"葉が水と空気のどちらに接するか見る","diagram":"空気↑：気孔（表）／水↓：葉の裏","transferPrompt":"浮葉植物で主な気孔が表にある利点は？","transferAnswer":"空気と気体交換しやすい"},{"cardId":"SPR-BIO-09","cue":"筋肉のエネルギー需要から運搬機能を考える","diagram":"運動→酸素需要増・CO₂排出増→呼吸・脈拍増","transferPrompt":"運動で脈拍が増えると血液による酸素の運搬はどうなりやすい？","transferAnswer":"単位時間当たり増える"},{"cardId":"SPR-BIO-10","cue":"卵や稚魚に危害を与えるものを考える","diagram":"親と同居→捕食の可能性↔別容器→食害防止","transferPrompt":"親から離すと防げる危険の一例は？","transferAnswer":"卵や稚魚が食べられること"},{"cardId":"SPR-BIO-11","cue":"食べられる側から食べる側へ関係をたどる","diagram":"草→バッタ→カエル（食物の移動）","transferPrompt":"草を食べるバッタは生産者か消費者か？","transferAnswer":"消費者"},{"cardId":"SPR-BIO-12","cue":"深い場所に届く光の量を考える","diagram":"プランクトン増→濁り増→深部の光減→光合成低下","transferPrompt":"水が澄んで他の条件が同じなら深部の光合成はどうなりやすい？","transferAnswer":"強まりやすい"},{"cardId":"SPR-BIO-13","cue":"体のどの部分に何対の脚が付くか見る","diagram":"頭部｜胸部：3対の脚｜腹部","transferPrompt":"昆虫の脚は胸部と腹部のどちらに付く？","transferAnswer":"胸部"},{"cardId":"SPR-BIO-14","cue":"水の移動方向と光合成産物の移動を対比する","diagram":"根→道管→葉↔葉→師管→各部","transferPrompt":"根から吸った水を運ぶ管が道管なら光合成産物を主に運ぶ管は？","transferAnswer":"師管"},{"cardId":"SPR-BIO-15","cue":"柱頭に花粉が付く段階と受精を分ける","diagram":"花粉が柱頭へ→受粉→花粉管→受精","transferPrompt":"受粉した時点で受精は必ず終わっているか？","transferAnswer":"いいえ"},{"cardId":"SPR-EAR-01","cue":"低気圧の中心と前線ののびる方向を見る","diagram":"北↑；低気圧→南東：温暖前線；南西：寒冷前線","transferPrompt":"典型的な低気圧で中心から南東にのびる前線は？","transferAnswer":"温暖前線"},{"cardId":"SPR-EAR-02","cue":"減らす・再使用・再資源化を区別する","diagram":"減らす：リデュース↔再使用：リユース↔再資源化：リサイクル","transferPrompt":"空きびんを洗って同じびんとして再利用するのは？","transferAnswer":"リユース"},{"cardId":"SPR-EAR-03","cue":"出没方向を対にし、南北をそろえる","diagram":"南東から出る→南の空→南西へ沈む","transferPrompt":"日本で月が真東より北寄りから出る場合、平らな地平線で沈む方向は？","transferAnswer":"真西より北寄り"},{"cardId":"SPR-EAR-04","cue":"変化前後の液体・気体を区別する","diagram":"液体の水→水蒸気（蒸発）","transferPrompt":"水蒸気が冷えて液体の水になる変化は？","transferAnswer":"凝結"},{"cardId":"SPR-EAR-05","cue":"目に見える粒と気体を区別する","diagram":"水蒸気（気体）→冷却→水滴（霧）","transferPrompt":"霧の粒が気体でなく液体なのはどの状態変化のため？","transferAnswer":"凝結"},{"cardId":"SPR-EAR-06","cue":"同じ温度での最大水蒸気量を分母にする","diagram":"実際6g/m³÷飽和12g/m³×100＝50%","transferPrompt":"飽和量16g/m³、実際8g/m³なら湿度は？","transferAnswer":"50%"},{"cardId":"SPR-EAR-07","cue":"削る・運ぶ・たまるを区別する","diagram":"侵食→運ぱん→堆積","transferPrompt":"河口近くで土砂がたまる働きは何？","transferAnswer":"堆積"},{"cardId":"SPR-EAR-08","cue":"元の粒子の種類を確認する","diagram":"泥→泥岩；砂→砂岩；礫→礫岩","transferPrompt":"小石などの礫が固まってできた堆積岩は？","transferAnswer":"礫岩"},{"cardId":"SPR-EAR-09","cue":"地震全体の規模か各地点の揺れかを見る","diagram":"地震1回：マグニチュード↔地点A・B：異なる震度","transferPrompt":"同じ地震でも地点ごとに異なる揺れの強さの指標は？","transferAnswer":"震度"},{"cardId":"SPR-EAR-10","cue":"波の伝わる速さと到着順を区別する","diagram":"震源→P波（速い）→S波（遅い）","transferPrompt":"初期微動の後に一般に届く波は何波？","transferAnswer":"S波"},{"cardId":"SPR-EAR-11","cue":"液体がせん断変形を支えられるか考える","diagram":"固体：P波・S波↔液体：P波のみ","transferPrompt":"液体中も伝わる地震波はP波とS波のどちら？","transferAnswer":"P波"},{"cardId":"SPR-EAR-12","cue":"春分・秋分の赤緯0°を条件に見る","diagram":"直角90°−緯度35°＝高度55°","transferPrompt":"北緯40°の春分の南中高度は？","transferAnswer":"約50°"},{"cardId":"SPR-EAR-13","cue":"影を落とす天体が中央かを見る","diagram":"太陽→月（遮る）→地球（日食）","transferPrompt":"地球上で太陽が月に隠されるとき月は地球と太陽のどちら側？","transferAnswer":"太陽側"},{"cardId":"SPR-EAR-14","cue":"地球の影に月が入る位置を確認する","diagram":"太陽→地球（影）→月（月食）","transferPrompt":"月食は満月と新月のどちらのころに起きる？","transferAnswer":"満月のころ"},{"cardId":"SPR-EAR-15","cue":"地表付近と上空の風を区別する","diagram":"日本付近の上空：西→東","transferPrompt":"偏西風に乗って移動する典型的な中緯度の低気圧はどちらへ？","transferAnswer":"東方向"}];
 const roles={why:'原理・理由',approach:'着眼点',transfer:'応用'};
 const visuals=['count','train','salt','honorific','moon'];
+// S-BlindSpot: optional, separate evidence; no automatic grading or mastery inflation.
+function validInsights(xs){
+ return Array.isArray(xs)&&xs.length<=2000&&new Set(xs.map(x=>x?.cardId)).size===xs.length&&xs.every(x=>x&&Object.keys(x).length===5&&idOK(x.cardId)&&['cue','diagram','transferPrompt','transferAnswer'].every(k=>str(x[k])));
+}
+const blindRoles=['why','approach','transfer'];
+const scale=n=>[0,1,2].includes(n);
+function validBlindState(s){
+ const rows=s.blindAttempts??[],q=s.blindSession;
+ if(!Array.isArray(rows)||!rows.every(a=>a&&idOK(a.id)&&idOK(a.cardId)&&blindRoles.includes(a.role)&&scale(a.confidence)&&scale(a.rating)&&Number.isFinite(a.at)&&typeof a.practice==='boolean')||new Set(rows.map(a=>a.id)).size!==rows.length)return false;
+ if(s.packs!=null&&(!Array.isArray(s.packs)||s.packs.some(p=>!p||(p.insights!==undefined&&!validInsights(p.insights)))))return false;
+ return q==null||(q&&Array.isArray(q.queue)&&q.queue.length>0&&q.queue.length<=5&&q.queue.every(v=>v&&idOK(v.id)&&blindRoles.includes(v.role))&&new Set(q.queue.map(v=>v.id)).size===q.queue.length&&Number.isInteger(q.pos)&&q.pos>=0&&q.pos<q.queue.length&&(q.confidence===null||scale(q.confidence))&&typeof q.revealed==='boolean'&&typeof q.practice==='boolean'&&(!q.revealed?q.at===null:scale(q.confidence)&&Number.isFinite(q.at)));
+}
+function insightFor(c){
+ if(!c)return null;
+ return c.packId?(state.packs||[]).find(p=>p.id===c.packId)?.insights?.find(i=>i.cardId===c.id):builtinInsights.find(i=>i.cardId===c.id);
+}
+function blindLinksOK(){
+ return (state.packs||[]).every(p=>(p.insights||[]).every(i=>lookup(i.cardId)?.packId===p.id))&&
+ (state.blindAttempts||[]).every(a=>Boolean(lookup(a.cardId)))&&
+ (!state.blindSession||state.blindSession.queue.every(q=>Boolean(lookup(q.id))));
+}
+function diagramRelation(i){
+ const lines=i.diagram.split(/[；｜]/).map(line=>line.split(/([→↔＝=＋÷×−↑↓])/).filter(Boolean));
+ return '<div class="relation-diagram" role="img" aria-label="'+esc(i.diagram)+'">'+lines.map(line=>'<div class="relation-line">'+line.map(t=>/^[→↔＝=＋÷×−↑↓]$/.test(t)?'<span class="relation-arrow" aria-hidden="true">'+esc(t)+'</span>':'<span class="relation-node">'+esc(t)+'</span>').join('')+'</div>').join('')+'</div>';
+}
+function insightPanel(c){
+ const i=insightFor(c);if(!i)return '';
+ return '<section class="panel stack insight"><details><summary>着眼点と図解</summary><p><b>最初に見ること：</b>'+esc(i.cue)+'</p>'+diagramRelation(i)+'<details><summary>応用例で確かめる</summary><p>'+esc(i.transferPrompt)+'</p><details><summary>答えを見る</summary><p>'+esc(i.transferAnswer)+'</p></details></details></details></section>';
+}
+function blindLast(id,role){return (state.blindAttempts||[]).filter(a=>a.cardId===id&&a.role===role).at(-1)}
+function blindFlag(a){return a&&a.confidence===2&&a.rating<2}
+function blindUnresolved(id,role){
+ const rows=(state.blindAttempts||[]).filter(a=>a.cardId===id&&a.role===role);
+ for(let j=rows.length-1;j>=0;j--){const a=rows[j];if(a.rating===2&&!a.practice)return false;if(blindFlag(a))return true}
+ return false;
+}
+function blindStatus(id,role){
+ const rows=(state.blindAttempts||[]).filter(a=>a.cardId===id&&a.role===role),latest=rows.at(-1);
+ if(!latest)return '未確認';
+ if(blindUnresolved(id,role))return '潜在的な弱点';
+ if(latest.rating<2)return '要復習';
+ if(latest.practice)return '解説後の練習';
+ let lastFail=-1;rows.forEach((a,i)=>{if(a.rating<2)lastFail=i});
+ const passes=rows.slice(lastFail+1).filter(a=>!a.practice&&a.rating===2);
+ return new Set(passes.map(a=>day(a.at))).size>=2?'別日に自己確認':'自己確認1回';
+}
+function blindPrior(id){
+ let root=parentId(lookup(id)),peers=new Set([id,root,...companions(root).map(c=>c.id)]),now=midnight(Date.now()),s=state.session;
+ return state.attempts.some(a=>peers.has(a.cardId)&&a.at>=now)||(state.exposures||[]).some(a=>peers.has(a.id)&&a.at>=now)||
+ (state.blindAttempts||[]).some(a=>peers.has(a.cardId)&&a.at>=now)||Boolean(s?.revealed&&peers.has(s.queue[s.pos].id)&&s.revealedAt>=now);
+}
+function blindPlan(){
+ const xs=cards.filter(c=>insightFor(c));const pins=new Set(state.focus||[]),now=Date.now(),today=midnight(now);
+ let tasks=xs.flatMap((c,index)=>blindRoles.map((role,idx)=>{
+  const last=blindLast(c.id,role),hist=attempts(c.id),known=hist.some(a=>a.correct&&!a.pending),flag=blindUnresolved(c.id,role),due=last?offset(last.at,last.rating<2||last.practice?1:3):0;
+  // Unseen roles and confidence mismatches get attention; limit urgent repeats below.
+  const urgency=flag?0:last&&last.rating<2?1:!last&&known?2:!last?3:4;
+  return {id:c.id,role,idx:(idx+3-index%3)%3,last,due,urgency,priority:(pins.has(c.id)?5:0)+(c.priority||1),practice:blindPrior(c.id)};
+ })).filter(q=>q.due<=now&&(!q.last||q.last.at<today));
+ tasks.sort((a,b)=>a.urgency-b.urgency||Number(a.practice)-Number(b.practice)||b.priority-a.priority||(a.last?.at||0)-(b.last?.at||0)||a.idx-b.idx);
+ const picked=[],seen=new Set();
+ const take=(q)=>{const root=parentId(lookup(q.id));if(seen.has(root)||picked.length>=5)return;seen.add(root);picked.push({id:q.id,role:q.role})};
+ tasks.filter(q=>q.urgency<2).slice(0,2).forEach(take);
+ // Rotate subject coverage; no mandatory extra session, no repeated concept within five.
+ for(const sub of Object.keys(subjects)) {
+  if(!picked.some(q=>subject(lookup(q.id))===sub)){
+   const q=tasks.find(q=>q.urgency>=2&&subject(lookup(q.id))===sub&&!seen.has(parentId(lookup(q.id))));
+   if(q)take(q);
+  }
+ }
+ tasks.filter(q=>q.urgency>=2).forEach(take);tasks.forEach(take);
+ return picked;
+}
+function blindPanel(detail=false){
+ const xs=cards.filter(c=>insightFor(c)),rows=state.blindAttempts||[];
+ const flags=xs.filter(c=>blindRoles.some(r=>blindUnresolved(c.id,r))).length;
+ const checked=xs.filter(c=>blindRoles.some(r=>blindLast(c.id,r))).length;
+ return '<section class="panel stack blind-panel"><h2>理解の抜けを見つける</h2><p>答えを見ずに理由・着眼点・応用を確認。自信と実際の理解のずれを記録します。</p><div class="blind-count"><span>図解・診断対応 <b>'+xs.length+' / '+cards.length+'問</b></span><span>確認済み <b>'+checked+'問</b></span><span>潜在的な弱点 <b>'+flags+'問</b></span></div>'+
+ btn(state.blindSession?'途中の診断を再開':'理解診断（最大5問）','blind:start','primary',!storageOK||(!state.blindSession&&!blindPlan().length))+
+ btn('理解度の一覧を見る','nav:blindList','secondary')+
+ (detail?'<small>診断 '+rows.length+'件。自己評価であり、初見の独力完答の証明ではありません。</small>':'<small>通常の学習は今までどおり。診断は余裕がある時だけ。</small>')+'</section>';
+}
+function blindList(){
+ const xs=cards.filter(c=>insightFor(c)&&subject(c)===tab);
+ return heading('理解度一覧','理由・着眼点・応用は別々に記録します。')+'<div class="rates">'+Object.keys(subjects).map(k=>btn(subjects[k],'tab:'+k,k===tab?'primary':'secondary')).join('')+'</div>'+
+ '<section class="panel stack"><p>自信ありで根拠が不十分な場合は、潜在的な弱点として優先復習します。</p>'+
+ (xs.length?xs.sort((a,b)=>Number(blindRoles.some(r=>blindUnresolved(b.id,r)))-Number(blindRoles.some(r=>blindUnresolved(a.id,r)))).map(c=>'<div class="concept"><b>'+esc(c.prompt)+'</b><div class="concept-grid">'+blindRoles.map(r=>'<span><small>'+esc(roles[r])+'</small>'+esc(blindStatus(c.id,r))+'<button class="plain" data-act="blind:one:'+esc(c.id)+':'+r+'" aria-label="'+esc(roles[r])+'を診断">診断</button></span>').join('')+'</div></div>').join(''):'<p>この教科の理解拡張教材は未登録です。</p>')+'</section>';
+}
+function blindPage(){
+ const s=state.blindSession;
+ if(!s)return heading('理解診断完了','次回は別の日に、答えを見ずに確かめよう。')+blindPanel();
+ const q=s.queue[s.pos],c=lookup(q.id),i=insightFor(c);
+ if(!i)return heading('教材が見つかりません','保存データは消去せず、元の教材を確認してください。');
+ const prompt=q.role==='transfer'?i.transferPrompt:q.role==='approach'?c.prompt+'　最初に注目する条件・判断のポイントは？':c.prompt+'　答えと、その理由・区別の根拠を説明できる？';
+ const answer=q.role==='transfer'?i.transferAnswer:q.role==='approach'?i.cue:c.answer+' — '+c.explanation+' ／ '+i.cue;
+ return '<div class="quiz"><div class="row">'+btn('← 中断して戻る','blind:pause','plain')+'<span>'+ (s.pos+1)+' / '+s.queue.length+'</span></div>'+bar(100*s.pos/s.queue.length)+
+ '<section class="question panel"><small>'+esc(subjects[subject(c)]+' · '+roles[q.role])+'</small><h2>'+esc(prompt)+'</h2></section>'+
+ (s.confidence===null?'<section class="panel stack"><p>頭の中か紙で答えてから、答えを見る前の自信を選んでください。</p><div class="rates">'+btn('自信なし','blind:conf:0','secondary')+btn('少し迷う','blind:conf:1','secondary')+btn('自信あり','blind:conf:2')+'</div></section>':
+ !s.revealed?'<section class="panel stack"><p>自信：'+['自信なし','少し迷う','自信あり'][s.confidence]+'</p>'+btn('答え・根拠を見る','blind:reveal')+'</section>':
+ '<section class="panel stack"><h3>確認するポイント</h3><p>'+esc(answer)+'</p>'+diagramRelation(i)+(q.role==='transfer'?'<p><b>使う考え方：</b>'+esc(i.cue)+'</p>':'')+'<small>'+(s.practice?'今日は関連する答えを見た可能性があるため、練習として記録します。':'自己評価による確認です。')+'</small><h3>答えと根拠は合っていた？</h3><div class="rates">'+btn('違った・不明','blind:rate:0','secondary')+btn('一部だけ','blind:rate:1','secondary')+btn('根拠まで合った','blind:rate:2')+'</div></section>')+'</div>';
+}
+function blindAction(a){
+ if(!storageOK)return toast(loadError);
+ if(a==='blind:pause'){page='home';render();return}
+ if(a.startsWith('blind:one:')){
+  if(state.blindSession){page='blind';render();return toast('途中の診断を先に再開しました')}
+  const [, ,id,role]=a.split(':');
+  if(!insightFor(lookup(id))||!blindRoles.includes(role))return;
+  state.blindSession={queue:[{id,role}],pos:0,confidence:null,revealed:false,practice:false,at:null};
+  if(!save()){state.blindSession=null;return render()}
+  page='blind';render();return;
+ }
+ if(a==='blind:start'){
+  if(!state.blindSession){let queue=blindPlan();if(!queue.length)return toast('今日は診断の予定がありません');state.blindSession={queue,pos:0,confidence:null,revealed:false,practice:false,at:null};if(!save())return render()}
+  page='blind';render();return;
+ }
+ const s=state.blindSession;if(page!=='blind'||!s)return;
+ const q=s.queue[s.pos],n=Number(a.split(':')[2]),previous=JSON.stringify(state);
+ if(a.startsWith('blind:conf:')&&s.confidence===null&&scale(n))s.confidence=n;
+ else if(a==='blind:reveal'&&scale(s.confidence)&&!s.revealed){
+  s.practice=blindPrior(q.id);s.revealed=true;s.at=Date.now();
+  state.exposures=(state.exposures||[]).filter(x=>x.id!==q.id||midnight(x.at)<midnight(s.at));
+  state.exposures.push({id:q.id,at:s.at});
+ }
+ else if(a.startsWith('blind:rate:')&&s.revealed&&scale(n)){
+  const rec={id:uid(),cardId:q.id,role:q.role,confidence:s.confidence,rating:n,at:s.at,practice:s.practice};
+  (state.blindAttempts??=[]).push(rec);
+  if(++s.pos===s.queue.length)state.blindSession=null;
+  else Object.assign(s,{confidence:null,revealed:false,practice:false,at:null});
+  if(!save()){state=JSON.parse(previous);render();return}
+  render();if(blindFlag(rec))toast('潜在的な弱点として別日に復習します');return;
+ }else return;
+ if(!save())state=JSON.parse(previous);
+ render();
+}
+
 function validDeep(c){
  const has='learningRole'in c||'visual'in c;
  return !has||(Object.hasOwn(roles,c.learningRole)&&visuals.includes(c.visual)&&list(c.relatedCardIds,idOK)&&c.relatedCardIds.length===1&&c.relatedCardIds[0]!==c.cardId);
@@ -202,8 +341,13 @@ function packPlan(x){
  const summary=Object.keys(counts).map(k=>subjects[k]+counts[k]).join(' ・ ')+'\n追加 '+add+'　更新 '+update+'　競合 '+conflict;
  if(conflict)throw Error(summary+'　変更を中止しました');
  const packs=(state.packs||[]).filter(p=>p.id!==x.packId);
+ if(!legacy){
+  const ii=x.insights??prior?.insights;
+  if(ii!==undefined&&(!validInsights(ii)||ii.some(i=>next.get(i.cardId)?.packId!==x.packId)))throw Error('理解教材の形式または対応IDが不正です');
+  if(prior?.version===x.packVersion&&prior.insights!==undefined&&JSON.stringify(prior.insights)!==JSON.stringify(ii))throw Error('同じ版の理解教材に競合があります');
+ }
  if(legacy)return {summary,data:{...state,custom:[...next.values()].slice(base.length)}};
- if(!legacy)packs.push({id:x.packId,version:x.packVersion,pins,title:x.title,createdAt:x.createdAt});
+ if(!legacy)packs.push({id:x.packId,version:x.packVersion,pins,title:x.title,createdAt:x.createdAt,...((x.insights??prior?.insights)!==undefined?{insights:x.insights??prior?.insights}:{})});
  return {summary,data:{...state,packs,focus:unique([...(state.focus||[]),...(!legacy&&prior?.version===x.packVersion?[]:pins)]),custom:[...next.values()].slice(base.length)}};
 }
 function install(data){
@@ -214,6 +358,7 @@ function install(data){
   const known=new Set([...base,...data.custom].map(c=>c.id));
   if(data.attempts.some(a=>!known.has(a.cardId))||data.custom.some(c=>base.some(b=>b.id===c.id)))throw Error('バックアップ形式・IDが不正です');
   state=data;rebuild();
+  if(!blindLinksOK())throw Error("診断記録の対応IDが不正です");
   if(state.session&&!safeSession(state.session))throw Error('途中の記録が不正です');
   if(!save())throw Error(loadError);
  }catch(e){state=prev;rebuild();throw e}
@@ -268,7 +413,7 @@ function analytics(){
 }
 function validCard(c){return c&&typeof c.id==='string'&&/^[a-zA-Z0-9_-]{1,80}$/.test(c.id)&&CATS.includes(c.category)&&['topic','prompt','answer','explanation'].every(k=>typeof c[k]==='string'&&c[k].length>0&&c[k].length<1000)&&Array.isArray(c.options)&&c.options.length===4&&c.options.every(o=>typeof o==='string'&&o.length>0&&o.length<500)&&new Set(c.options).size===4&&c.options.filter(o=>o===c.answer).length===1}
 function validAttempt(a){return a&&typeof a.id==='string'&&typeof a.cardId==='string'&&Number.isFinite(a.at)&&['quiz','flash','challenge','short','writing'].includes(a.mode)&&[0,1,2].includes(a.rating)&&typeof a.correct==='boolean'&&typeof a.retry==='boolean'&&typeof a.answer==='string'&&Number.isFinite(a.seconds)}
-function validState(s){return s&&[1,3].includes(s.version)&&(s.focus===undefined||list(s.focus,idOK))&&(!s.exposures||Array.isArray(s.exposures)&&s.exposures.every(x=>x&&idOK(x.id)&&Number.isFinite(x.at)))&&(!s.packs||(Array.isArray(s.packs)&&s.packs.every(p=>p&&idOK(p.id)&&version(p.version))))&&(s.exam==null||s.exam===''||typeof s.exam==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s.exam))&&Array.isArray(s.attempts)&&s.attempts.every(validAttempt)&&Array.isArray(s.custom)&&s.custom.every(customOK)&&new Set(s.attempts.map(a=>a.id)).size===s.attempts.length&&new Set(s.custom.map(c=>c.id)).size===s.custom.length}
+function validState(s){return s&&validBlindState(s)&&[1,3].includes(s.version)&&(s.focus===undefined||list(s.focus,idOK))&&(!s.exposures||Array.isArray(s.exposures)&&s.exposures.every(x=>x&&idOK(x.id)&&Number.isFinite(x.at)))&&(!s.packs||(Array.isArray(s.packs)&&s.packs.every(p=>p&&idOK(p.id)&&version(p.version))))&&(s.exam==null||s.exam===''||typeof s.exam==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s.exam))&&Array.isArray(s.attempts)&&s.attempts.every(validAttempt)&&Array.isArray(s.custom)&&s.custom.every(customOK)&&new Set(s.attempts.map(a=>a.id)).size===s.attempts.length&&new Set(s.custom.map(c=>c.id)).size===s.custom.length}
 function safeSession(s){if(!s||(s.revealedAt!=null&&!Number.isFinite(s.revealedAt))||(s.recallIds!==undefined&&!list(s.recallIds,idOK))||!Array.isArray(s.queue)||!s.queue.length||!s.queue.every(q=>q&&typeof q.id==='string'&&typeof q.retry==='boolean'&&cards.some(c=>c.id===q.id))||!Number.isInteger(s.pos)||s.pos<0||s.pos>=s.queue.length||!['quiz','flash','challenge','short','writing'].includes(s.mode)||!Array.isArray(s.results)||!s.results.every(validAttempt)||!Array.isArray(s.order)||!Number.isFinite(s.started)||!Number.isFinite(s.deadline)||typeof s.revealed!=='boolean')return null;const current=cards.find(c=>c.id===s.queue[s.pos].id);if((s.mode==='short'&&current.questionType!=='shortAnswer')||(isQuiz(s)&&!current.options.length)||s.order.length!==current.options.length||new Set(s.order).size!==current.options.length||!s.order.every(o=>current.options.includes(o)))return null;if(s.selected!==null&& (s.mode==='short'?!str(s.selected):!s.order.includes(s.selected)))return null;if(s.committed!==null&&(!validAttempt(s.committed)||s.committed.cardId!==current.id||!s.results.some(a=>a.id===s.committed.id)))return null;if(s.selected!==null&&!s.committed&&!s.pendingId&&s.mixed)return null;if(s.pendingId!=null&&(typeof s.pendingId!=='string'||!state.attempts.some(a=>a.id===s.pendingId&&a.cardId===current.id&&a.answer===s.selected)))return null;return s}
 let snapshot=null;try{snapshot=localStorage.getItem(KEY);const raw=snapshot??localStorage.getItem(OLD);if(raw!==null){const s=JSON.parse(raw);if(!validState(s))throw Error('保存形式が読み取れません');state={...s,version:3}}}catch(e){storageOK=false;loadError='既存記録を読み込めません。上書きせず、元データを保全してサポートを受けてください。'}
 function toast(s){$('#toast').textContent=s;$('#toast').classList.add('show');clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('#toast').classList.remove('show'),3500)}
@@ -334,7 +479,7 @@ function portablePack(p){
  // Explicit allowlist: no answers by the learner, session, history or preferences.
  const fields=['cardId','subject','category','questionType','prompt','answer','explanation','priority','knowledgeKey','verificationStatus','sourceQuestionId','sourceReference','relatedCardIds','choices','acceptedAnswers','learningRole','visual'];
  const items=state.custom.filter(c=>c.packId===p.id).map(c=>Object.fromEntries(fields.filter(k=>k in c).map(k=>[k,c[k]])));
- const payload={schemaVersion:3,packId:p.id,packVersion:p.version,title:p.title||p.id,createdAt:p.createdAt||new Date().toISOString(),sample:false,cards:items,focusIds:p.pins||[]};
+ const payload={schemaVersion:3,packId:p.id,packVersion:p.version,title:p.title||p.id,createdAt:p.createdAt||new Date().toISOString(),sample:false,cards:items,focusIds:p.pins||[],...(p.insights?{insights:p.insights}:{})};
  packPlan(payload);
  return JSON.stringify(payload);
 }
@@ -383,7 +528,7 @@ function render(){diagramStep=0;clearInterval(timer);timer=null;
  let html='';
  if(page==='home'){html=heading('今日の学習','三教科から、重要な復習を先に。')+
  '<div class="hero"><div><small style="color:#c5ebed">TODAY’S SPRINT</small><h2>今日の目標 '+goal()+'問</h2><p>'+todayCount()+' / '+goal()+' 問学習済み</p>'+bar(Math.min(100,todayCount()/goal()*100))+'<div style="margin-top:18px">'+btn(state.session?'学習を再開':todayCount()>=goal()?'追加で学習':'今日の5問を開始',state.session?'resume':'start:daily')+(state.session?btn('今日の5問を開始','start:daily','secondary'):'')+'</div></div><div class="art"><img src="./icon-512.png" alt="六角形ロゴ"></div></div>'+
- '<div class="strip">'+metric('連続学習',streak()+' 日')+metric('復習予定',due().length+' 問')+metric('収録カード',cards.length+' 枚')+'</div>'+ (state.exam?'<div class="note examnote">'+icon('clock')+' 入試まで '+Math.max(0,Math.round((new Date(state.exam+'T00:00:00')-new Date(new Date().setHours(0,0,0,0)))/DAY))+' 日</div>':'')+'<div class="panel stack">'+btn(pinned().length?'指定カードで学習（'+Math.min(5,pinned().length)+'枚）':'学習するカードを選んでください','start:focus','primary',!pinned().length)+btn('カードを指定・変更','nav:pick','secondary')+'</div>'+deepPanel()+tabs()+(pool().length?'':'<div class="panel stack library"><b>'+subjects[tab]+'の教材はこの画面に未登録です</b><p>Safariで追加済みでも、ホーム画面側で再度取り込めます。</p>'+btn('設定で教材を追加','nav:settings')+'</div>')+'<div class="heading"><h2>単元別学習</h2></div><div class="grid">'+groups[tab].map((c,i)=>tile(c,pool().filter(x=>x.category===c).length+' 問',tab!=='science'?'cards':['physics','chem','bio','earth'][i],'cat:'+c)).join('')+'</div><div class="heading"><h2>学習モード</h2></div><div class="grid">'+tile('フラッシュカード','自分の言葉で想起','cards','start:flash')+tile('タイムチャレンジ','3分目安・4択最大10問','clock','start:challenge')+'</div>';}
+ '<div class="strip">'+metric('連続学習',streak()+' 日')+metric('復習予定',due().length+' 問')+metric('収録カード',cards.length+' 枚')+'</div>'+ (state.exam?'<div class="note examnote">'+icon('clock')+' 入試まで '+Math.max(0,Math.round((new Date(state.exam+'T00:00:00')-new Date(new Date().setHours(0,0,0,0)))/DAY))+' 日</div>':'')+'<div class="panel stack">'+btn(pinned().length?'指定カードで学習（'+Math.min(5,pinned().length)+'枚）':'学習するカードを選んでください','start:focus','primary',!pinned().length)+btn('カードを指定・変更','nav:pick','secondary')+'</div>'+blindPanel()+deepPanel()+tabs()+(pool().length?'':'<div class="panel stack library"><b>'+subjects[tab]+'の教材はこの画面に未登録です</b><p>Safariで追加済みでも、ホーム画面側で再度取り込めます。</p>'+btn('設定で教材を追加','nav:settings')+'</div>')+'<div class="heading"><h2>単元別学習</h2></div><div class="grid">'+groups[tab].map((c,i)=>tile(c,pool().filter(x=>x.category===c).length+' 問',tab!=='science'?'cards':['physics','chem','bio','earth'][i],'cat:'+c)).join('')+'</div><div class="heading"><h2>学習モード</h2></div><div class="grid">'+tile('フラッシュカード','自分の言葉で想起','cards','start:flash')+tile('タイムチャレンジ','3分目安・4択最大10問','clock','start:challenge')+'</div>';}
 function tabs(){return '<div class="rates" style="margin-top:16px">'+Object.keys(subjects).map(k=>btn(subjects[k]+' '+cards.filter(c=>subject(c)===k).length,'tab:'+k,k===tab?'primary':'secondary')).join('')+'</div>'}
  if(page==='pick'){const selectedPins=new Set(state.focus||[]);html=heading('カード指定','三教科共通 ・ 既存の理科は答えを隠して出題')+tabs()+btn('指定で開始（'+pinned().length+'枚）','start:focus','primary',!pinned().length)+
  '<div class="stack">'+(pool().map(c=>'<label class="panel"><input type="checkbox" data-pin="'+esc(c.id)+'" '+(selectedPins.has(c.id)?'checked':'')+'> '+esc(c.prompt)+'<small>'+esc(c.id)+' ・ '+esc(attempts(c.id).at(-1)?.status||(attempts(c.id).length?'不明':'未確認'))+'</small></label>').join('')||'<p>未収録です。設定から教材を追加してください。</p>')+'</div>';
@@ -394,6 +539,8 @@ function tabs(){return '<div class="rates" style="margin-top:16px">'+Object.keys
  (xs.length?btn('教材の方式で学習','start:catmixed')+btn('4択クイズ','start:catquiz','secondary',!xs.some(c=>c.options.length))+btn('フラッシュカード','start:catflash','secondary'):'')+btn('ホームへ戻る','nav:home','plain')+'</div>';
  }
  if(page==='review')html=heading('復習','忘れる前に、もう一度。')+'<div class="strip">'+metric('今日の復習',due().length)+metric('苦手カード',weak().length)+metric('学習済み',new Set(state.attempts.map(a=>a.cardId)).size)+'</div><div class="panel stack" style="margin-top:20px">'+'<small>期限が来た問題から。内蔵の理科は選択肢を隠して出します。</small>'+btn('思い出す復習（最大5問）','start:quick','primary',!due().some(c=>!attempts(c.id).at(-1)?.pending))+btn('今日の復習を開始','start:due','primary',!due().length)+btn('苦手問題だけ','start:weak','secondary',!weak().length)+btn('全カードを復習','start:allflash','secondary')+(!due().length?'<p class="muted">今日の復習予定はありません。新しいカードから始めよう。</p>':'')+'</div>';
+ if(page==='blind')html=blindPage();
+ if(page==='blindList')html=blindList();
  if(page==='study'){const s=state.session;if(!s){page='home';return render()}const q=s.queue[s.pos],c=lookup(q.id);if(!c){page='home';return render()}let a=s.committed, selected=s.selected;
  html='<div class="quiz"><div class="row">'+btn('← 中断して戻る','pause','plain')+'<span class="muted">'+(q.retry?'再挑戦 · ':'')+(s.pos+1)+' / '+s.queue.length+'</span></div>'+bar(100*s.pos/s.queue.length)+(s.mode==='challenge'?'<div id="countdown" class="row note"><span>残り時間</span><b id="clock">—</b></div>':'')+'<div class="question panel"><small>'+esc(subjects[subject(c)]+' · '+c.category+' · '+(roles[c.learningRole]||names[s.mode]))+'</small><h2>'+esc(c.prompt)+'</h2>'+(('speechSynthesis' in window)?btn('問題を読み上げる','speak','plain'):'')+'</div>';
  if(s.mode==='short'){
@@ -406,14 +553,14 @@ function tabs(){return '<div class="rates" style="margin-top:16px">'+Object.keys
  html+='<div class="options">'+s.order.map((o,i)=>'<button class="option '+(selected!==null&&o===c.answer?'good':selected===o?'bad':'')+'" data-act="answer:'+i+'" '+(selected!==null?'disabled':'')+'><span class="letter">'+(i+1)+'</span>'+esc(o)+'</button>').join('')+'</div>';
  if(selected!==null&&!a){const good=selected===c.answer;html+='<div class="feedback '+(good?'good confetti':'bad')+'"><h3>'+(good?'正解！':'正解：'+esc(c.answer))+'</h3><p>'+esc(c.explanation)+'</p></div><h3>自信はどのくらい？</h3><div class="rates">'+btn('自信なし','rate:0','secondary')+btn('少し迷った','rate:1','secondary')+btn('自信あり','rate:2')+'</div>';}
  }
- if(a)html+='<div class="feedback '+(a.rating===2?'good confetti':'bad')+'"><h3>'+(a.rating===2?'よくできた！':'復習に追加')+'</h3><p>'+esc(c.answer)+' — '+esc(c.explanation)+'</p></div>'+explanationPanel(c)+btn(s.pos===s.queue.length-1?'結果を見る':'次の問題','next');else if(s.revealed||selected!==null)html+=explanationPanel(c);html+='</div>';
+ if(a)html+='<div class="feedback '+(a.rating===2?'good confetti':'bad')+'"><h3>'+(a.rating===2?'よくできた！':'復習に追加')+'</h3><p>'+esc(c.answer)+' — '+esc(c.explanation)+'</p></div>'+insightPanel(c)+explanationPanel(c)+btn(s.pos===s.queue.length-1?'結果を見る':'次の問題','next');else if(s.revealed||selected!==null)html+=insightPanel(c)+explanationPanel(c);html+='</div>';
  }
  if(page==='result'&&result)html=heading('学習完了！','今日の積み重ねが、合格への一歩。')+'<div class="strip">'+metric('初回4択正答',result.quizN?result.quizGood+'/'+result.quizN:'—')+metric('初回回答数',result.first)+metric('再挑戦',result.retry)+'</div><div class="panel stack" style="margin-top:20px"><p>'+esc(result.timed?'時間終了。':'セッション終了。')+' 学習履歴を'+(storageOK?'端末に保存しました。':'メモリに保持しています。バックアップしてください。')+'</p>'+btn('ホームへ戻る','nav:home')+btn('復習を見る','nav:review','secondary')+'</div>';
- if(page==='analysis'){let a=firstQuiz();html=heading('学習分析','4択の初回回答と再挑戦を区別。')+deepPanel()+analytics()+'<div class="strip">'+metric('初回4択正答率',a.length?Math.round(100*a.filter(x=>x.correct).length/a.length)+'%':'—')+metric('総回答',state.attempts.length)+metric('連続学習',streak()+' 日')+'</div><div class="panel stack" style="margin-top:20px"><h2>分野別正答率</h2>'+CATS.map(c=>{let x=a.filter(q=>lookup(q.cardId)?.category===c),v=x.length?Math.round(100*x.filter(q=>q.correct).length/x.length):0;return '<div><div class="row"><b>'+c+'</b><small>'+(x.length?v+'%（'+x.length+'問）':'未回答')+'</small></div>'+bar(v)+'</div>'}).join('')+'</div><div class="panel" style="margin-top:18px"><h2>最近の学習記録</h2><div class="history">'+(state.attempts.length?state.attempts.slice(-15).reverse().map(a=>'<div class="entry"><small>'+esc(new Date(a.at).toLocaleString('ja-JP'))+' · '+(a.retry?'再挑戦':'初回')+'</small><p>'+esc(lookup(a.cardId)?.prompt||a.cardId)+'</p><b>'+esc(names[a.mode]+' ・ '+(a.status||'想起不明')+(selfMode(a.mode)?'':a.correct?'（正解）':'（不正解）'))+'</b></div>').join(''):'<p>まだ学習記録がありません。</p>')+'</div></div>';}
- if(page==='settings'){let ex=state.exam?new Date(state.exam+'T00:00:00'):null,days=ex?Math.round((ex-new Date(new Date().setHours(0,0,0,0)))/DAY):null;html='<div class="settings">'+heading('設定・データ管理','Web v4.0.0')+libraryPanel()+'<div class="panel stack"><h2>オフライン</h2><p>'+esc(cacheReady?'アプリのキャッシュ準備完了。追加教材は上の件数で確認できます。機内モードで再起動して確認してください。':'初回はオンラインで開き、準備完了を待ってください。')+'</p><p>通信：'+(navigator.onLine?'オンライン':'オフライン')+' ／ 保存：'+(storageOK?'端末内':'保存エラー')+'</p><p class="muted">iPad Safariの共有メニューから「ホーム画面に追加」。端末間・DE-FORCE自動同期は未接続です。</p>'+btn('起動演出を再生','launch','secondary')+'</div><div class="panel stack"><h2>学習目標</h2><label>1日の目標<select id="goal">'+[5,10,15,20].map(n=>'<option value="'+n+'" '+(goal()===n?'selected':'')+'>'+n+' 問</option>').join('')+'</select></label><p class="muted">目標は端末内に保存されます。</p></div><div class="panel"><h2>入試カウントダウン</h2><label>入試日<input type="date" id="exam" value="'+esc(state.exam)+'"></label><p>'+(days===null?'日付を設定してください':days>=0?'本番まで '+days+' 日':'設定した入試日は終了しました')+'</p></div><div class="panel stack"><h2>学習データ</h2>'+btn('JSONバックアップを書き出す','export')+btn('バックアップを復元','import','secondary')+'<p class="muted">確認済み教材のみ追加。端末内保存で、Drive同期はありません。公開リポジトリに学習記録・バックアップを入れないでください。</p>'+btn('学習記録をリセット','reset','danger')+'</div></div>';}
+ if(page==='analysis'){let a=firstQuiz();html=heading('学習分析','4択の初回回答と再挑戦を区別。')+blindPanel(true)+deepPanel()+analytics()+'<div class="strip">'+metric('初回4択正答率',a.length?Math.round(100*a.filter(x=>x.correct).length/a.length)+'%':'—')+metric('総回答',state.attempts.length)+metric('連続学習',streak()+' 日')+'</div><div class="panel stack" style="margin-top:20px"><h2>分野別正答率</h2>'+CATS.map(c=>{let x=a.filter(q=>lookup(q.cardId)?.category===c),v=x.length?Math.round(100*x.filter(q=>q.correct).length/x.length):0;return '<div><div class="row"><b>'+c+'</b><small>'+(x.length?v+'%（'+x.length+'問）':'未回答')+'</small></div>'+bar(v)+'</div>'}).join('')+'</div><div class="panel" style="margin-top:18px"><h2>最近の学習記録</h2><div class="history">'+(state.attempts.length?state.attempts.slice(-15).reverse().map(a=>'<div class="entry"><small>'+esc(new Date(a.at).toLocaleString('ja-JP'))+' · '+(a.retry?'再挑戦':'初回')+'</small><p>'+esc(lookup(a.cardId)?.prompt||a.cardId)+'</p><b>'+esc(names[a.mode]+' ・ '+(a.status||'想起不明')+(selfMode(a.mode)?'':a.correct?'（正解）':'（不正解）'))+'</b></div>').join(''):'<p>まだ学習記録がありません。</p>')+'</div></div>';}
+ if(page==='settings'){let ex=state.exam?new Date(state.exam+'T00:00:00'):null,days=ex?Math.round((ex-new Date(new Date().setHours(0,0,0,0)))/DAY):null;html='<div class="settings">'+heading('設定・データ管理','Web v4.1.0')+libraryPanel()+'<div class="panel stack"><h2>オフライン</h2><p>'+esc(cacheReady?'アプリのキャッシュ準備完了。追加教材は上の件数で確認できます。機内モードで再起動して確認してください。':'初回はオンラインで開き、準備完了を待ってください。')+'</p><p>通信：'+(navigator.onLine?'オンライン':'オフライン')+' ／ 保存：'+(storageOK?'端末内':'保存エラー')+'</p><p class="muted">iPad Safariの共有メニューから「ホーム画面に追加」。端末間・DE-FORCE自動同期は未接続です。</p>'+btn('起動演出を再生','launch','secondary')+'</div><div class="panel stack"><h2>学習目標</h2><label>1日の目標<select id="goal">'+[5,10,15,20].map(n=>'<option value="'+n+'" '+(goal()===n?'selected':'')+'>'+n+' 問</option>').join('')+'</select></label><p class="muted">目標は端末内に保存されます。</p></div><div class="panel"><h2>入試カウントダウン</h2><label>入試日<input type="date" id="exam" value="'+esc(state.exam)+'"></label><p>'+(days===null?'日付を設定してください':days>=0?'本番まで '+days+' 日':'設定した入試日は終了しました')+'</p></div><div class="panel stack"><h2>学習データ</h2>'+btn('JSONバックアップを書き出す','export')+btn('バックアップを復元','import','secondary')+'<p class="muted">確認済み教材のみ追加。端末内保存で、Drive同期はありません。公開リポジトリに学習記録・バックアップを入れないでください。</p>'+btn('学習記録をリセット','reset','danger')+'</div></div>';}
  main.innerHTML=(['home','settings'].includes(page)?'<div id="updateNote" role="status"></div>':'')+(!storageOK?'<p role="alert">'+esc(loadError)+'</p>':'')+html;
  announceUpdate();
- if(['study','home','category','result'].includes(page))window.scrollTo(0,0);
+ if(['study','home','category','result','blind'].includes(page))window.scrollTo(0,0);
  if(page==='study'&&state.session?.mode==='challenge'){const tick=()=>{let s=state.session;if(!s)return;let n=Math.max(0,Math.ceil((s.deadline-Date.now())/1000));if($('#clock'))$('#clock').textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,'0');if(n<=0)clearInterval(timer)};timer=setInterval(tick,300);tick();}
 }
 function methodFor(q,recallIds=[]){
@@ -460,6 +607,7 @@ function next(){let s=state.session;if(!s?.committed)return;if(s.pos+1>=s.queue.
 function showLaunch(){window.sprintLaunch?.show()}
 function hideLaunch(){window.sprintLaunch?.hide()}
 document.addEventListener('click',e=>{let b=e.target.closest('button[data-act]');if(!b||b.disabled)return;let a=b.dataset.act;
+ if(a.startsWith('blind:')){blindAction(a);return}
  if(a.startsWith('visual:')){stepVisual(a==='visual:next'?1:-1);return}
  if(a==='pastePack'){try{readData($('#packText').value,'pack')}catch(err){toast(err.message)}return}
  if(a.startsWith('copyPack:')){copyPack(Number(a.split(':')[1]));return}
@@ -482,7 +630,7 @@ document.addEventListener('click',e=>{let b=e.target.closest('button[data-act]')
  else if(a==='speak'){try{const s=state.session,c=lookup(s.queue[s.pos].id);window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(c.prompt);{const voice=speechSynthesis.getVoices().find(v=>v.localService&&v.lang.startsWith('ja'));if(!voice)return toast('端末内の日本語音声が利用できません。画面で続けられます');u.voice=voice}u.onerror=()=>toast('音声を利用できません。画面で続けられます');u.lang='ja-JP';u.rate=.9;window.speechSynthesis.speak(u)}catch{toast('この端末では読み上げを利用できません')}}
  else if(a==='export'){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),d=document.createElement('a');d.href=u;d.download='ScienceSprint-backup-'+today()+'.json';d.click();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('バックアップ書き出しを開始しました')}
  else if(a==='import'||a==='pack'){importMode=a==='pack'?'pack':'backup';$('#file').value='';$('#file').click()}
- else if(a==='reset'){if(!storageOK){toast('保存エラーがあります。先にバックアップを確認してください。');return}if(confirm('学習記録と途中セッションを消去しますか？追加教材・入試日は残ります。')){const previous=state;state={...state,attempts:[],exposures:[]};state.session=null;if(!save())state=previous;render();toast(storageOK?'学習記録を消去しました':'保存エラー：変更が永続化されていません')}}
+ else if(a==='reset'){if(!storageOK){toast('保存エラーがあります。先にバックアップを確認してください。');return}if(confirm('学習記録と途中セッションを消去しますか？追加教材・入試日は残ります。')){const previous=state;state={...state,attempts:[],exposures:[],blindAttempts:[],blindSession:null};state.session=null;if(!save())state=previous;render();toast(storageOK?'学習記録を消去しました':'保存エラー：変更が永続化されていません')}}
 });
 document.addEventListener('input',e=>{
  if(e.target.id==='short'&&state.session){state.session.draft=e.target.value;save()}
@@ -514,14 +662,14 @@ async function checkOffline(){try{const cache=await caches.open(CACHE),response=
   controller.postMessage('version',[channel.port2]);
   setTimeout(()=>resolve(null),2000);
  });
- cacheReady=Boolean(active===CACHE&&controller===navigator.serviceWorker.controller&&response&&files.every(Boolean)&&navigator.serviceWorker.controller&&(await response.clone().text()).includes('science-sprint-release-4.0.0'));}catch{cacheReady=false}
- if(base.length&&page!=='study'){
+ cacheReady=Boolean(active===CACHE&&controller===navigator.serviceWorker.controller&&response&&files.every(Boolean)&&navigator.serviceWorker.controller&&(await response.clone().text()).includes('science-sprint-release-4.1.0'));}catch{cacheReady=false}
+ if(base.length&&!['study','blind'].includes(page)){
   if(page==='settings'&&$('#pastePanel')?.open){announceUpdate();return}
   render();
  }
 }
 function boot(){try{base=JSON.parse(document.getElementById('builtin-cards').textContent);if(state.custom.some(c=>base.some(b=>b.id===c.id))||!Array.isArray(base)||base.length!==60||!base.every(validCard)||new Set(base.map(c=>c.id)).size!==base.length)throw Error('教材形式エラー');
- rebuild();if(state.session&&!safeSession(state.session)){storageOK=false;loadError="途中記録の形式を確認してください";}else if(storageOK&&snapshot===null&&localStorage.getItem(OLD))save();state.session=safeSession(state.session);if(state.session?.selected!==null&&state.session&&!state.session.committed){recordSelected();save()}render();
+ rebuild();if(!blindLinksOK()){storageOK=false;loadError="診断記録の対応IDが不正です";}if(state.session&&!safeSession(state.session)){storageOK=false;loadError="途中記録の形式を確認してください";}else if(storageOK&&snapshot===null&&localStorage.getItem(OLD))save();state.session=safeSession(state.session);if(state.session?.selected!==null&&state.session&&!state.session.committed){recordSelected();save()}render();
  }catch(e){main.innerHTML='<div class="panel stack"><h2>起動できませんでした</h2><p>保存データは消去せず、再読み込みしてください。</p><button class="primary" onclick="location.reload()">再読み込み</button></div>';hideLaunch();return}
  if('serviceWorker'in navigator&&location.protocol!=='file:'){checkOffline();navigator.serviceWorker.addEventListener('controllerchange',checkOffline);navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>{swRegistration=r;watchUpdate(r);checkOffline();navigator.serviceWorker.ready.then(checkOffline);r.update().catch(()=>{})}).catch(()=>{checkOffline()});}
 }

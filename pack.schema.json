@@ -298,6 +298,51 @@
         "pattern": "^[a-zA-Z0-9_-]{1,80}$"
       },
       "uniqueItems": true
+    },
+    "insights": {
+      "type": "array",
+      "maxItems": 2000,
+      "items": {
+        "type": "object",
+        "required": [
+          "cardId",
+          "cue",
+          "diagram",
+          "transferPrompt",
+          "transferAnswer"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "cardId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+          },
+          "cue": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 999,
+            "pattern": "\\S"
+          },
+          "diagram": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 999,
+            "pattern": "\\S"
+          },
+          "transferPrompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 999,
+            "pattern": "\\S"
+          },
+          "transferAnswer": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 999,
+            "pattern": "\\S"
+          }
+        }
+      }
     }
   }
 }
