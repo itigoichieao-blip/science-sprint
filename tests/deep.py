@@ -92,6 +92,7 @@ with sync_playwright() as p:
     t.locator('.deep details summary').click();assert t.locator('.concept').count()==5
     # Advance the local test clock to the next day, without changing real clock or records.
     t.evaluate('Date.now=()=>offset(state.attempts[0].at,1)+60000')
+    click('nav:home')
     q=t.evaluate('deepPlan().map(c=>c.id)')
     assert q and len(q)<=5
     click('start:deep')
