@@ -19,6 +19,7 @@ root = Path(tmp.name)
 def deploy(folder):
     for f in ['index.html','sw.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','launch.jpg']:
         shutil.copyfile(Path(folder)/f, root/f)
+    if (Path(folder)/'assets').exists():shutil.copytree(Path(folder)/'assets',root/'assets',dirs_exist_ok=True)
 
 class Handler(http.SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs):
@@ -80,7 +81,7 @@ with sync_playwright() as p:
         import_file()
         before=t.evaluate('state')
         t=change_build('.')
-        assert t.evaluate('RELEASE')=='4.1.0'
+        assert t.evaluate('RELEASE')=='4.1.1'
         assert t.evaluate('state')==before
         assert len(json.loads(t.evaluate('portablePack(state.packs[0])'))['cards'])==len(pack['cards'])
         click('nav:settings')
@@ -153,10 +154,8 @@ with sync_playwright() as p:
     assert t.locator('.option').count()==0
     click('flip')
     click('rate:1')
-    click('next')
     click('flip')
     click('rate:2')
-    click('next')
     assert t.evaluate('weak().length===1&&due().length===0&&state.attempts.at(-1).stage===0')
     click('nav:settings')
     click('start:focus')

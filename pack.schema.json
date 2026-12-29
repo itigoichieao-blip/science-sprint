@@ -38,7 +38,7 @@
     "cards": {
       "type": "array",
       "minItems": 1,
-      "maxItems": 2000,
+      "maxItems": 10000,
       "items": {
         "type": "object",
         "required": [
@@ -301,7 +301,7 @@
     },
     "insights": {
       "type": "array",
-      "maxItems": 2000,
+      "maxItems": 10000,
       "items": {
         "type": "object",
         "required": [

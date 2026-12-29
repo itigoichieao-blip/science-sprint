@@ -7,7 +7,7 @@ import jsonschema
 
 BASE='9f2cbe150afcebeeda7ca5555375699720184454'
 def original(f):
-    return subprocess.check_output(['git','show',BASE+':'+f])
+    return (Path(os.environ['SPRINT_BASE_DIR'])/f).read_bytes() if os.getenv('SPRINT_BASE_DIR') else subprocess.check_output(['git','show',BASE+':'+f])
 
 sample=json.loads(Path('sample.json').read_text())
 jsonschema.validate(sample,json.loads(Path('pack.schema.json').read_text()))
@@ -20,6 +20,7 @@ root=Path(tmp.name)
 for f in assets:
     (root/f).write_bytes(original(f))
 
+shutil.copytree('assets',root/'assets',dirs_exist_ok=True)
 class Handler(h.SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs):
         super().__init__(*args,directory=root,**kwargs)
@@ -93,7 +94,7 @@ shutil.copy('launch.jpg',root/'launch.jpg')
 ev("swRegistration.update().then(()=>true)")
 t.wait_for_function('!!swRegistration.waiting')
 reopen()
-assert ev('RELEASE')=='4.1.0'
+assert ev('RELEASE')=='4.1.1'
 assert ev('state')==dict(old,version=3)
 assert ev('localStorage.getItem(OLD)')==oldraw
 ctx.set_offline(True)
@@ -119,7 +120,8 @@ for bad in [dict(sample,cards=sample['cards']*2),dict(sample,cards=[{}]),dict(sa
     assert '登録しました' not in put(bad)
     assert ev('state')==before
 assert '登録' in put(dict(sample,packVersion=2))
-legacy=dict(ev('base[0]'),id='legacy')
+legacy=dict(ev('base[0]'),id='legacy',prompt='Synthetic distinct legacy prompt')
+assert '登録' not in put([dict(ev('base[0]'),id='duplicate')])
 assert '登録' in put([legacy])
 assert '登録' in put(dict(title='legacy',cards=[legacy]))
 assert ev('cards.length')==65
@@ -135,11 +137,9 @@ assert not ev('state.session.revealed')
 click('flip')
 click('rate:1')
 assert ev('state.attempts.at(-1).status')=='あいまい'
-click('next')
 assert ev("state.session.mode==='writing'&&!state.session.revealed")
 click('flip')
 click('rate:2')
-click('next')
 t.fill('#short','a')
 reopen()
 click('resume')
@@ -152,11 +152,9 @@ reopen()
 assert ev('state.attempts.length')==5
 click('resume')
 click('rate:2')
-click('next')
 click('flip')
 click('rate:2')
 assert ev('state.attempts.at(-1).stage')==0
-click('next')
 t.locator('main [data-act="nav:home"]').click()
 click('nav:analysis')
 click('nav:settings')
@@ -205,6 +203,7 @@ click('nav:pick')
 for pin in sample['focusIds']:
     sub=ev('id=>lookup(id).subject',pin)
     click('tab:'+sub)
+    t.fill('#listSearch',pin);click('list:search')
     t.locator('[data-pin="'+pin+'"]').uncheck()
 assert ev('pinned().length')==0
 assert t.locator('[data-act="start:focus"]').is_disabled()
@@ -222,7 +221,7 @@ assert ev("state.attempts.at(-1).priorReveal&&!state.attempts.at(-1).independent
 if t.locator('[data-act="speak"]').count():
     click('speak')
     print('Speech action invoked. Voice output not asserted')
-click('pause')
+click('nav:home')
 for mode in ['flash','challenge']:
     click('start:'+mode)
     assert ev('state.session.mode')==mode
@@ -301,7 +300,7 @@ assert ev('state.attempts.length===1')
 assert not errors,errors
 # Confirm the actual input route distinguishes visually similar characters.
 jp=dict(sample['cards'][2],cardId='glyph',subject='japanese',category='語彙',
-        knowledgeKey='glyph',answer='土',acceptedAnswers=['土'])
+        knowledgeKey='glyph',prompt='Synthetic glyph distinction',answer='土',acceptedAnswers=['土'])
 fixture=dict(sample,packId='glyph',cards=[jp],focusIds=['glyph'])
 assert '登録' in put(fixture)
 click('nav:home')

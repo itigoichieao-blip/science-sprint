@@ -14,6 +14,7 @@ assert new['cards']==old['cards']
 assert len(new['insights'])==len(new['cards'])
 tmp=tempfile.TemporaryDirectory(); root=Path(tmp.name)
 for f in ['index.html','sw.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','launch.jpg']: shutil.copyfile(f,root/f)
+shutil.copytree('assets',root/'assets',dirs_exist_ok=True)
 class Handler(http.SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs):super().__init__(*args,directory=root,**kwargs)
     def log_message(self,*args):pass
