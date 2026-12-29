@@ -80,7 +80,7 @@ with sync_playwright() as p:
         import_file()
         before=t.evaluate('state')
         t=change_build('.')
-        assert t.evaluate('RELEASE')=='4.0.0'
+        assert t.evaluate('RELEASE')=='4.1.0'
         assert t.evaluate('state')==before
         assert len(json.loads(t.evaluate('portablePack(state.packs[0])'))['cards'])==len(pack['cards'])
         click('nav:settings')
