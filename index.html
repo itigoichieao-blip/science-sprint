@@ -37,12 +37,17 @@
 .deep{margin:16px 0;min-width:0}.flash.revealed:disabled{opacity:1}.deep summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:bold}.concept{border-top:1px solid var(--line);padding-top:12px}.concept-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}.concept-grid span{padding:8px;background:var(--pale);border-radius:8px;font-size:14px}.concept-grid small{display:block;color:var(--sub)}.diagram{padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#163c50}.diagram svg{width:100%;height:auto;max-height:210px;display:block}.deep #visualStep{white-space:nowrap;flex-shrink:0}.deep #deepVisual .row button{flex:1;width:auto;min-width:0}.diagram p{font-size:14px;margin:8px 0 0}.numberline,.direction{display:flex;align-items:center;justify-content:space-around;gap:3px;padding:12px 0}.numberline span{display:flex;align-items:center;gap:5px}.numberline b,.direction b{background:#e1f3f4;border:1px solid #7ebac0;padding:8px;border-radius:8px}.mixbar{display:flex;overflow:hidden;border-radius:8px;height:35px;border:1px solid #50869b;margin:12px 0}
 .blind-panel{margin-top:16px}.blind-count{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}.blind-count span{padding:10px;border:1px solid var(--line);border-radius:12px;font-size:12px;color:var(--sub)}.blind-count b{display:block;font-size:17px;color:var(--ink)}.insight summary{font-weight:700;cursor:pointer;padding:8px 0}.insight details details{margin-top:10px}.relation-diagram{padding:10px;border:1px solid var(--line);border-radius:14px;display:grid;gap:10px;margin:12px 0;overflow-wrap:anywhere}.relation-line{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px}.relation-node{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:7px 9px;max-width:100%;font-size:14px;line-height:1.5;text-align:center}.relation-arrow{font-weight:800;color:var(--ink);font-size:18px}.blind-panel .primary{min-height:48px}
 
-</style><meta name="science-sprint-release" content="science-sprint-release-4.1.0"><title>Science Sprint</title></head>
+/* Original Science Sprint design — CSS fallback, not Rive. */
+.primary,.secondary,.option,.tile,.rates button,.flash:not(:disabled){position:relative;box-shadow:0 4px 0 color-mix(in srgb,var(--dark) 35%,var(--line));margin-bottom:4px;transition:transform .07s,box-shadow .07s,background .13s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.primary{box-shadow:0 5px 0 color-mix(in srgb,var(--brand) 65%,#082835);margin-bottom:5px}.primary:active:not(:disabled),.secondary:active:not(:disabled),.option:active:not(:disabled),.tile:active:not(:disabled),.rates button:active:not(:disabled),.flash:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--line)}.option:disabled{box-shadow:none}.primary:focus-visible,.secondary:focus-visible{outline-offset:4px}.profile-trigger{display:flex;gap:8px;align-items:center;background:var(--paper);border:1px solid var(--line);color:var(--ink);padding:6px 10px;font-size:13px;min-height:44px;box-shadow:0 3px 0 var(--line)}.profile-trigger svg{height:18px;width:18px}.profile-trigger:active{transform:translateY(3px);box-shadow:none}.profile-card{display:grid;gap:10px;text-align:center}.profile-card>img{height:88px;width:88px;border-radius:22px;justify-self:center}.mission{display:flex;align-items:center;gap:10px;min-width:0;border-top:1px solid var(--line);padding-top:12px}.mission>div{flex:1;min-width:0}.mission small{display:block;color:var(--sub);margin:4px 0}.gems{display:inline-flex;align-items:center;gap:6px;font-weight:800;white-space:nowrap}.gem-icon,.gem-rain i{display:inline-block;width:22px;height:25px;clip-path:polygon(50% 0,94% 25%,96% 65%,50% 100%,4% 65%,6% 25%);background:conic-gradient(from 60deg,#8df4ff 0deg 65deg,#138fc9 65deg 145deg,#0785d8 145deg 210deg,#54d7f5 210deg 295deg,#b3fcff 295deg 360deg);vertical-align:middle}.vault{text-align:center;max-width:560px;margin:auto;overflow:hidden;display:grid;gap:12px;padding:18px}.vault .row .plain{width:auto}.vault-stage{position:relative;isolation:isolate;min-height:310px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 54%,color-mix(in srgb,var(--tier) 32%,transparent),transparent 65%);border-radius:22px;overflow:hidden}.vault-touch{position:relative;width:min(100%,300px);aspect-ratio:1.17;background:transparent;min-height:auto;box-shadow:none;touch-action:manipulation;z-index:2}.vault-touch:active:not(:disabled){transform:scale(.96)}.vault-touch:disabled{opacity:1;animation:none}.vault-touch img{position:absolute;width:100%;height:100%;object-fit:contain;left:0;top:0;pointer-events:none}.vault-touch:not(:disabled) .vault-base{animation:vault-idle 2.7s ease-in-out infinite}.vault-lid{display:none}.opened .vault-base{clip-path:inset(51% 0 0 0)}.opened .vault-lid{display:block;clip-path:inset(0 0 49% 0);transform:translateY(-16%) rotateX(22deg);animation:lid-open .24s ease-out}.opened .vault-touch:before{content:'';position:absolute;inset:30% 12% 28%;background:radial-gradient(ellipse,#fff,#56d6fd66 48%,transparent 70%);filter:blur(8px);animation:reward-light .4s ease-out}.vault-tier{color:var(--tier);text-shadow:0 1px 0 #18384633;letter-spacing:.07em}.vault-dots{display:flex;gap:8px;justify-content:center}.vault-dots i{width:35px;height:8px;background:var(--line);border-radius:5px}.vault-dots i.used{background:var(--tier)}.flashfx:after{content:'';position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse at center,#fff 0%,#d4faff88 20%,transparent 62%);animation:vault-flash .18s ease-out forwards}.gem-rain{position:absolute;inset:0;pointer-events:none;z-index:3}.gem-rain i{position:absolute;left:var(--x);top:-30px;width:clamp(15px,5vw,24px);animation:gem-fall .65s cubic-bezier(.25,.75,.48,1) both;animation-delay:calc(var(--i)*18ms);transform:translateY(0) rotate(calc(var(--i)*43deg))}.reward-count{font-size:32px;font-weight:900;color:#168eb5}.chest-collection{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center}.chest-collection img{display:block;width:100%;height:auto}.chest-collection small{font-size:9px;display:block}.chest-collection b{display:block}.feedback.near{border-color:#a27b13;color:var(--ink);background:color-mix(in srgb,#e9bd45 24%,var(--paper))}.knowledge-controls{display:grid;gap:7px}.paged{display:flex;gap:8px;align-items:center;justify-content:center;margin:12px 0}.paged button{min-height:44px}.launch-core .hex3d{inset:3%;animation:crystal-genesis .82s cubic-bezier(.16,.8,.3,1) both;transform-style:preserve-3d}.launch-core .hex3d .face{background:url('./launch.jpg') 50% 19%/269% auto no-repeat;transform:none;filter:drop-shadow(0 0 5px #50d8fb)}.launch-core .hex3d .back,.launch-core .hex3d .edge{display:none}.launch-core .hex3d:after{content:'';position:absolute;inset:0;clip-path:polygon(50% 0,95% 25%,95% 75%,50% 100%,5% 75%,5% 25%);background:linear-gradient(115deg,transparent 35%,#b4f6ff9e 45%,transparent 55%);animation:crystal-scan .8s both;mix-blend-mode:screen;pointer-events:none}.launch-core .orbit{animation:pulse 1s ease-out}.launch-core .pulse{animation:pulse 1s ease-out}.loadline:after{animation:load .85s ease-out both}
+@keyframes crystal-genesis{0%{opacity:0;transform:perspective(500px) rotateY(-148deg) scale(.84);filter:brightness(2)}100%{opacity:1;transform:perspective(500px) rotateY(0) scale(1);filter:brightness(1)}}@keyframes crystal-scan{from{opacity:0;transform:translateX(-70%)}50%{opacity:.9}to{opacity:0;transform:translateX(70%)}}@keyframes vault-idle{0%,100%{transform:translateY(0);filter:drop-shadow(0 0 8px var(--tier))}50%{transform:translateY(-2px) rotate(.35deg);filter:drop-shadow(0 0 14px var(--tier))}}@keyframes vault-flash{from{opacity:.88}to{opacity:0}}@keyframes lid-open{from{transform:translateY(0)}to{transform:translateY(-16%) rotateX(22deg)}}@keyframes reward-light{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}@keyframes gem-fall{0%{top:-30px;opacity:0}18%{opacity:1}75%{top:78%;opacity:1}90%{top:69%;opacity:1}100%{top:81%;opacity:.85}}
+@media(max-width:760px){#topStats .status{display:none}.mission{gap:6px}.vault-stage{min-height:240px}.vault-touch{max-width:270px}.profile-trigger{font-size:12px;padding:5px 7px}.profile-card .strip{gap:6px}}@media(prefers-reduced-motion:reduce){.vault-touch,.vault-touch .vault-base,.vault-stage:after,.gem-rain i,.launch-core .hex3d,.launch-core .hex3d:after{animation:none!important}.gem-rain{display:none}.vault-stage:after{display:none}.primary:active,.secondary:active{transform:none}}
+
+</style><meta name="science-sprint-release" content="science-sprint-release-4.1.1"><title>Science Sprint</title></head>
 <body><div id="launch" hidden aria-label="Science Sprint 起動中"><div class="launch-core"><div class="orbit"></div><div class="hex3d"><div class="hex face"></div><div class="hex back"></div><div class="hex edge"></div></div><div class="pulse"></div></div><h1>Science <em>Sprint.</em></h1><p>知る、その先へ。</p><div class="loadline"></div><button id="skip" class="plain">スキップ</button></div>
-<div class="shell"><aside id="sidebar"><div class="brand"><img src="./icon-192.png" alt=""><div>Science <em>Sprint.</em><small>理科・国語・算数</small></div></div><nav id="nav" aria-label="メインナビゲーション"></nav><div class="sidefoot"><span class="dot"></span> <span id="offlineDesktop">オフライン準備中</span><small>データはこの端末に保存</small></div></aside><div class="workspace"><header><div class="mobilebrand"><img src="./icon-192.png" alt="">Science <em>Sprint.</em></div><div id="topStats"></div></header><main id="main" tabindex="-1"><div class="panel stack"><h2>学習を準備しています</h2><p>画面が切り替わらない場合は再読み込みしてください。保存データは削除しないでください。</p><button class="primary" onclick="location.reload()">再読み込み</button><noscript>JavaScriptを有効にしてください。</noscript></div></main><footer>Science Sprint · Web v4.1.0</footer></div></div><div id="toast" role="status" aria-live="polite"></div><input type="file" id="file" hidden><script>
+<div class="shell"><aside id="sidebar"><div class="brand"><img src="./icon-192.png" alt=""><div>Science <em>Sprint.</em><small>理科・国語・算数</small></div></div><nav id="nav" aria-label="メインナビゲーション"></nav><div class="sidefoot"><span class="dot"></span> <span id="offlineDesktop">オフライン準備中</span><small>データはこの端末に保存</small></div></aside><div class="workspace"><header><div class="mobilebrand"><img src="./icon-192.png" alt="">Science <em>Sprint.</em></div><div id="topStats"></div></header><main id="main" tabindex="-1"><div class="panel stack"><h2>学習を準備しています</h2><p>画面が切り替わらない場合は再読み込みしてください。保存データは削除しないでください。</p><button class="primary" onclick="location.reload()">再読み込み</button><noscript>JavaScriptを有効にしてください。</noscript></div></main><footer>Science Sprint · Web v4.1.1</footer></div></div><div id="toast" role="status" aria-live="polite"></div><input type="file" id="file" hidden><script>
 (function(){const l=document.getElementById('launch'), b=document.getElementById('skip');let t;
  function hide(){clearTimeout(t);l.classList.remove('launch-active');l.classList.add('gone');l.hidden=true;}
- function show(){clearTimeout(t);l.hidden=false;l.classList.remove('gone','launch-active');void l.offsetHeight;l.classList.add('launch-active');t=setTimeout(hide,window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?120:2600);}
+ function show(){clearTimeout(t);l.hidden=false;l.classList.remove('gone','launch-active');void l.offsetHeight;l.classList.add('launch-active');t=setTimeout(hide,window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?80:900);}
  b.addEventListener('click',hide);window.sprintLaunch={hide,show};show();
 })();
 </script>
@@ -57,7 +62,7 @@ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fresh=()=>({version:3,attempts:[],custom:[],session:null,exam:'',sound:false});
 let state=fresh(), base=[], cards=[], page='home', category='', cacheReady=false, storageOK=true, importMode='backup', noticeTimer, result=null, timer=null;
 let loadError='';
-const RELEASE='4.1.0', CACHE='science-sprint-v4.1.0';
+const RELEASE='4.1.1', CACHE='science-sprint-v4.1.1';
 let swRegistration=null;
 const subjects={science:'理科',japanese:'国語',math:'算数'};
 const groups={science:CATS,japanese:['漢字の読み','漢字の書き','語彙','同音異義語','対義語、類義語','四字熟語','慣用句','ことわざ'],math:['公式','公式の成立条件','単位換算','頻出数値','その他の短時間暗記事項']};
@@ -71,24 +76,84 @@ const str=x=>typeof x==='string'&&x.trim().length>0&&x.length<1000;
 const list=(a,test)=>Array.isArray(a)&&a.every(test)&&unique(a).length===a.length;
 const version=n=>Number.isSafeInteger(n)&&n>0;
 const builtinInsights=[{"cardId":"SPR-PHY-01","cue":"物体の重さでなく排水の重さを見る","diagram":"水中の物体→押しのけた水→その重さ分の浮力","transferPrompt":"水を20g押しのける物体の浮力は何g重？","transferAnswer":"20g重"},{"cardId":"SPR-PHY-02","cue":"完全に沈んだ体積と液体の密度が一定か見る","diagram":"浅い位置：排水50cm³↔深い位置：排水50cm³＝浮力は同じ","transferPrompt":"同じ体積を沈めたまま水より密度が大きい液体に替えると浮力は？","transferAnswer":"大きくなる"},{"cardId":"SPR-PHY-03","cue":"自然長を引いた伸びだけを比例で扱う","diagram":"荷重1倍→伸び1倍↔荷重2倍→伸び2倍","transferPrompt":"比例範囲で50gで3cm伸びるばね。150gなら何cm伸びる？","transferAnswer":"9cm"},{"cardId":"SPR-PHY-04","cue":"荷重0の全長を確認する","diagram":"自然長＋伸び＝全長","transferPrompt":"自然長8cm、伸び3cmなら全長は？","transferAnswer":"11cm"},{"cardId":"SPR-PHY-05","cue":"支点から力の作用線までの垂直距離を見る","diagram":"左：20g重×6cm＝右：30g重×4cm","transferPrompt":"左10g重が支点から12cmの位置。右6cmでつり合う力は？","transferAnswer":"20g重"},{"cardId":"SPR-PHY-06","cue":"頂点と対辺の中点を結ぶ線を探す","diagram":"頂点A→辺BCの中点；頂点B→辺CAの中点；交点＝重心","transferPrompt":"均一な三角形で1本の中線上の重心は、頂点から中点までの何分の何？","transferAnswer":"3分の2"},{"cardId":"SPR-PHY-07","cue":"滑車が固定されているかを区別する","diagram":"重り↑↔手で引く向き↓；糸の張力は同じ","transferPrompt":"摩擦のない定滑車で60g重を持ち上げる力は？","transferAnswer":"60g重"},{"cardId":"SPR-PHY-08","cue":"分岐点に出入りする電流を合計する","diagram":"流入300mA→枝100mA＋枝200mA","transferPrompt":"流入0.5A、片方の枝が0.2A。他方は？","transferAnswer":"0.3A"},{"cardId":"SPR-PHY-09","cue":"測りたい部分と同じ電流が流れる経路を見る","diagram":"電池→電流計→豆電球→電池","transferPrompt":"豆電球の電流を測るとき電流計を両端につなぐか、途中に入れるか？","transferAnswer":"途中に直列に入れる"},{"cardId":"SPR-PHY-10","cue":"測りたい部品の両端の電位差を見る","diagram":"部品の左端↔電圧計↔部品の右端（並列）","transferPrompt":"豆電球の両端の電圧を調べたい。計器は何で、接続は？","transferAnswer":"電圧計、並列"},{"cardId":"SPR-PHY-11","cue":"鏡面ではなく法線から角度を測る","diagram":"入射光30°↔法線↔反射光30°","transferPrompt":"入射光が鏡面と20°なら法線との反射角は何度？","transferAnswer":"70°"},{"cardId":"SPR-PHY-12","cue":"入射光が光軸に平行かを見る","diagram":"平行光→凸レンズ→焦点","transferPrompt":"平行な太陽光を凸レンズに通し、一点付近に集める。レンズからその点までの距離は？","transferAnswer":"焦点距離"},{"cardId":"SPR-PHY-13","cue":"温度上昇と状態変化を区別する","diagram":"加熱→沸騰中：液体→気体；温度ほぼ一定","transferPrompt":"水と氷が共存して融けているとき、標準気圧で温度はおよそ？","transferAnswer":"0℃"},{"cardId":"SPR-PHY-14","cue":"1秒当たりの振動回数と振れ幅を区別する","diagram":"振動数大→音高い↔振幅大→音大きい","transferPrompt":"振動数を同じにして振幅だけ大きくした。主に変わるのは？","transferAnswer":"音の大きさ"},{"cardId":"SPR-PHY-15","cue":"質量を体積で割り単位をつける","diagram":"質量40g÷体積20cm³＝密度2g/cm³","transferPrompt":"質量45g、体積15cm³の密度は？","transferAnswer":"3g/cm³"},{"cardId":"SPR-CHE-01","cue":"酸の質量と中和液の濃さをそろえる","diagram":"同質量の酸A→塩基10g↔酸B→塩基20g","transferPrompt":"同質量の酸を中和する同濃度の塩基がA15g、B30g。酸の濃さA:Bは？","transferAnswer":"1:2"},{"cardId":"SPR-CHE-02","cue":"指示薬の色を酸性・中性・アルカリ性で対比する","diagram":"酸性：黄↔中性付近：緑↔アルカリ性：青","transferPrompt":"BTBが黄色の水溶液は酸性かアルカリ性か？","transferAnswer":"酸性"},{"cardId":"SPR-CHE-03","cue":"色が中間であることを確認する","diagram":"黄（酸性）→緑（中性付近）→青（アルカリ性）","transferPrompt":"酸性の液を中性付近になるまで中和したときBTBの色は？","transferAnswer":"緑色"},{"cardId":"SPR-CHE-04","cue":"溶けた溶質と溶媒の合計を分母にする","diagram":"溶質15g＋水85g＝溶液100g","transferPrompt":"15gの塩が85gの水に全て溶けたとき分母は何g？","transferAnswer":"100g"},{"cardId":"SPR-CHE-05","cue":"溶液の全質量を先に求める","diagram":"10g＋90g＝100g；10÷100×100＝10%","transferPrompt":"食塩20g、水180gの食塩水の濃度は？","transferAnswer":"10%"},{"cardId":"SPR-CHE-06","cue":"両方が反応できる成分量を比較する","diagram":"酸：不足↔塩基：余り→アルカリ性","transferPrompt":"同じ体積を混ぜ、塩基が過不足なく反応する量より多い場合、液性は？","transferAnswer":"アルカリ性"},{"cardId":"SPR-CHE-07","cue":"酸と塩基の組合せで生じる塩を区別する","diagram":"塩酸＋水酸化ナトリウム→塩化ナトリウム＋水","transferPrompt":"塩酸と水酸化ナトリウムの中和で食塩以外に生じる物質は？","transferAnswer":"水"},{"cardId":"SPR-CHE-08","cue":"白濁は気体そのものの色でなく生成物を見る","diagram":"二酸化炭素＋石灰水→炭酸カルシウムの粒→白濁","transferPrompt":"石灰水の白濁が示す典型的な気体は？","transferAnswer":"二酸化炭素"},{"cardId":"SPR-CHE-09","cue":"金属の種類と酸の組合せを見る","diagram":"亜鉛＋うすい塩酸→水素（気体）","transferPrompt":"亜鉛とうすい塩酸の反応を観察した。主に生じる気体の名称は？","transferAnswer":"水素"},{"cardId":"SPR-CHE-10","cue":"速さと最終生成量を分けて考える","diagram":"粒大：表面積小→遅い↔粉末：表面積大→速い；反応量同じ","transferPrompt":"同質量の亜鉛を粉末にして十分な同じ酸と反応させる。反応時間は一般に？","transferAnswer":"短くなる"},{"cardId":"SPR-CHE-11","cue":"余った物質でなく先に尽きる物質を見る","diagram":"A増加→反応増加→B使い切り→頭打ち","transferPrompt":"Bが使い切られた後、同条件で生成量をさらに増やすには何を増やす？","transferAnswer":"不足しているB"},{"cardId":"SPR-CHE-12","cue":"どちらの色の紙が何色に変わったか見る","diagram":"青リトマス→赤（酸性）↔赤リトマス→青（アルカリ性）","transferPrompt":"赤色リトマス紙を青に変える液性は？","transferAnswer":"アルカリ性"},{"cardId":"SPR-CHE-13","cue":"体積割合の大小を比べる","diagram":"空気およそ100：窒素78＋酸素21＋その他1","transferPrompt":"乾燥空気100Lに窒素はおよそ何L含まれる？","transferAnswer":"78L"},{"cardId":"SPR-CHE-14","cue":"燃える物質の元素と酸素が十分かを見る","diagram":"炭素→二酸化炭素；水素→水","transferPrompt":"炭素だけが十分な酸素で完全燃焼すると主に何ができる？","transferAnswer":"二酸化炭素"},{"cardId":"SPR-CHE-15","cue":"水と溶質の揮発性を区別する","diagram":"食塩水→水蒸気＋残る食塩","transferPrompt":"食塩水の水だけを蒸発させると、残る溶質の質量はどうなる？","transferAnswer":"変わらない"},{"cardId":"SPR-BIO-01","cue":"体表・呼吸・生活史で分類する","diagram":"ヤモリ：うろこ・肺→は虫類↔イモリ：幼生えら→両生類","transferPrompt":"ヤモリとトカゲはどちらも何類？","transferAnswer":"は虫類"},{"cardId":"SPR-BIO-02","cue":"幼生と成体の呼吸を区別する","diagram":"イモリ：幼生えら→成体肺・皮膚","transferPrompt":"カエルのように幼生期と成体で生活が変わるイモリは何類？","transferAnswer":"両生類"},{"cardId":"SPR-BIO-03","cue":"見た目だけでなく分類上の目を確認する","diagram":"カメムシ目：アブラムシ・セミ・カメムシ↔バッタ目：バッタ","transferPrompt":"セミとカメムシは同じ目か？","transferAnswer":"同じカメムシ目"},{"cardId":"SPR-BIO-04","cue":"発育零点を引き、負なら0とする","diagram":"日平均20℃−発育零点10℃＝有効10℃日","transferPrompt":"発育零点12℃、日平均9℃の日の有効温度は？","transferAnswer":"0℃"},{"cardId":"SPR-BIO-05","cue":"発芽と発芽後の成長条件を分ける","diagram":"水＋酸素＋適温→一般的な発芽","transferPrompt":"水も適温もあるが酸素がない。一般的な発芽は可能か？","transferAnswer":"発芽しにくい"},{"cardId":"SPR-BIO-06","cue":"光合成の材料と生成物を分ける","diagram":"水＋二酸化炭素＋光→有機物＋酸素","transferPrompt":"光合成で放出される主な気体は？","transferAnswer":"酸素"},{"cardId":"SPR-BIO-07","cue":"光合成の有無と呼吸の有無を別々に見る","diagram":"昼：光合成＋呼吸↔夜：呼吸","transferPrompt":"暗い部屋の植物は通常光合成と呼吸のどちらを続ける？","transferAnswer":"呼吸"},{"cardId":"SPR-BIO-08","cue":"葉が水と空気のどちらに接するか見る","diagram":"空気↑：気孔（表）／水↓：葉の裏","transferPrompt":"浮葉植物で主な気孔が表にある利点は？","transferAnswer":"空気と気体交換しやすい"},{"cardId":"SPR-BIO-09","cue":"筋肉のエネルギー需要から運搬機能を考える","diagram":"運動→酸素需要増・CO₂排出増→呼吸・脈拍増","transferPrompt":"運動で脈拍が増えると血液による酸素の運搬はどうなりやすい？","transferAnswer":"単位時間当たり増える"},{"cardId":"SPR-BIO-10","cue":"卵や稚魚に危害を与えるものを考える","diagram":"親と同居→捕食の可能性↔別容器→食害防止","transferPrompt":"親から離すと防げる危険の一例は？","transferAnswer":"卵や稚魚が食べられること"},{"cardId":"SPR-BIO-11","cue":"食べられる側から食べる側へ関係をたどる","diagram":"草→バッタ→カエル（食物の移動）","transferPrompt":"草を食べるバッタは生産者か消費者か？","transferAnswer":"消費者"},{"cardId":"SPR-BIO-12","cue":"深い場所に届く光の量を考える","diagram":"プランクトン増→濁り増→深部の光減→光合成低下","transferPrompt":"水が澄んで他の条件が同じなら深部の光合成はどうなりやすい？","transferAnswer":"強まりやすい"},{"cardId":"SPR-BIO-13","cue":"体のどの部分に何対の脚が付くか見る","diagram":"頭部｜胸部：3対の脚｜腹部","transferPrompt":"昆虫の脚は胸部と腹部のどちらに付く？","transferAnswer":"胸部"},{"cardId":"SPR-BIO-14","cue":"水の移動方向と光合成産物の移動を対比する","diagram":"根→道管→葉↔葉→師管→各部","transferPrompt":"根から吸った水を運ぶ管が道管なら光合成産物を主に運ぶ管は？","transferAnswer":"師管"},{"cardId":"SPR-BIO-15","cue":"柱頭に花粉が付く段階と受精を分ける","diagram":"花粉が柱頭へ→受粉→花粉管→受精","transferPrompt":"受粉した時点で受精は必ず終わっているか？","transferAnswer":"いいえ"},{"cardId":"SPR-EAR-01","cue":"低気圧の中心と前線ののびる方向を見る","diagram":"北↑；低気圧→南東：温暖前線；南西：寒冷前線","transferPrompt":"典型的な低気圧で中心から南東にのびる前線は？","transferAnswer":"温暖前線"},{"cardId":"SPR-EAR-02","cue":"減らす・再使用・再資源化を区別する","diagram":"減らす：リデュース↔再使用：リユース↔再資源化：リサイクル","transferPrompt":"空きびんを洗って同じびんとして再利用するのは？","transferAnswer":"リユース"},{"cardId":"SPR-EAR-03","cue":"出没方向を対にし、南北をそろえる","diagram":"南東から出る→南の空→南西へ沈む","transferPrompt":"日本で月が真東より北寄りから出る場合、平らな地平線で沈む方向は？","transferAnswer":"真西より北寄り"},{"cardId":"SPR-EAR-04","cue":"変化前後の液体・気体を区別する","diagram":"液体の水→水蒸気（蒸発）","transferPrompt":"水蒸気が冷えて液体の水になる変化は？","transferAnswer":"凝結"},{"cardId":"SPR-EAR-05","cue":"目に見える粒と気体を区別する","diagram":"水蒸気（気体）→冷却→水滴（霧）","transferPrompt":"霧の粒が気体でなく液体なのはどの状態変化のため？","transferAnswer":"凝結"},{"cardId":"SPR-EAR-06","cue":"同じ温度での最大水蒸気量を分母にする","diagram":"実際6g/m³÷飽和12g/m³×100＝50%","transferPrompt":"飽和量16g/m³、実際8g/m³なら湿度は？","transferAnswer":"50%"},{"cardId":"SPR-EAR-07","cue":"削る・運ぶ・たまるを区別する","diagram":"侵食→運ぱん→堆積","transferPrompt":"河口近くで土砂がたまる働きは何？","transferAnswer":"堆積"},{"cardId":"SPR-EAR-08","cue":"元の粒子の種類を確認する","diagram":"泥→泥岩；砂→砂岩；礫→礫岩","transferPrompt":"小石などの礫が固まってできた堆積岩は？","transferAnswer":"礫岩"},{"cardId":"SPR-EAR-09","cue":"地震全体の規模か各地点の揺れかを見る","diagram":"地震1回：マグニチュード↔地点A・B：異なる震度","transferPrompt":"同じ地震でも地点ごとに異なる揺れの強さの指標は？","transferAnswer":"震度"},{"cardId":"SPR-EAR-10","cue":"波の伝わる速さと到着順を区別する","diagram":"震源→P波（速い）→S波（遅い）","transferPrompt":"初期微動の後に一般に届く波は何波？","transferAnswer":"S波"},{"cardId":"SPR-EAR-11","cue":"液体がせん断変形を支えられるか考える","diagram":"固体：P波・S波↔液体：P波のみ","transferPrompt":"液体中も伝わる地震波はP波とS波のどちら？","transferAnswer":"P波"},{"cardId":"SPR-EAR-12","cue":"春分・秋分の赤緯0°を条件に見る","diagram":"直角90°−緯度35°＝高度55°","transferPrompt":"北緯40°の春分の南中高度は？","transferAnswer":"約50°"},{"cardId":"SPR-EAR-13","cue":"影を落とす天体が中央かを見る","diagram":"太陽→月（遮る）→地球（日食）","transferPrompt":"地球上で太陽が月に隠されるとき月は地球と太陽のどちら側？","transferAnswer":"太陽側"},{"cardId":"SPR-EAR-14","cue":"地球の影に月が入る位置を確認する","diagram":"太陽→地球（影）→月（月食）","transferPrompt":"月食は満月と新月のどちらのころに起きる？","transferAnswer":"満月のころ"},{"cardId":"SPR-EAR-15","cue":"地表付近と上空の風を区別する","diagram":"日本付近の上空：西→東","transferPrompt":"偏西風に乗って移動する典型的な中緯度の低気圧はどちらへ？","transferAnswer":"東方向"}];
+// Offline answer evaluation: exact registered alternatives plus conservative numeric rules.
+const normalizeAnswer=x=>String(x??'').trim().normalize('NFC');
+const numericText=x=>normalizeAnswer(x).normalize('NFKC').replace(/[−–]/g,'-').replace(/\s+/g,'');
+const units={mm:['length',.001],cm:['length',.01],m:['length',1],km:['length',1000],mg:['mass',.001],g:['mass',1],kg:['mass',1000],秒:['time',1],分:['time',60],時間:['time',3600],日:['day',1],mL:['volume',1],L:['volume',1000],cm3:['volume',1],mm3:['volume',.001],m3:['volume',1000000],cm2:['area',.0001],m2:['area',1],km2:['area',1000000],'m/s':['speed',1],'km/h':['speed',1000/3600],'km/s':['speed',1000],'%':['percent',1],'度':['angle',1],'℃':['tempdelta',1],'°C':['tempdelta',1],'歳':['age',1],'通り':['ways',1],'個':['count',1],'本':['sticks',1],'点':['points',1],'匹':['animals',1],'倍':['ratio',1],'回':['times',1],'試合':['matches',1],'枚':['sheets',1]};
+const unitKeys=Object.keys(units).sort((a,b)=>b.length-a.length);
+function numValue(x){if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:\/[+-]?(?:\d+(?:\.\d*)?|\.\d+))?$/.test(x))return null;let [a,b='1']=x.split('/').map(Number);const v=a/b;return Number.isFinite(v)&&b!==0?v:null}
+function quantity(x){x=numericText(x).replace(/平方センチメートル/g,'cm2').replace(/立方センチメートル/g,'cm3').replace(/cm\^([23])/g,'cm$1').replace(/m\^([23])/g,'m$1').replace(/ℓ/g,'L');let u=unitKeys.find(k=>x.endsWith(k));let raw=u?x.slice(0,-u.length):x;let n=numValue(raw);return n===null?null:{n,u:u||'',raw}}
+function sameNumber(a,b){return Math.abs(a-b)<=1e-10*Math.max(Math.abs(a),Math.abs(b),1)}
+function ratioValue(x){const p=numericText(x).split(':');if(p.length!==2)return null;const a=numValue(p[0]),b=numValue(p[1]);return a!==null&&a>=0&&b!==null&&b>0?a/b:null}
+function requestedUnit(c){const p=numericText(c.prompt);return unitKeys.find(k=>p.includes('何'+k))||''}
+function gradeShort(c,input){
+ const a=normalizeAnswer(input),answers=(c.acceptedAnswers||[c.answer]).map(normalizeAnswer), exact=answers.includes(a), req=requestedUnit(c), required=/単位(?:を|も)(?:つけ|付け|書)|単位必須/.test(c.prompt);
+ const ok=(reason='登録された許容解です')=>({kind:'correct',reason}),near=reason=>({kind:'near',reason}),bad=(reason='正答例と一致しません')=>({kind:'wrong',reason});
+ const aq=quantity(a), ex=answers.map(quantity).filter(Boolean);const numeric=ex.length>0&&subject(c)!=='japanese';
+ if(exact){if(required&&numeric&&aq&&!aq.u)return near('数値は正解。指定の単位も書こう');return ok()}
+ if(subject(c)==='japanese')return bad('登録された表記・同義語と一致しません。別解は解答例と照合してください');
+ const ar=ratioValue(a), ratios=answers.map(ratioValue).filter(v=>v!==null);if(ar!==null&&ratios.some(v=>sameNumber(v,ar)))return ok('同じ比です');
+ if(numeric&&aq){for(const q of ex){const target=q.u||req;const unitCompatible=aq.u&&target&&units[aq.u][0]===units[target][0];
+  if(aq.u&& !target)continue;
+  if(aq.u&&target&&!unitCompatible){if(sameNumber(aq.n,q.n))return near('数値は一致していますが、単位が違います');continue}
+  const matched=unitCompatible?sameNumber(aq.n*units[aq.u][1],q.n*units[target][1]):sameNumber(aq.n,q.n);
+  if(!matched)continue;
+  if(!aq.u&&required)return near('数値は正解。単位も書こう');
+  if(aq.u&&req&&aq.u!==req)return near('量は同じですが、指定された単位で表そう');
+  if(/分数で/.test(c.prompt)&&!aq.raw.includes('/'))return near('値は正解。分数で表そう');
+  if(/小数で/.test(c.prompt)&&aq.raw.includes('/'))return near('値は正解。小数で表そう');
+  return ok('同じ数値・単位です');
+ }}
+ if(answers.some(v=>v.normalize('NFKC')===a.normalize('NFKC')))return ok('表記の違いのみです');
+ const parts=x=>x.split(/[、，,]/).map(v=>v.trim()).filter(Boolean);
+ if(answers.some(v=>{const e=parts(v),p=parts(a);return e.length>1&&p.length>0&&p.length<e.length&&p.every(x=>e.includes(x))}))return near('一部は正解。残りの答えも確認しよう');
+ if(!numeric&&!ratios.length)return {kind:'review',reason:'登録された許容解では未判定です。自由記述・別解は解答例と照合してください'};
+ return bad('正答例と一致しません。未知の別解・立式の妥当性は自動では判定しません');
+}
+const graded=(c,s)=>s.mode==='short'?gradeShort(c,s.selected):{kind:s.selected===c.answer?'correct':'wrong',reason:''};
+
+// Crystal Vault: fixed probabilities, non-purchasable rewards. Outcomes and ledger are saved together.
+const VAULT_RANKS=['BRONZE','SILVER','GOLD','PLATINUM'], VAULT_CHANCE=[.65,.4,.2], VAULT_RANGE=[[5,15],[15,35],[40,80],[100,200]], VAULT_COLORS=['#c98755','#648eb7','#d8a92f','#30bbc7'];
+const vaultItems=()=>state.vault?.chests||[], gems=()=>vaultItems().reduce((n,c)=>n+(c.reward||0),0);
+function validVault(s){if(s.vault===undefined)return true;let cs=s.vault?.chests;if(!Array.isArray(cs)||!list(cs.map(c=>c?.id),x=>typeof x==='string'&&/^\d{4}-\d{1,2}-\d{1,2}:[123]$/.test(x)))return false;
+ return cs.every(c=>c&&Number.isInteger(c.rank)&&c.rank>=0&&c.rank<=3&&Array.isArray(c.rolls)&&c.rolls.length<=4&&c.rolls.every(v=>typeof v==='boolean')&&c.rolls.filter(Boolean).length===c.rank&&(!c.rolls.slice(0,-1).filter(Boolean).length||c.rolls.slice(0,-1).filter(Boolean).length<3)&&Number.isFinite(c.earnedAt)&&((c.rolls.length===4||c.rank===3)?Number.isInteger(c.reward)&&c.reward>=VAULT_RANGE[c.rank][0]&&c.reward<=VAULT_RANGE[c.rank][1]&&Number.isFinite(c.claimedAt):c.reward===null&&c.claimedAt===null));}
+function missionProgress(){const td=today(),dayStart=midnight(Date.now()),uniqueToday=new Set(),lastPrior=new Map(),recalled=new Set(),reason=new Set();
+ for(const a of state.attempts){if(a.pending||a.retry)continue;if(a.at<dayStart){lastPrior.set(a.cardId,a);continue}if(day(a.at)!==td)continue;uniqueToday.add(a.cardId);const prev=lastPrior.get(a.cardId);if(a.correct&&a.independent&&prev&&(prev.rating<2||prev.due<=a.at))recalled.add(a.cardId)}
+ for(const a of state.blindAttempts||[])if(day(a.at)===td&&a.rating===2)reason.add(a.cardId);
+ const deepN=new Set([...recalled,...reason]).size;
+ return [{id:td+':1',label:'今日の想起',detail:'異なる5問に挑戦',n:uniqueToday.size,target:5,extra:0,depth:deepN},{id:td+':2',label:'理解を深める',detail:'異なる10問 ＋ 理由確認・復習2問',n:uniqueToday.size,target:10,extra:2,depth:deepN},{id:td+':3',label:'定着に挑戦',detail:'異なる15問 ＋ 理由確認・復習3問',n:uniqueToday.size,target:15,extra:3,depth:deepN}];}
+function earnMissions(){const all=vaultItems(), ids=new Set(all.map(v=>v.id)), earned=missionProgress().filter(m=>m.n>=m.target&&m.depth>=m.extra&&!ids.has(m.id));if(earned.length){(state.vault??={chests:[]}).chests.push(...earned.map(m=>({id:m.id,rank:0,rolls:[],reward:null,earnedAt:Date.now(),claimedAt:null})));}return earned.length}
+let vaultId='',vaultFx=0;
+function rewardIcon(){return '<span class="gem-icon" aria-hidden="true"></span>'}
+function vaultPanel(){const ms=missionProgress(),pending=vaultItems().filter(c=>c.reward===null);return '<section class="panel stack missions"><div class="row"><div><h2>今日のミッション</h2><small>自分のペースで。報酬は学習の後に。</small></div><span class="gems">'+rewardIcon()+gems()+'</span></div>'+ms.map(m=>{const v=vaultItems().find(c=>c.id===m.id),ready=m.n>=m.target&&m.depth>=m.extra;return '<div class="mission"><div><b>'+esc(m.label)+'</b><small>'+esc(m.detail)+'</small>'+bar(100*Math.min(m.n/m.target,m.extra?m.depth/m.extra:1,1))+'<small>'+Math.min(m.n,m.target)+' / '+m.target+(m.extra?' ・理解/復習 '+Math.min(m.depth,m.extra)+' / '+m.extra:'')+'</small></div>'+(v?'<span class="muted">'+(v.reward===null?'獲得済':'開封済')+'</span>':ready?btn('受け取る','vault:earn','secondary'): '<span class="muted">学習中</span>')+'</div>'}).join('')+(pending.length?btn('宝箱を開く（'+pending.length+'個）','vault:open:'+pending[0].id):'')+'</section>'}
+function vaultPage(){const c=vaultItems().find(v=>v.id===vaultId);if(!c)return heading('Crystal Vault','獲得した宝箱')+vaultPanel()+btn('ホームへ','nav:home');const r=c.rank,done=c.reward!==null,remaining=4-c.rolls.length;
+ return '<section class="panel vault" style="--tier:'+VAULT_COLORS[r]+'"><div class="row">'+btn('← ホーム','nav:home','plain')+'<span class="gems">'+rewardIcon()+gems()+'</span></div><h1>'+esc(done?'ジェム獲得！':'宝箱を進化させよう')+'</h1><p>'+esc(done?'学習達成の証です':'残り '+remaining+' 回 ・ タップで抽選')+'</p><div class="vault-stage '+(done?'opened':'')+(vaultFx?' flashfx':'')+'">'+(done?'<div class="gem-rain" aria-hidden="true">'+Array.from({length:20},(_,i)=>'<i style="--x:'+(3+(i*37)%92)+'%;--i:'+i+'"></i>').join('')+'</div>':'')+'<button data-act="vault:tap" class="vault-touch" aria-label="'+(done?'開封済み':'宝箱をタップ')+'" '+(done||!storageOK?'disabled':'')+'><img class="vault-base" src="./assets/chest-'+r+'.webp" alt="'+VAULT_RANKS[r]+' 宝箱"><img class="vault-lid" src="./assets/chest-'+r+'.webp" alt=""></button></div><h2 class="vault-tier">'+VAULT_RANKS[r]+'</h2>'+(done?'<div class="reward-count" aria-live="polite" data-total="'+c.reward+'">'+rewardIcon()+' +'+c.reward+'</div>'+btn('学習へ戻る','nav:home'):'<div class="vault-dots">'+Array.from({length:4},(_,i)=>'<i class="'+(i<c.rolls.length?'used':'')+'"></i>').join('')+'</div><small>昇格確率：'+Math.round(VAULT_CHANCE[r]*100)+'% ・ 購入・換金なし</small>')+'</section>'}
+function vaultAction(a){if(!storageOK)return toast(loadError);if(a.startsWith('vault:open:')){const id=a.slice(11);if(vaultItems().some(c=>c.id===id)){vaultId=id;vaultFx=0;page='vault';render()}return}
+ const old=JSON.stringify(state);
+ if(a==='vault:earn'){if(!earnMissions())return; if(!save()){state=JSON.parse(old);render();return}const c=vaultItems().find(c=>c.reward===null);if(c){vaultId=c.id;page='vault';vaultFx=0}render();return}
+ if(a!=='vault:tap'||page!=='vault')return;const c=vaultItems().find(v=>v.id===vaultId);if(!c||c.reward!==null||c.rolls.length>=4||c.rank>=3)return;
+ const up=Math.random()<VAULT_CHANCE[c.rank];c.rolls.push(up);if(up)c.rank++;
+ if(c.rank===3||c.rolls.length===4){const [lo,hi]=VAULT_RANGE[c.rank];c.reward=lo+Math.floor(Math.random()*(hi-lo+1));c.claimedAt=Date.now()}
+ if(!save()){state=JSON.parse(old);render();return}vaultFx++;render();if(c.reward!==null){const el=$('.reward-count');if(el&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const start=performance.now(),total=c.reward;function count(t){if(!el.isConnected)return;let v=Math.min(1,(t-start)/320);el.innerHTML=rewardIcon()+' +'+Math.round(v*total);if(v<1)requestAnimationFrame(count)}requestAnimationFrame(count)}}
+}
+function profilePage(){const h=state.attempts.filter(a=>!a.pending&&!a.retry),q=h.filter(a=>isQuiz(a)||a.mode==='short'&&a.grade!=='review'),recalled=new Set(h.filter(a=>a.independent&&a.stage>=2).map(a=>a.cardId));return heading('学習プロフィール','実際に記録された学習成果')+'<div class="panel profile-card"><img src="./icon-192.png" alt="Science Sprint"><h2>レベル '+(1+Math.floor(xp()/100))+'</h2>'+bar(xp()%100)+'<div class="strip">'+metric('XP',xp())+metric('ジェム',gems())+metric('連続学習',streak()+'日')+'</div></div><div class="strip">'+metric('初回回答',h.length)+metric('4択・短答正答率',q.length?Math.round(q.filter(a=>a.correct).length/q.length*100)+'%':'未測定')+metric('別日再現',recalled.size)+'</div>'+analytics()+'<section class="panel stack"><h2>Crystal Vault</h2><div class="chest-collection">'+VAULT_RANKS.map((r,i)=>'<div><img src="./assets/chest-'+i+'.webp" alt="'+r+'"><small>'+r+'</small><b>'+vaultItems().filter(c=>c.rank===i&&c.reward!==null).length+'個</b></div>').join('')+'</div><p>達成ミッション '+vaultItems().length+'件 ・ 未開封 '+vaultItems().filter(c=>c.reward===null).length+'個</p><small>学習時間：未測定（中断時間と区別できないため）</small>'+btn('学習分析・履歴','nav:analysis','secondary')+'</section>'+btn('ホームへ戻る','nav:home','plain')}
+
 const roles={why:'原理・理由',approach:'着眼点',transfer:'応用'};
 const visuals=['count','train','salt','honorific','moon'];
 // S-BlindSpot: optional, separate evidence; no automatic grading or mastery inflation.
 function validInsights(xs){
- return Array.isArray(xs)&&xs.length<=2000&&new Set(xs.map(x=>x?.cardId)).size===xs.length&&xs.every(x=>x&&Object.keys(x).length===5&&idOK(x.cardId)&&['cue','diagram','transferPrompt','transferAnswer'].every(k=>str(x[k])));
+ return Array.isArray(xs)&&xs.length<=10000&&new Set(xs.map(x=>x?.cardId)).size===xs.length&&xs.every(x=>x&&Object.keys(x).length===5&&idOK(x.cardId)&&['cue','diagram','transferPrompt','transferAnswer'].every(k=>str(x[k])));
 }
 const blindRoles=['why','approach','transfer'];
 const scale=n=>[0,1,2].includes(n);
 function validBlindState(s){
  const rows=s.blindAttempts??[],q=s.blindSession;
- if(!Array.isArray(rows)||!rows.every(a=>a&&idOK(a.id)&&idOK(a.cardId)&&blindRoles.includes(a.role)&&scale(a.confidence)&&scale(a.rating)&&Number.isFinite(a.at)&&typeof a.practice==='boolean')||new Set(rows.map(a=>a.id)).size!==rows.length)return false;
+ if(!Array.isArray(rows)||!rows.every(a=>a&&idOK(a.id)&&idOK(a.cardId)&&blindRoles.includes(a.role)&&scale(a.confidence)&&scale(a.rating)&&Number.isFinite(a.at)&&typeof a.practice==='boolean'&&(a.knowledgeRating===undefined||scale(a.knowledgeRating)))||new Set(rows.map(a=>a.id)).size!==rows.length)return false;
  if(s.packs!=null&&(!Array.isArray(s.packs)||s.packs.some(p=>!p||(p.insights!==undefined&&!validInsights(p.insights)))))return false;
- return q==null||(q&&Array.isArray(q.queue)&&q.queue.length>0&&q.queue.length<=5&&q.queue.every(v=>v&&idOK(v.id)&&blindRoles.includes(v.role))&&new Set(q.queue.map(v=>v.id)).size===q.queue.length&&Number.isInteger(q.pos)&&q.pos>=0&&q.pos<q.queue.length&&(q.confidence===null||scale(q.confidence))&&typeof q.revealed==='boolean'&&typeof q.practice==='boolean'&&(!q.revealed?q.at===null:scale(q.confidence)&&Number.isFinite(q.at)));
+ return q==null||(q&&Array.isArray(q.queue)&&q.queue.length>0&&q.queue.length<=5&&q.queue.every(v=>v&&idOK(v.id)&&blindRoles.includes(v.role))&&new Set(q.queue.map(v=>v.id)).size===q.queue.length&&Number.isInteger(q.pos)&&q.pos>=0&&q.pos<q.queue.length&&(q.confidence===null||scale(q.confidence))&&typeof q.revealed==='boolean'&&typeof q.practice==='boolean'&&(q.paired===undefined||typeof q.paired==='boolean')&&(q.knowledgeRating==null||scale(q.knowledgeRating))&&(!q.revealed?q.at===null:scale(q.confidence)&&Number.isFinite(q.at)));
 }
-function insightFor(c){
- if(!c)return null;
- return c.packId?(state.packs||[]).find(p=>p.id===c.packId)?.insights?.find(i=>i.cardId===c.id):builtinInsights.find(i=>i.cardId===c.id);
-}
+let packRef, insightIndex=new Map(builtinInsights.map(i=>[i.cardId,i]));
+function insightFor(c){if(!c)return null;if(packRef!==state.packs){packRef=state.packs;insightIndex=new Map(builtinInsights.map(i=>[i.cardId,i]));for(const p of state.packs||[])for(const i of p.insights||[])insightIndex.set(i.cardId,i)}return insightIndex.get(c.id)||null}
 function blindLinksOK(){
  return (state.packs||[]).every(p=>(p.insights||[]).every(i=>lookup(i.cardId)?.packId===p.id))&&
  (state.blindAttempts||[]).every(a=>Boolean(lookup(a.cardId)))&&
@@ -100,17 +165,19 @@ function diagramRelation(i){
 }
 function insightPanel(c){
  const i=insightFor(c);if(!i)return '';
- return '<section class="panel stack insight"><details><summary>着眼点と図解</summary><p><b>最初に見ること：</b>'+esc(i.cue)+'</p>'+diagramRelation(i)+'<details><summary>応用例で確かめる</summary><p>'+esc(i.transferPrompt)+'</p><details><summary>答えを見る</summary><p>'+esc(i.transferAnswer)+'</p></details></details></details></section>';
+ return '<section class="panel stack insight"><details><summary>なぜ？ 着眼点と図解</summary><p><b>理由：</b>'+esc(c.explanation)+'</p><p><b>最初に見ること：</b>'+esc(i.cue)+'</p>'+diagramRelation(i)+'<details><summary>応用例で確かめる</summary><p>'+esc(i.transferPrompt)+'</p><details><summary>答えを見る</summary><p>'+esc(i.transferAnswer)+'</p></details></details></details></section>';
 }
-function blindLast(id,role){return (state.blindAttempts||[]).filter(a=>a.cardId===id&&a.role===role).at(-1)}
-function blindFlag(a){return a&&a.confidence===2&&a.rating<2}
+let blindRef,blindSize=-1,blindIndex=new Map(); const emptyBlind=[];
+function blindRows(id,role){const xs=state.blindAttempts||emptyBlind;if(blindRef!==xs||blindSize!==xs.length){blindRef=xs;blindSize=xs.length;blindIndex=new Map();for(const a of xs){const key=a.cardId+':'+a.role;if(!blindIndex.has(key))blindIndex.set(key,[]);blindIndex.get(key).push(a)}}return blindIndex.get(id+':'+role)||[]}
+function blindLast(id,role){return blindRows(id,role).at(-1)}
+function blindFlag(a){return a&&(a.confidence===2||a.knowledgeRating===2)&&a.rating<2}
 function blindUnresolved(id,role){
- const rows=(state.blindAttempts||[]).filter(a=>a.cardId===id&&a.role===role);
+ const rows=blindRows(id,role);
  for(let j=rows.length-1;j>=0;j--){const a=rows[j];if(a.rating===2&&!a.practice)return false;if(blindFlag(a))return true}
  return false;
 }
 function blindStatus(id,role){
- const rows=(state.blindAttempts||[]).filter(a=>a.cardId===id&&a.role===role),latest=rows.at(-1);
+ const rows=blindRows(id,role),latest=rows.at(-1);
  if(!latest)return '未確認';
  if(blindUnresolved(id,role))return '潜在的な弱点';
  if(latest.rating<2)return '要復習';
@@ -124,13 +191,14 @@ function blindPrior(id){
  return state.attempts.some(a=>peers.has(a.cardId)&&a.at>=now)||(state.exposures||[]).some(a=>peers.has(a.id)&&a.at>=now)||
  (state.blindAttempts||[]).some(a=>peers.has(a.cardId)&&a.at>=now)||Boolean(s?.revealed&&peers.has(s.queue[s.pos].id)&&s.revealedAt>=now);
 }
-function blindPlan(){
+function blindPlan(paired=false){
  const xs=cards.filter(c=>insightFor(c));const pins=new Set(state.focus||[]),now=Date.now(),today=midnight(now);
- let tasks=xs.flatMap((c,index)=>blindRoles.map((role,idx)=>{
+ const seenToday=new Set([...state.attempts.filter(a=>a.at>=today).map(a=>a.cardId),...(state.exposures||[]).filter(a=>a.at>=today).map(a=>a.id),...(state.blindAttempts||[]).filter(a=>a.at>=today).map(a=>a.cardId)]);const ss=state.session;if(ss?.revealed&&ss.revealedAt>=today)seenToday.add(ss.queue[ss.pos].id);
+ let tasks=xs.flatMap((c,index)=>(paired?['why']:blindRoles).map((role,idx)=>{
   const last=blindLast(c.id,role),hist=attempts(c.id),known=hist.some(a=>a.correct&&!a.pending),flag=blindUnresolved(c.id,role),due=last?offset(last.at,last.rating<2||last.practice?1:3):0;
   // Unseen roles and confidence mismatches get attention; limit urgent repeats below.
   const urgency=flag?0:last&&last.rating<2?1:!last&&known?2:!last?3:4;
-  return {id:c.id,role,idx:(idx+3-index%3)%3,last,due,urgency,priority:(pins.has(c.id)?5:0)+(c.priority||1),practice:blindPrior(c.id)};
+  return {id:c.id,role,idx:(idx+3-index%3)%3,last,due,urgency,priority:(pins.has(c.id)?5:0)+(c.priority||1),practice:seenToday.has(c.id)||seenToday.has(parentId(c))||companions(parentId(c)).some(v=>seenToday.has(v.id))};
  })).filter(q=>q.due<=now&&(!q.last||q.last.at<today));
  tasks.sort((a,b)=>a.urgency-b.urgency||Number(a.practice)-Number(b.practice)||b.priority-a.priority||(a.last?.at||0)-(b.last?.at||0)||a.idx-b.idx);
  const picked=[],seen=new Set();
@@ -151,14 +219,18 @@ function blindPanel(detail=false){
  const flags=xs.filter(c=>blindRoles.some(r=>blindUnresolved(c.id,r))).length;
  const checked=xs.filter(c=>blindRoles.some(r=>blindLast(c.id,r))).length;
  return '<section class="panel stack blind-panel"><h2>理解の抜けを見つける</h2><p>答えを見ずに理由・着眼点・応用を確認。自信と実際の理解のずれを記録します。</p><div class="blind-count"><span>図解・診断対応 <b>'+xs.length+' / '+cards.length+'問</b></span><span>確認済み <b>'+checked+'問</b></span><span>潜在的な弱点 <b>'+flags+'問</b></span></div>'+
+ btn('答え＋理由の5問','blind:paired','primary',!storageOK||(!state.blindSession&&!blindPlan(true).length))+
  btn(state.blindSession?'途中の診断を再開':'理解診断（最大5問）','blind:start','primary',!storageOK||(!state.blindSession&&!blindPlan().length))+
  btn('理解度の一覧を見る','nav:blindList','secondary')+
  (detail?'<small>診断 '+rows.length+'件。自己評価であり、初見の独力完答の証明ではありません。</small>':'<small>通常の学習は今までどおり。診断は余裕がある時だけ。</small>')+'</section>';
 }
+let listOffset=0,listQuery='';const listLimit=60;
+function listSlice(xs){const filter=xs.filter(c=>!listQuery||[c.prompt,c.category,c.id].some(v=>String(v).includes(listQuery)));listOffset=Math.min(listOffset,Math.max(0,Math.floor((filter.length-1)/listLimit)*listLimit));return {xs:filter.slice(listOffset,listOffset+listLimit),n:filter.length}}
+function listControls(n){return '<div class="panel stack"><label>絞り込み<input id="listSearch" value="'+esc(listQuery)+'" placeholder="問題名・単元・ID"></label>'+btn('検索','list:search','secondary')+'<div class="paged">'+btn('前へ','list:prev','secondary',listOffset===0)+'<span>'+ (n?listOffset+1:0)+'–'+Math.min(n,listOffset+listLimit)+' / '+n+'</span>'+btn('次へ','list:next','secondary',listOffset+listLimit>=n)+'</div></div>'}
 function blindList(){
- const xs=cards.filter(c=>insightFor(c)&&subject(c)===tab);
+ const all=cards.filter(c=>insightFor(c)&&subject(c)===tab).sort((a,b)=>Number(blindRoles.some(r=>blindUnresolved(b.id,r)))-Number(blindRoles.some(r=>blindUnresolved(a.id,r))));const {xs,n}=listSlice(all);
  return heading('理解度一覧','理由・着眼点・応用は別々に記録します。')+'<div class="rates">'+Object.keys(subjects).map(k=>btn(subjects[k],'tab:'+k,k===tab?'primary':'secondary')).join('')+'</div>'+
- '<section class="panel stack"><p>自信ありで根拠が不十分な場合は、潜在的な弱点として優先復習します。</p>'+
+ listControls(n)+'<section class="panel stack"><p>自信ありで根拠が不十分な場合は、潜在的な弱点として優先復習します。</p>'+
  (xs.length?xs.sort((a,b)=>Number(blindRoles.some(r=>blindUnresolved(b.id,r)))-Number(blindRoles.some(r=>blindUnresolved(a.id,r)))).map(c=>'<div class="concept"><b>'+esc(c.prompt)+'</b><div class="concept-grid">'+blindRoles.map(r=>'<span><small>'+esc(roles[r])+'</small>'+esc(blindStatus(c.id,r))+'<button class="plain" data-act="blind:one:'+esc(c.id)+':'+r+'" aria-label="'+esc(roles[r])+'を診断">診断</button></span>').join('')+'</div></div>').join(''):'<p>この教科の理解拡張教材は未登録です。</p>')+'</section>';
 }
 function blindPage(){
@@ -166,13 +238,13 @@ function blindPage(){
  if(!s)return heading('理解診断完了','次回は別の日に、答えを見ずに確かめよう。')+blindPanel();
  const q=s.queue[s.pos],c=lookup(q.id),i=insightFor(c);
  if(!i)return heading('教材が見つかりません','保存データは消去せず、元の教材を確認してください。');
- const prompt=q.role==='transfer'?i.transferPrompt:q.role==='approach'?c.prompt+'　最初に注目する条件・判断のポイントは？':c.prompt+'　答えと、その理由・区別の根拠を説明できる？';
+ const prompt=s.paired?c.prompt+'　答えと、なぜそうなるかを別々に思い出そう。':q.role==='transfer'?i.transferPrompt:q.role==='approach'?c.prompt+'　最初に注目する条件・判断のポイントは？':c.prompt+'　答えと、その理由・区別の根拠を説明できる？';
  const answer=q.role==='transfer'?i.transferAnswer:q.role==='approach'?i.cue:c.answer+' — '+c.explanation+' ／ '+i.cue;
  return '<div class="quiz"><div class="row">'+btn('← 中断して戻る','blind:pause','plain')+'<span>'+ (s.pos+1)+' / '+s.queue.length+'</span></div>'+bar(100*s.pos/s.queue.length)+
  '<section class="question panel"><small>'+esc(subjects[subject(c)]+' · '+roles[q.role])+'</small><h2>'+esc(prompt)+'</h2></section>'+
  (s.confidence===null?'<section class="panel stack"><p>頭の中か紙で答えてから、答えを見る前の自信を選んでください。</p><div class="rates">'+btn('自信なし','blind:conf:0','secondary')+btn('少し迷う','blind:conf:1','secondary')+btn('自信あり','blind:conf:2')+'</div></section>':
  !s.revealed?'<section class="panel stack"><p>自信：'+['自信なし','少し迷う','自信あり'][s.confidence]+'</p>'+btn('答え・根拠を見る','blind:reveal')+'</section>':
- '<section class="panel stack"><h3>確認するポイント</h3><p>'+esc(answer)+'</p>'+diagramRelation(i)+(q.role==='transfer'?'<p><b>使う考え方：</b>'+esc(i.cue)+'</p>':'')+'<small>'+(s.practice?'今日は関連する答えを見た可能性があるため、練習として記録します。':'自己評価による確認です。')+'</small><h3>答えと根拠は合っていた？</h3><div class="rates">'+btn('違った・不明','blind:rate:0','secondary')+btn('一部だけ','blind:rate:1','secondary')+btn('根拠まで合った','blind:rate:2')+'</div></section>')+'</div>';
+ '<section class="panel stack"><h3>確認するポイント</h3><p>'+esc(answer)+'</p>'+diagramRelation(i)+(q.role==='transfer'?'<p><b>使う考え方：</b>'+esc(i.cue)+'</p>':'')+'<small>'+(s.practice?'今日は関連する答えを見た可能性があるため、練習として記録します。':'自己評価による確認です。')+'</small>'+(s.paired&&s.knowledgeRating==null?'<h3>まず答えは合っていた？</h3><div class="rates">'+btn('違った','blind:knowledge:0','secondary')+btn('一部だけ','blind:knowledge:1','secondary')+btn('合っていた','blind:knowledge:2')+'</div>':'<h3>'+(s.paired?'理由は説明できた？':'答えと根拠は合っていた？')+'</h3><div class="rates">'+btn('違った・不明','blind:rate:0','secondary')+btn('一部だけ','blind:rate:1','secondary')+btn('根拠まで合った','blind:rate:2')+'</div>')+'</section>')+'</div>';
 }
 function blindAction(a){
  if(!storageOK)return toast(loadError);
@@ -185,8 +257,8 @@ function blindAction(a){
   if(!save()){state.blindSession=null;return render()}
   page='blind';render();return;
  }
- if(a==='blind:start'){
-  if(!state.blindSession){let queue=blindPlan();if(!queue.length)return toast('今日は診断の予定がありません');state.blindSession={queue,pos:0,confidence:null,revealed:false,practice:false,at:null};if(!save())return render()}
+ if(a==='blind:start'||a==='blind:paired'){
+  if(!state.blindSession){let queue=blindPlan(a==='blind:paired');if(!queue.length)return toast('今日は診断の予定がありません');state.blindSession={queue,pos:0,confidence:null,revealed:false,practice:false,at:null,...(a==='blind:paired'?{paired:true,knowledgeRating:null}:{})};if(!save())return render()}
   page='blind';render();return;
  }
  const s=state.blindSession;if(page!=='blind'||!s)return;
@@ -197,11 +269,13 @@ function blindAction(a){
   state.exposures=(state.exposures||[]).filter(x=>x.id!==q.id||midnight(x.at)<midnight(s.at));
   state.exposures.push({id:q.id,at:s.at});
  }
- else if(a.startsWith('blind:rate:')&&s.revealed&&scale(n)){
-  const rec={id:uid(),cardId:q.id,role:q.role,confidence:s.confidence,rating:n,at:s.at,practice:s.practice};
+ else if(a.startsWith('blind:knowledge:')&&s.paired&&s.revealed&&s.knowledgeRating==null&&scale(n))s.knowledgeRating=n;
+ else if(a.startsWith('blind:rate:')&&s.revealed&&scale(n)&&(!s.paired||scale(s.knowledgeRating))){
+  const rec={id:uid(),cardId:q.id,role:q.role,confidence:s.confidence,rating:n,at:s.at,practice:s.practice,...(s.paired?{knowledgeRating:s.knowledgeRating}:{})};
   (state.blindAttempts??=[]).push(rec);
   if(++s.pos===s.queue.length)state.blindSession=null;
-  else Object.assign(s,{confidence:null,revealed:false,practice:false,at:null});
+  else Object.assign(s,{confidence:null,revealed:false,practice:false,at:null,...(s.paired?{knowledgeRating:null}:{})});
+  earnMissions();
   if(!save()){state=JSON.parse(previous);render();return}
   render();if(blindFlag(rec))toast('潜在的な弱点として別日に復習します');return;
  }else return;
@@ -214,7 +288,7 @@ function validDeep(c){
  return !has||(Object.hasOwn(roles,c.learningRole)&&visuals.includes(c.visual)&&list(c.relatedCardIds,idOK)&&c.relatedCardIds.length===1&&c.relatedCardIds[0]!==c.cardId);
 }
 const parentId=c=>c?.learningRole?c.relatedCardIds[0]:c?.id;
-function companions(id){return cards.filter(c=>c.learningRole&&parentId(c)===id)}
+function companions(id){return companionIndex.get(id)||[]}
 function deepCards(){return cards.filter(c=>c.learningRole)}
 function conceptPeers(id){
  const root=parentId(lookup(id));return new Set([root,...companions(root).map(c=>c.id)].filter(x=>x!==id));
@@ -305,12 +379,15 @@ function customOK(c){
 function packPlan(x){
  const legacy=Array.isArray(x)||(x&&Array.isArray(x.cards)&&!('sample'in x)&&!('focusIds'in x)&&!('packVersion'in x)&&![3,'3'].includes(x.schemaVersion)&&x.cards.every(r=>r&&!('verificationStatus'in r)&&!('cardId'in r)));
  const rows=Array.isArray(x)?x:x?.cards;
- if(!Array.isArray(rows)||rows.length>2000||!rows.length||
+ if(!Array.isArray(rows)||rows.length>10000||!rows.length||
  (!legacy&&(!idOK(x.packId)||x.schemaVersion!==3||!version(x.packVersion)||!str(x.title)||
  !str(x.createdAt)||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(x.createdAt)||!Number.isFinite(Date.parse(x.createdAt))||x.sample!==false||
  !list('focusIds'in x?x.focusIds:[],idOK))))throw Error('形式・版を確認してください。サンプルは登録できません');
  const counts={science:0,japanese:0,math:0},seen=new Set(),next=new Map(cards.map(c=>[c.id,c]));
  let add=0,update=0,conflict=0;
+ const key=c=>subject(c)+'|'+String(c.prompt).normalize('NFKC').replace(/\s+/g,'');
+ const keys=new Map(), prompts=new Map(),historyIds=new Set(state.attempts.map(a=>a.cardId));
+ for(const c of cards){if(c.knowledgeKey&&!keys.has(c.knowledgeKey))keys.set(c.knowledgeKey,c.id);if(!prompts.has(key(c)))prompts.set(key(c),c.id)}
  const prior=state.packs?.find(p=>p.id===x.packId);
  if(!legacy&&prior&&x.packVersion<prior.version)throw Error('古い版です');
  for(const r of rows){
@@ -318,7 +395,7 @@ function packPlan(x){
   const c=legacy?Object.fromEntries(['id','category','topic','prompt','answer','explanation','options'].map(k=>[k,r[k]])):
    {...r,id:r.cardId,topic:r.category,options:r.choices||[],packId:x.packId,packVersion:x.packVersion};
   counts[subject(c)]++;
-  if(seen.has(c.id)||[...next.values()].some(v=>v.id!==c.id&&v.knowledgeKey&&v.knowledgeKey===c.knowledgeKey)){conflict++;continue}
+  if(seen.has(c.id)||(c.knowledgeKey&&keys.has(c.knowledgeKey)&&keys.get(c.knowledgeKey)!==c.id)||(prompts.has(key(c))&&prompts.get(key(c))!==c.id)){conflict++;continue}
   seen.add(c.id);
   const old=next.get(c.id);
   if(old){
@@ -330,10 +407,10 @@ function packPlan(x){
    }
    update++;
   }else{
-   if(!legacy&&prior?.version===x.packVersion||state.attempts.some(a=>a.cardId===c.id)){conflict++;continue}
+   if(!legacy&&prior?.version===x.packVersion||historyIds.has(c.id)){conflict++;continue}
    add++;
   }
-  next.set(c.id,c);
+  next.set(c.id,c);if(c.knowledgeKey)keys.set(c.knowledgeKey,c.id);prompts.set(key(c),c.id);
  }
  const pins=legacy?[]:x.focusIds||[];
  if(!legacy&&prior?.version===x.packVersion&&JSON.stringify(prior.pins)!==JSON.stringify(pins))conflict++;
@@ -403,7 +480,7 @@ function rank(c,pins){
 }
 function analytics(){
  return Object.keys(subjects).map(k=>{
-  const xs=cards.filter(c=>subject(c)===k),rows=state.attempts.filter(a=>xs.some(c=>c.id===a.cardId));
+  const xs=cards.filter(c=>subject(c)===k),rows=state.attempts.filter(a=>lookup(a.cardId)&&subject(lookup(a.cardId))===k);
   const rates=['flash','quiz','short','writing'].map(m=>{
    const a=rows.filter(v=>!v.retry&&!v.pending&&v.status&&(m==='quiz'?isQuiz(v):v.mode===m));
    return names[m]+' '+(a.length?Math.round(100*a.filter(v=>m==='quiz'?v.correct:v.independent).length/a.length)+'%':'未確認');
@@ -413,7 +490,7 @@ function analytics(){
 }
 function validCard(c){return c&&typeof c.id==='string'&&/^[a-zA-Z0-9_-]{1,80}$/.test(c.id)&&CATS.includes(c.category)&&['topic','prompt','answer','explanation'].every(k=>typeof c[k]==='string'&&c[k].length>0&&c[k].length<1000)&&Array.isArray(c.options)&&c.options.length===4&&c.options.every(o=>typeof o==='string'&&o.length>0&&o.length<500)&&new Set(c.options).size===4&&c.options.filter(o=>o===c.answer).length===1}
 function validAttempt(a){return a&&typeof a.id==='string'&&typeof a.cardId==='string'&&Number.isFinite(a.at)&&['quiz','flash','challenge','short','writing'].includes(a.mode)&&[0,1,2].includes(a.rating)&&typeof a.correct==='boolean'&&typeof a.retry==='boolean'&&typeof a.answer==='string'&&Number.isFinite(a.seconds)}
-function validState(s){return s&&validBlindState(s)&&[1,3].includes(s.version)&&(s.focus===undefined||list(s.focus,idOK))&&(!s.exposures||Array.isArray(s.exposures)&&s.exposures.every(x=>x&&idOK(x.id)&&Number.isFinite(x.at)))&&(!s.packs||(Array.isArray(s.packs)&&s.packs.every(p=>p&&idOK(p.id)&&version(p.version))))&&(s.exam==null||s.exam===''||typeof s.exam==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s.exam))&&Array.isArray(s.attempts)&&s.attempts.every(validAttempt)&&Array.isArray(s.custom)&&s.custom.every(customOK)&&new Set(s.attempts.map(a=>a.id)).size===s.attempts.length&&new Set(s.custom.map(c=>c.id)).size===s.custom.length}
+function validState(s){return s&&validVault(s)&&validBlindState(s)&&[1,3].includes(s.version)&&(s.focus===undefined||list(s.focus,idOK))&&(!s.exposures||Array.isArray(s.exposures)&&s.exposures.every(x=>x&&idOK(x.id)&&Number.isFinite(x.at)))&&(!s.packs||(Array.isArray(s.packs)&&s.packs.every(p=>p&&idOK(p.id)&&version(p.version))))&&(s.exam==null||s.exam===''||typeof s.exam==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s.exam))&&Array.isArray(s.attempts)&&s.attempts.every(validAttempt)&&Array.isArray(s.custom)&&s.custom.every(customOK)&&new Set(s.attempts.map(a=>a.id)).size===s.attempts.length&&new Set(s.custom.map(c=>c.id)).size===s.custom.length}
 function safeSession(s){if(!s||(s.revealedAt!=null&&!Number.isFinite(s.revealedAt))||(s.recallIds!==undefined&&!list(s.recallIds,idOK))||!Array.isArray(s.queue)||!s.queue.length||!s.queue.every(q=>q&&typeof q.id==='string'&&typeof q.retry==='boolean'&&cards.some(c=>c.id===q.id))||!Number.isInteger(s.pos)||s.pos<0||s.pos>=s.queue.length||!['quiz','flash','challenge','short','writing'].includes(s.mode)||!Array.isArray(s.results)||!s.results.every(validAttempt)||!Array.isArray(s.order)||!Number.isFinite(s.started)||!Number.isFinite(s.deadline)||typeof s.revealed!=='boolean')return null;const current=cards.find(c=>c.id===s.queue[s.pos].id);if((s.mode==='short'&&current.questionType!=='shortAnswer')||(isQuiz(s)&&!current.options.length)||s.order.length!==current.options.length||new Set(s.order).size!==current.options.length||!s.order.every(o=>current.options.includes(o)))return null;if(s.selected!==null&& (s.mode==='short'?!str(s.selected):!s.order.includes(s.selected)))return null;if(s.committed!==null&&(!validAttempt(s.committed)||s.committed.cardId!==current.id||!s.results.some(a=>a.id===s.committed.id)))return null;if(s.selected!==null&&!s.committed&&!s.pendingId&&s.mixed)return null;if(s.pendingId!=null&&(typeof s.pendingId!=='string'||!state.attempts.some(a=>a.id===s.pendingId&&a.cardId===current.id&&a.answer===s.selected)))return null;return s}
 let snapshot=null;try{snapshot=localStorage.getItem(KEY);const raw=snapshot??localStorage.getItem(OLD);if(raw!==null){const s=JSON.parse(raw);if(!validState(s))throw Error('保存形式が読み取れません');state={...s,version:3}}}catch(e){storageOK=false;loadError='既存記録を読み込めません。上書きせず、元データを保全してサポートを受けてください。'}
 function toast(s){$('#toast').textContent=s;$('#toast').classList.add('show');clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('#toast').classList.remove('show'),3500)}
@@ -421,13 +498,15 @@ function save(){if(!storageOK)return false;try{if(localStorage.getItem(KEY)!==sn
  const data=JSON.stringify(state);localStorage.setItem(KEY,data);
  if(localStorage.getItem(KEY)!==data)throw Error();
  snapshot=data;return true}catch(e){storageOK=false;loadError='端末保存に失敗しました。設定からJSONバックアップを保存してください。';toast(loadError);return false}}
-const lookup=id=>cards.find(c=>c.id===id);
-const rebuild=()=>{const ids=new Set(base.map(c=>c.id));cards=[...base,...state.custom.filter(c=>!ids.has(c.id))]};
+let cardIndex=new Map(), companionIndex=new Map();
+const lookup=id=>cardIndex.get(id);
+const rebuild=()=>{const ids=new Set(base.map(c=>c.id));cards=[...base,...state.custom.filter(c=>!ids.has(c.id))];cardIndex=new Map(cards.map(c=>[c.id,c]));companionIndex=new Map();for(const c of cards)if(c.learningRole){const root=parentId(c);if(!companionIndex.has(root))companionIndex.set(root,[]);companionIndex.get(root).push(c)}packRef=undefined;insightIndex=new Map(builtinInsights.map(i=>[i.cardId,i]));};
 const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
 const day=t=>{const d=new Date(t);return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')};
 const today=()=>day(Date.now());
 const shuffle=xs=>{let a=[...xs];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const attempts=id=>state.attempts.filter(a=>a.cardId===id);
+let historyRef,historySize=-1,historyIndex=new Map();
+const attempts=id=>{if(historyRef!==state.attempts||historySize!==state.attempts.length){historyRef=state.attempts;historySize=historyRef.length;historyIndex=new Map();for(const a of historyRef){if(!historyIndex.has(a.cardId))historyIndex.set(a.cardId,[]);historyIndex.get(a.cardId).push(a)}}return historyIndex.get(id)||[]};
 function dueAt(id){const latest=attempts(id).at(-1);
  if(latest?.at>Date.now())return 0;
  if(Number.isFinite(latest?.due))return latest.due;
@@ -441,7 +520,7 @@ const weak=()=>cards.filter(c=>unresolved(c.id));
 const due=()=>cards.filter(c=>attempts(c.id).length&&dueAt(c.id)<=Date.now());
 const xp=()=>state.attempts.reduce((x,a)=>x+(a.rating===2&&!a.retry?10:0),0);
 const todayCount=()=>new Set(state.attempts.filter(a=>day(a.at)===today()&&!a.retry).map(a=>a.cardId)).size;
-const newToday=c=>!state.attempts.some(a=>a.cardId===c.id&&!a.retry&&day(a.at)===today());
+const newToday=c=>!attempts(c.id).some(a=>!a.retry&&day(a.at)===today());
 const goal=()=>[5,10,15,20].includes(state.goal)?state.goal:10;
 const firstQuiz=()=>state.attempts.filter(a=>!a.retry&&isQuiz(a));
 function streak(){const dates=new Set(state.attempts.map(a=>day(a.at)));let d=new Date(),n=0;if(!dates.has(day(d)))d.setDate(d.getDate()-1);while(dates.has(day(d))){n++;d.setDate(d.getDate()-1)}return n}
@@ -523,15 +602,17 @@ function watchUpdate(r){
 }
 function render(){diagramStep=0;clearInterval(timer);timer=null;
  $('#nav').innerHTML=[['home','ホーム','home'],['review','復習','review'],['analysis','分析','chart'],['settings','設定','settings']].map(([p,n,i])=>'<button class="'+(page===p?'active':'')+'" data-act="nav:'+p+'" '+(page===p?'aria-current="page"':'')+'>'+icon(i)+esc(n)+'</button>').join('');
- $('#topStats').innerHTML='<span class="status">'+(cacheReady?'オフライン準備完了':'オフライン準備未確認')+'</span><span>'+icon('bolt')+xp()+' XP</span><span>Lv.'+(1+Math.floor(xp()/100))+'</span>';
+ $('#topStats').innerHTML='<span class="status">'+(cacheReady?'オフライン準備完了':'オフライン準備未確認')+'</span><button class="profile-trigger" data-act="nav:profile" aria-label="学習プロフィール">'+icon('bolt')+xp()+' XP · Lv.'+(1+Math.floor(xp()/100))+'</button>';
  $('#offlineDesktop').textContent=cacheReady?'オフライン準備完了':'オフライン準備未確認';
  let html='';
+ if(page==='profile')html=profilePage();
+ if(page==='vault')html=vaultPage();
  if(page==='home'){html=heading('今日の学習','三教科から、重要な復習を先に。')+
  '<div class="hero"><div><small style="color:#c5ebed">TODAY’S SPRINT</small><h2>今日の目標 '+goal()+'問</h2><p>'+todayCount()+' / '+goal()+' 問学習済み</p>'+bar(Math.min(100,todayCount()/goal()*100))+'<div style="margin-top:18px">'+btn(state.session?'学習を再開':todayCount()>=goal()?'追加で学習':'今日の5問を開始',state.session?'resume':'start:daily')+(state.session?btn('今日の5問を開始','start:daily','secondary'):'')+'</div></div><div class="art"><img src="./icon-512.png" alt="六角形ロゴ"></div></div>'+
- '<div class="strip">'+metric('連続学習',streak()+' 日')+metric('復習予定',due().length+' 問')+metric('収録カード',cards.length+' 枚')+'</div>'+ (state.exam?'<div class="note examnote">'+icon('clock')+' 入試まで '+Math.max(0,Math.round((new Date(state.exam+'T00:00:00')-new Date(new Date().setHours(0,0,0,0)))/DAY))+' 日</div>':'')+'<div class="panel stack">'+btn(pinned().length?'指定カードで学習（'+Math.min(5,pinned().length)+'枚）':'学習するカードを選んでください','start:focus','primary',!pinned().length)+btn('カードを指定・変更','nav:pick','secondary')+'</div>'+blindPanel()+deepPanel()+tabs()+(pool().length?'':'<div class="panel stack library"><b>'+subjects[tab]+'の教材はこの画面に未登録です</b><p>Safariで追加済みでも、ホーム画面側で再度取り込めます。</p>'+btn('設定で教材を追加','nav:settings')+'</div>')+'<div class="heading"><h2>単元別学習</h2></div><div class="grid">'+groups[tab].map((c,i)=>tile(c,pool().filter(x=>x.category===c).length+' 問',tab!=='science'?'cards':['physics','chem','bio','earth'][i],'cat:'+c)).join('')+'</div><div class="heading"><h2>学習モード</h2></div><div class="grid">'+tile('フラッシュカード','自分の言葉で想起','cards','start:flash')+tile('タイムチャレンジ','3分目安・4択最大10問','clock','start:challenge')+'</div>';}
+ '<div class="strip">'+metric('連続学習',streak()+' 日')+metric('復習予定',due().length+' 問')+metric('収録カード',cards.length+' 枚')+'</div>'+ (state.exam?'<div class="note examnote">'+icon('clock')+' 入試まで '+Math.max(0,Math.round((new Date(state.exam+'T00:00:00')-new Date(new Date().setHours(0,0,0,0)))/DAY))+' 日</div>':'')+'<div class="panel stack">'+btn(pinned().length?'指定カードで学習（'+Math.min(5,pinned().length)+'枚）':'学習するカードを選んでください','start:focus','primary',!pinned().length)+btn('カードを指定・変更','nav:pick','secondary')+'</div>'+blindPanel()+deepPanel()+vaultPanel()+tabs()+(pool().length?'':'<div class="panel stack library"><b>'+subjects[tab]+'の教材はこの画面に未登録です</b><p>Safariで追加済みでも、ホーム画面側で再度取り込めます。</p>'+btn('設定で教材を追加','nav:settings')+'</div>')+'<div class="heading"><h2>単元別学習</h2></div><div class="grid">'+groups[tab].map((c,i)=>tile(c,pool().filter(x=>x.category===c).length+' 問',tab!=='science'?'cards':['physics','chem','bio','earth'][i],'cat:'+c)).join('')+'</div><div class="heading"><h2>学習モード</h2></div><div class="grid">'+tile('フラッシュカード','自分の言葉で想起','cards','start:flash')+tile('タイムチャレンジ','3分目安・4択最大10問','clock','start:challenge')+'</div>';}
 function tabs(){return '<div class="rates" style="margin-top:16px">'+Object.keys(subjects).map(k=>btn(subjects[k]+' '+cards.filter(c=>subject(c)===k).length,'tab:'+k,k===tab?'primary':'secondary')).join('')+'</div>'}
- if(page==='pick'){const selectedPins=new Set(state.focus||[]);html=heading('カード指定','三教科共通 ・ 既存の理科は答えを隠して出題')+tabs()+btn('指定で開始（'+pinned().length+'枚）','start:focus','primary',!pinned().length)+
- '<div class="stack">'+(pool().map(c=>'<label class="panel"><input type="checkbox" data-pin="'+esc(c.id)+'" '+(selectedPins.has(c.id)?'checked':'')+'> '+esc(c.prompt)+'<small>'+esc(c.id)+' ・ '+esc(attempts(c.id).at(-1)?.status||(attempts(c.id).length?'不明':'未確認'))+'</small></label>').join('')||'<p>未収録です。設定から教材を追加してください。</p>')+'</div>';
+ if(page==='pick'){const selectedPins=new Set(state.focus||[]),{xs,n}=listSlice(pool());html=heading('カード指定','三教科共通 ・ 既存の理科は答えを隠して出題')+tabs()+btn('指定で開始（'+pinned().length+'枚）','start:focus','primary',!pinned().length)+
+ listControls(n)+'<div class="stack">'+(xs.map(c=>'<label class="panel"><input type="checkbox" data-pin="'+esc(c.id)+'" '+(selectedPins.has(c.id)?'checked':'')+'> '+esc(c.prompt)+'<small>'+esc(c.id)+' ・ '+esc(attempts(c.id).at(-1)?.status||(attempts(c.id).length?'不明':'未確認'))+'</small></label>').join('')||'<p>未収録です。設定から教材を追加してください。</p>')+'</div>';
  }
  if(page==='category'){
  const xs=pool().filter(c=>c.category===category);
@@ -544,7 +625,7 @@ function tabs(){return '<div class="rates" style="margin-top:16px">'+Object.keys
  if(page==='study'){const s=state.session;if(!s){page='home';return render()}const q=s.queue[s.pos],c=lookup(q.id);if(!c){page='home';return render()}let a=s.committed, selected=s.selected;
  html='<div class="quiz"><div class="row">'+btn('← 中断して戻る','pause','plain')+'<span class="muted">'+(q.retry?'再挑戦 · ':'')+(s.pos+1)+' / '+s.queue.length+'</span></div>'+bar(100*s.pos/s.queue.length)+(s.mode==='challenge'?'<div id="countdown" class="row note"><span>残り時間</span><b id="clock">—</b></div>':'')+'<div class="question panel"><small>'+esc(subjects[subject(c)]+' · '+c.category+' · '+(roles[c.learningRole]||names[s.mode]))+'</small><h2>'+esc(c.prompt)+'</h2>'+(('speechSynthesis' in window)?btn('問題を読み上げる','speak','plain'):'')+'</div>';
  if(s.mode==='short'){
- html+='<label>答え<input maxlength="999" id="short" autocomplete="off" value="'+esc(s.selected??s.draft??'')+'" '+(a?'disabled':'')+'></label>'+(a?'<b>'+(a.correct?'正解':'不正解')+'</b>':btn('答え合わせ','submit'));
+ html+='<label>答え<input maxlength="999" id="short" autocomplete="off" value="'+esc(s.selected??s.draft??'')+'" '+(a?'disabled':'')+'></label>'+(a?'':btn('答え合わせ','submit'));
  }else if(selfMode(s.mode)){
  if(s.mode==='writing')html+='<p>紙に書いてから答えを確認し、字の形を自己評価してください。</p>';
  html+='<button class="flash '+(s.revealed?'revealed':'')+'" data-act="flip" '+(s.revealed?'disabled':'')+'>'+(s.revealed?(c.options.length===4?'<small>解答例</small>':'')+esc(c.answer)+'<small>'+esc(c.explanation)+'</small>':'答えを思い出してからタップ<small>答えを見る</small>')+'</button>';
@@ -553,11 +634,11 @@ function tabs(){return '<div class="rates" style="margin-top:16px">'+Object.keys
  html+='<div class="options">'+s.order.map((o,i)=>'<button class="option '+(selected!==null&&o===c.answer?'good':selected===o?'bad':'')+'" data-act="answer:'+i+'" '+(selected!==null?'disabled':'')+'><span class="letter">'+(i+1)+'</span>'+esc(o)+'</button>').join('')+'</div>';
  if(selected!==null&&!a){const good=selected===c.answer;html+='<div class="feedback '+(good?'good confetti':'bad')+'"><h3>'+(good?'正解！':'正解：'+esc(c.answer))+'</h3><p>'+esc(c.explanation)+'</p></div><h3>自信はどのくらい？</h3><div class="rates">'+btn('自信なし','rate:0','secondary')+btn('少し迷った','rate:1','secondary')+btn('自信あり','rate:2')+'</div>';}
  }
- if(a)html+='<div class="feedback '+(a.rating===2?'good confetti':'bad')+'"><h3>'+(a.rating===2?'よくできた！':'復習に追加')+'</h3><p>'+esc(c.answer)+' — '+esc(c.explanation)+'</p></div>'+insightPanel(c)+explanationPanel(c)+btn(s.pos===s.queue.length-1?'結果を見る':'次の問題','next');else if(s.revealed||selected!==null)html+=insightPanel(c)+explanationPanel(c);html+='</div>';
+ if(a)html+='<div class="feedback '+(a.grade==='near'?'near':a.rating===2?'good confetti':'bad')+'" role="status"><h3>'+(a.grade==='near'?'惜しい！':a.grade==='review'?'要確認':a.correct?'正解！':'復習に追加')+'</h3>'+ (a.gradeReason?'<p>'+esc(a.gradeReason)+'</p>':'')+'<p>'+esc(c.answer)+' — '+esc(c.explanation)+'</p></div>'+insightPanel(c)+explanationPanel(c)+btn(s.pos===s.queue.length-1?'結果を見る':'次の問題','next');else if(s.revealed||selected!==null)html+=insightPanel(c)+explanationPanel(c);html+='</div>';
  }
  if(page==='result'&&result)html=heading('学習完了！','今日の積み重ねが、合格への一歩。')+'<div class="strip">'+metric('初回4択正答',result.quizN?result.quizGood+'/'+result.quizN:'—')+metric('初回回答数',result.first)+metric('再挑戦',result.retry)+'</div><div class="panel stack" style="margin-top:20px"><p>'+esc(result.timed?'時間終了。':'セッション終了。')+' 学習履歴を'+(storageOK?'端末に保存しました。':'メモリに保持しています。バックアップしてください。')+'</p>'+btn('ホームへ戻る','nav:home')+btn('復習を見る','nav:review','secondary')+'</div>';
  if(page==='analysis'){let a=firstQuiz();html=heading('学習分析','4択の初回回答と再挑戦を区別。')+blindPanel(true)+deepPanel()+analytics()+'<div class="strip">'+metric('初回4択正答率',a.length?Math.round(100*a.filter(x=>x.correct).length/a.length)+'%':'—')+metric('総回答',state.attempts.length)+metric('連続学習',streak()+' 日')+'</div><div class="panel stack" style="margin-top:20px"><h2>分野別正答率</h2>'+CATS.map(c=>{let x=a.filter(q=>lookup(q.cardId)?.category===c),v=x.length?Math.round(100*x.filter(q=>q.correct).length/x.length):0;return '<div><div class="row"><b>'+c+'</b><small>'+(x.length?v+'%（'+x.length+'問）':'未回答')+'</small></div>'+bar(v)+'</div>'}).join('')+'</div><div class="panel" style="margin-top:18px"><h2>最近の学習記録</h2><div class="history">'+(state.attempts.length?state.attempts.slice(-15).reverse().map(a=>'<div class="entry"><small>'+esc(new Date(a.at).toLocaleString('ja-JP'))+' · '+(a.retry?'再挑戦':'初回')+'</small><p>'+esc(lookup(a.cardId)?.prompt||a.cardId)+'</p><b>'+esc(names[a.mode]+' ・ '+(a.status||'想起不明')+(selfMode(a.mode)?'':a.correct?'（正解）':'（不正解）'))+'</b></div>').join(''):'<p>まだ学習記録がありません。</p>')+'</div></div>';}
- if(page==='settings'){let ex=state.exam?new Date(state.exam+'T00:00:00'):null,days=ex?Math.round((ex-new Date(new Date().setHours(0,0,0,0)))/DAY):null;html='<div class="settings">'+heading('設定・データ管理','Web v4.1.0')+libraryPanel()+'<div class="panel stack"><h2>オフライン</h2><p>'+esc(cacheReady?'アプリのキャッシュ準備完了。追加教材は上の件数で確認できます。機内モードで再起動して確認してください。':'初回はオンラインで開き、準備完了を待ってください。')+'</p><p>通信：'+(navigator.onLine?'オンライン':'オフライン')+' ／ 保存：'+(storageOK?'端末内':'保存エラー')+'</p><p class="muted">iPad Safariの共有メニューから「ホーム画面に追加」。端末間・DE-FORCE自動同期は未接続です。</p>'+btn('起動演出を再生','launch','secondary')+'</div><div class="panel stack"><h2>学習目標</h2><label>1日の目標<select id="goal">'+[5,10,15,20].map(n=>'<option value="'+n+'" '+(goal()===n?'selected':'')+'>'+n+' 問</option>').join('')+'</select></label><p class="muted">目標は端末内に保存されます。</p></div><div class="panel"><h2>入試カウントダウン</h2><label>入試日<input type="date" id="exam" value="'+esc(state.exam)+'"></label><p>'+(days===null?'日付を設定してください':days>=0?'本番まで '+days+' 日':'設定した入試日は終了しました')+'</p></div><div class="panel stack"><h2>学習データ</h2>'+btn('JSONバックアップを書き出す','export')+btn('バックアップを復元','import','secondary')+'<p class="muted">確認済み教材のみ追加。端末内保存で、Drive同期はありません。公開リポジトリに学習記録・バックアップを入れないでください。</p>'+btn('学習記録をリセット','reset','danger')+'</div></div>';}
+ if(page==='settings'){let ex=state.exam?new Date(state.exam+'T00:00:00'):null,days=ex?Math.round((ex-new Date(new Date().setHours(0,0,0,0)))/DAY):null;html='<div class="settings">'+heading('設定・データ管理','Web v4.1.1')+libraryPanel()+'<div class="panel stack"><h2>オフライン</h2><p>'+esc(cacheReady?'アプリのキャッシュ準備完了。追加教材は上の件数で確認できます。機内モードで再起動して確認してください。':'初回はオンラインで開き、準備完了を待ってください。')+'</p><p>通信：'+(navigator.onLine?'オンライン':'オフライン')+' ／ 保存：'+(storageOK?'端末内':'保存エラー')+'</p><p class="muted">iPad Safariの共有メニューから「ホーム画面に追加」。端末間・DE-FORCE自動同期は未接続です。</p>'+btn('起動演出を再生','launch','secondary')+'</div><div class="panel stack"><h2>学習目標</h2><label>1日の目標<select id="goal">'+[5,10,15,20].map(n=>'<option value="'+n+'" '+(goal()===n?'selected':'')+'>'+n+' 問</option>').join('')+'</select></label><p class="muted">目標は端末内に保存されます。</p></div><div class="panel"><h2>入試カウントダウン</h2><label>入試日<input type="date" id="exam" value="'+esc(state.exam)+'"></label><p>'+(days===null?'日付を設定してください':days>=0?'本番まで '+days+' 日':'設定した入試日は終了しました')+'</p></div><div class="panel stack"><h2>学習データ</h2>'+btn('JSONバックアップを書き出す','export')+btn('バックアップを復元','import','secondary')+'<p class="muted">確認済み教材のみ追加。端末内保存で、Drive同期はありません。公開リポジトリに学習記録・バックアップを入れないでください。</p>'+btn('学習記録をリセット','reset','danger')+'</div></div>';}
  main.innerHTML=(['home','settings'].includes(page)?'<div id="updateNote" role="status"></div>':'')+(!storageOK?'<p role="alert">'+esc(loadError)+'</p>':'')+html;
  announceUpdate();
  if(['study','home','category','result','blind'].includes(page))window.scrollTo(0,0);
@@ -592,45 +673,47 @@ function start(mode){
 }
 function recordSelected(){const s=state.session;if(!s||selfMode(s.mode)||s.selected===null||s.committed)return null;
  const c=lookup(s.queue[s.pos].id);let a=s.pendingId?state.attempts.find(x=>x.id===s.pendingId):null;
- if(!a){a={id:uid(),cardId:c.id,at:Date.now(),mode:s.mode,rating:0,correct:s.mode==='short'?c.acceptedAnswers.includes(s.selected):s.selected===c.answer,retry:s.queue[s.pos].retry,answer:s.selected,seconds:Math.max(0,(Date.now()-s.started)/1000),pending:true};state.attempts.push(a);s.pendingId=a.id;a.hint=false;a.revealed=false;a.due=midnight(a.at);a.tomorrow=offset(a.at,1);}
+ if(!a){a={id:uid(),cardId:c.id,at:Date.now(),mode:s.mode,rating:0,correct:graded(c,s).kind==='correct',...(s.mode==='short'?{grade:graded(c,s).kind,gradeReason:graded(c,s).reason}:{}),retry:s.queue[s.pos].retry,answer:s.selected,seconds:Math.max(0,(Date.now()-s.started)/1000),pending:true};state.attempts.push(a);s.pendingId=a.id;a.hint=false;a.revealed=false;a.due=midnight(a.at);a.tomorrow=offset(a.at,1);}
  return a
 }
 function settlePending(s){if(!s)return;const a=s.pendingId&&state.attempts.find(x=>x.id===s.pendingId);if(a){a.pending=false;a.confidence=null;schedule(a);if(!s.results.some(x=>x.id===a.id))s.results.push(a);s.pendingId=null}}
-function rate(n){let s=state.session;if(!s||s.committed)return;let q=s.queue[s.pos],c=lookup(q.id);if(selfMode(s.mode)?!s.revealed:s.selected===null)return;let good=selfMode(s.mode)?n===2:s.mode==='short'?c.acceptedAnswers.includes(s.selected):s.selected===c.answer;let rating=selfMode(s.mode)||good?n:0;let a=selfMode(s.mode)?null:recordSelected();if(a){if(isQuiz(a))a.confidence=n;a.rating=rating;a.pending=false;s.pendingId=null}else{a={id:uid(),cardId:c.id,at:s.revealedAt||Date.now(),mode:s.mode,rating,correct:good,retry:q.retry,answer:'自己評価',seconds:Math.max(0,(Date.now()-s.started)/1000)};state.attempts.push(a)}schedule(a);s.results.push(a);s.committed=a;if(rating<2&&!q.retry&&s.mode!=='challenge')s.queue.push({id:c.id,retry:true});save();render()}
+function rate(n,advance=false){let s=state.session;if(!s||s.committed)return;let q=s.queue[s.pos],c=lookup(q.id);if(selfMode(s.mode)?!s.revealed:s.selected===null)return;let grade=selfMode(s.mode)?null:graded(c,s);let good=selfMode(s.mode)?n===2:grade.kind==='correct';let rating=selfMode(s.mode)||good?n:grade?.kind==='near'?1:0;let a=selfMode(s.mode)?null:recordSelected();if(a){if(isQuiz(a))a.confidence=n;if(s.mode==='short'){a.grade=grade.kind;a.gradeReason=grade.reason;a.correct=good}a.rating=rating;a.pending=false;s.pendingId=null}else{a={id:uid(),cardId:c.id,at:s.revealedAt||Date.now(),mode:s.mode,rating,correct:good,retry:q.retry,answer:'自己評価',seconds:Math.max(0,(Date.now()-s.started)/1000)};state.attempts.push(a)}schedule(a);s.results.push(a);s.committed=a;if(rating<2&&!q.retry&&s.mode!=='challenge')s.queue.push({id:c.id,retry:true});earnMissions();if(!save()){if(snapshot)state=JSON.parse(snapshot);render();return}if(advance){next();return}render()}
 function finish(timed=false){let s=state.session;if(!s)return;
  // Preserve a selected answer even if confidence was not entered before time expired.
  if(s.selected!==null&&!s.committed){recordSelected();settlePending(s)}
  let a=s.results.filter(a=>!a.retry),quiz=a.filter(a=>isQuiz(a));result={timed,first:a.length,retry:s.results.length-a.length,quizN:quiz.length,quizGood:quiz.filter(a=>a.correct).length};state.session=null;save();page='result';render()}
 function next(){let s=state.session;if(!s?.committed)return;if(s.pos+1>=s.queue.length){finish();return}s.pos++;s.draft='';s.revealedAt=null;
  if(s.mixed)s.mode=methodFor(s.queue[s.pos],s.recallIds);
- s.selected=null;s.revealed=false;s.committed=null;s.pendingId=null;s.started=Date.now();s.order=shuffle(lookup(s.queue[s.pos].id).options);save();render()}
+ s.selected=null;s.revealed=false;s.committed=null;s.pendingId=null;s.started=Date.now();s.order=shuffle(lookup(s.queue[s.pos].id).options);if(!save()&&snapshot)state=JSON.parse(snapshot);render()}
 function showLaunch(){window.sprintLaunch?.show()}
 function hideLaunch(){window.sprintLaunch?.hide()}
 document.addEventListener('click',e=>{let b=e.target.closest('button[data-act]');if(!b||b.disabled)return;let a=b.dataset.act;
+ if(a.startsWith('vault:')){vaultAction(a);return}
+ if(a.startsWith('list:')){if(a==='list:search'){listQuery=$('#listSearch').value.trim();listOffset=0}else listOffset=Math.max(0,listOffset+(a==='list:next'?listLimit:-listLimit));render();return}
  if(a.startsWith('blind:')){blindAction(a);return}
  if(a.startsWith('visual:')){stepVisual(a==='visual:next'?1:-1);return}
  if(a==='pastePack'){try{readData($('#packText').value,'pack')}catch(err){toast(err.message)}return}
  if(a.startsWith('copyPack:')){copyPack(Number(a.split(':')[1]));return}
- if(a.startsWith('tab:')){tab=a.slice(4);render()}
+ if(a.startsWith('tab:')){tab=a.slice(4);listOffset=0;listQuery='';render()}
  else if(a==='submit'){
   const s=state.session;if(!s||s.committed||s.mode!=='short')return;
   const value=$('#short').value.trim();if(!value)return toast('答えを入力してください');
   s.selected=value;rate(2);
  }
- else  if(a.startsWith('nav:')){page=a.split(':')[1];render();main.focus();window.scrollTo(0,0)}
+ else  if(a.startsWith('nav:')){page=a.split(':')[1];listOffset=0;listQuery='';render();main.focus();window.scrollTo(0,0)}
  else if(a.startsWith('cat:')){category=a.slice(4);page='category';render()}
  else if(a.startsWith('start:'))start(a.slice(6));
  else if(a==='resume'){page='study';render()}
  else if(a==='pause'){save();page='home';render()}
  else if(a.startsWith('answer:')){let s=state.session;if(s&&s.selected===null){s.selected=s.order[Number(a.slice(7))];recordSelected();save();render()}}
  else if(a==='flip'){state.session.revealed=true;state.session.revealedAt=Date.now();save();render()}
- else if(a.startsWith('rate:'))rate(Number(a.slice(5)));
+ else if(a.startsWith('rate:'))rate(Number(a.slice(5)),true);
  else if(a==='next')next();
  else if(a==='launch')showLaunch();
  else if(a==='speak'){try{const s=state.session,c=lookup(s.queue[s.pos].id);window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(c.prompt);{const voice=speechSynthesis.getVoices().find(v=>v.localService&&v.lang.startsWith('ja'));if(!voice)return toast('端末内の日本語音声が利用できません。画面で続けられます');u.voice=voice}u.onerror=()=>toast('音声を利用できません。画面で続けられます');u.lang='ja-JP';u.rate=.9;window.speechSynthesis.speak(u)}catch{toast('この端末では読み上げを利用できません')}}
  else if(a==='export'){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),d=document.createElement('a');d.href=u;d.download='ScienceSprint-backup-'+today()+'.json';d.click();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('バックアップ書き出しを開始しました')}
  else if(a==='import'||a==='pack'){importMode=a==='pack'?'pack':'backup';$('#file').value='';$('#file').click()}
- else if(a==='reset'){if(!storageOK){toast('保存エラーがあります。先にバックアップを確認してください。');return}if(confirm('学習記録と途中セッションを消去しますか？追加教材・入試日は残ります。')){const previous=state;state={...state,attempts:[],exposures:[],blindAttempts:[],blindSession:null};state.session=null;if(!save())state=previous;render();toast(storageOK?'学習記録を消去しました':'保存エラー：変更が永続化されていません')}}
+ else if(a==='reset'){if(!storageOK){toast('保存エラーがあります。先にバックアップを確認してください。');return}if(confirm('学習記録と途中セッションを消去しますか？追加教材・入試日・獲得済みジェムと宝箱は残ります。')){const previous=state;state={...state,attempts:[],exposures:[],blindAttempts:[],blindSession:null};state.session=null;if(!save())state=previous;render();toast(storageOK?'学習記録を消去しました':'保存エラー：変更が永続化されていません')}}
 });
 document.addEventListener('input',e=>{
  if(e.target.id==='short'&&state.session){state.session.draft=e.target.value;save()}
@@ -654,7 +737,7 @@ window.addEventListener('online',()=>{checkOffline();swRegistration?.update().ca
 window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue!==JSON.stringify(state)){storageOK=false;loadError='別のタブで学習データが変更されました。上書きを避けるため保存を停止しました。学習を再開する前に、この画面を再読み込みしてください。';toast(loadError);render()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkOffline()});
 async function checkOffline(){try{const cache=await caches.open(CACHE),response=await cache.match(new URL('./index.html',location.href).href);
- const files=await Promise.all(['manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','launch.jpg'].map(f=>cache.match(new URL('./'+f,location.href).href)));
+ const files=await Promise.all(['manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','launch.jpg',...VAULT_RANKS.map((_,i)=>'assets/chest-'+i+'.webp')].map(f=>cache.match(new URL('./'+f,location.href).href)));
  const controller=navigator.serviceWorker.controller;
  const active=controller&&await new Promise(resolve=>{
   const channel=new MessageChannel();
@@ -662,8 +745,8 @@ async function checkOffline(){try{const cache=await caches.open(CACHE),response=
   controller.postMessage('version',[channel.port2]);
   setTimeout(()=>resolve(null),2000);
  });
- cacheReady=Boolean(active===CACHE&&controller===navigator.serviceWorker.controller&&response&&files.every(Boolean)&&navigator.serviceWorker.controller&&(await response.clone().text()).includes('science-sprint-release-4.1.0'));}catch{cacheReady=false}
- if(base.length&&!['study','blind'].includes(page)){
+ cacheReady=Boolean(active===CACHE&&controller===navigator.serviceWorker.controller&&response&&files.every(Boolean)&&navigator.serviceWorker.controller&&(await response.clone().text()).includes('science-sprint-release-4.1.1'));}catch{cacheReady=false}
+ if(base.length&&!['study','blind','vault'].includes(page)){
   if(page==='settings'&&$('#pastePanel')?.open){announceUpdate();return}
   render();
  }

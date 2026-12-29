@@ -16,20 +16,21 @@ else:
     old=json.loads(Path('sample.json').read_text())
     old.update(sample=False,title='Synthetic anchors')
     template=old['cards'][0]
-    old['cards']=[dict(template,cardId=f'anchor{i}',knowledgeKey=f'anchor{i}') for i in range(5)]
+    old['cards']=[dict(template,cardId=f'anchor{i}',knowledgeKey=f'anchor{i}',prompt=f'Test anchor {i}') for i in range(5)]
     old['focusIds']=['anchor0']
     new=deepcopy(old)
     new['packVersion']+=1
     for i,visual in enumerate(['count','train','salt','honorific','moon']):
         for role in ['why','approach','transfer']:
             cid=f'anchor{i}-{role}'
-            new['cards'].append(dict(template,cardId=cid,knowledgeKey=cid,relatedCardIds=[f'anchor{i}'],learningRole=role,visual=visual))
+            new['cards'].append(dict(template,cardId=cid,knowledgeKey=cid,relatedCardIds=[f'anchor{i}'],learningRole=role,visual=visual,prompt=f'Test {cid}'))
 assert new['cards'][:len(old['cards'])]==old['cards']
 assert len(new['cards'])-len(old['cards'])==15
 tmp=tempfile.TemporaryDirectory()
 root=Path(tmp.name)
 for f in ['index.html','sw.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','launch.jpg']:
     shutil.copyfile(f,root/f)
+shutil.copytree('assets',root/'assets',dirs_exist_ok=True)
 class Handler(http.SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs):super().__init__(*args,directory=root,**kwargs)
     def log_message(self,*args):pass
@@ -51,7 +52,7 @@ with sync_playwright() as p:
         c.value.set_files(dict(name='pack.txt',mimeType='text/plain',buffer=json.dumps(pack,ensure_ascii=False).encode()))
         t.wait_for_function('(n)=>state.custom.length===n',arg=len(pack['cards']))
     openapp();upload(old)
-    click('nav:home');click('start:focus');click('flip');click('rate:2');click('pause')
+    click('nav:home');click('start:focus');click('flip');click('rate:2');click('nav:home')
     before=t.evaluate('state')
     ctx.set_offline(True)
     upload(new)
@@ -83,7 +84,7 @@ with sync_playwright() as p:
         assert t.locator('#visualStep').inner_text()==f'{steps-1} / {steps}'
         if card['visual']=='train' and card['learningRole']=='why' and os.getenv('SHOT'):(t.wait_for_timeout(650),t.screenshot(path=os.getenv('SHOT')))
         assert t.evaluate('document.documentElement.scrollWidth<=innerWidth')
-        click('rate:2');click('next')
+        click('rate:2')
     assert t.evaluate('deepCards().every(c=>attempts(c.id).length===1)')
     assert t.evaluate('deepCards().filter(c=>attempts(c.id).at(-1).independent).length')<=5
     t.close();openapp()
