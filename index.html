@@ -20,9 +20,22 @@
 #main{outline:none}
 @media(prefers-reduced-motion:reduce){#launch.launch-active{animation:none;visibility:visible;opacity:1}}
 #main{overflow-wrap:anywhere} [data-pin]{min-width:25px;min-height:25px;vertical-align:middle} #short{width:100%;min-height:48px;font-size:20px}
-</style><meta name="science-sprint-release" content="science-sprint-release-3.0.0"><title>Science Sprint</title></head>
+
+.library{margin:16px 0;min-width:0}
+.library p,.library small{color:var(--sub);margin:0}
+.library .counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center}
+.library .counts span{padding:8px 0;background:var(--pale);color:var(--dark);border-radius:12px;font-size:14px}
+.library .counts b{display:block;font-size:21px;font-variant-numeric:tabular-nums}
+.library textarea{line-height:1.5;font-family:inherit;font-size:16px;display:block;width:100%;height:105px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:10px;margin-top:8px}
+.library summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:bold;color:var(--dark)}
+.library .packRow{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:6px}
+.library .packRow button{padding:9px}
+.library .receipt{color:var(--dark);font-weight:bold}
+#updateNote:not(:empty){display:block;margin:12px auto;padding:12px;background:var(--pale);color:var(--dark);border-radius:12px}
+#updateNote:empty{display:none}
+</style><meta name="science-sprint-release" content="science-sprint-release-3.1.1"><title>Science Sprint</title></head>
 <body><div id="launch" hidden aria-label="Science Sprint 起動中"><div class="launch-core"><div class="orbit"></div><div class="hex3d"><div class="hex face"></div><div class="hex back"></div><div class="hex edge"></div></div><div class="pulse"></div></div><h1>Science <em>Sprint.</em></h1><p>知る、その先へ。</p><div class="loadline"></div><button id="skip" class="plain">スキップ</button></div>
-<div class="shell"><aside id="sidebar"><div class="brand"><img src="./icon-192.png" alt=""><div>Science <em>Sprint.</em><small>理科・国語・算数</small></div></div><nav id="nav" aria-label="メインナビゲーション"></nav><div class="sidefoot"><span class="dot"></span> <span id="offlineDesktop">オフライン準備中</span><small>データはこの端末に保存</small></div></aside><div class="workspace"><header><div class="mobilebrand"><img src="./icon-192.png" alt="">Science <em>Sprint.</em></div><div id="topStats"></div></header><main id="main" tabindex="-1"><div class="panel stack"><h2>学習を準備しています</h2><p>画面が切り替わらない場合は再読み込みしてください。保存データは削除しないでください。</p><button class="primary" onclick="location.reload()">再読み込み</button><noscript>JavaScriptを有効にしてください。</noscript></div></main><footer>Science Sprint · Web v3.0</footer></div></div><div id="toast" role="status" aria-live="polite"></div><input type="file" accept="application/json,.json" id="file" hidden><script>
+<div class="shell"><aside id="sidebar"><div class="brand"><img src="./icon-192.png" alt=""><div>Science <em>Sprint.</em><small>理科・国語・算数</small></div></div><nav id="nav" aria-label="メインナビゲーション"></nav><div class="sidefoot"><span class="dot"></span> <span id="offlineDesktop">オフライン準備中</span><small>データはこの端末に保存</small></div></aside><div class="workspace"><header><div class="mobilebrand"><img src="./icon-192.png" alt="">Science <em>Sprint.</em></div><div id="topStats"></div></header><main id="main" tabindex="-1"><div class="panel stack"><h2>学習を準備しています</h2><p>画面が切り替わらない場合は再読み込みしてください。保存データは削除しないでください。</p><button class="primary" onclick="location.reload()">再読み込み</button><noscript>JavaScriptを有効にしてください。</noscript></div></main><footer>Science Sprint · Web v3.1.1</footer></div></div><div id="toast" role="status" aria-live="polite"></div><input type="file" id="file" hidden><script>
 (function(){const l=document.getElementById('launch'), b=document.getElementById('skip');let t;
  function hide(){clearTimeout(t);l.classList.remove('launch-active');l.classList.add('gone');l.hidden=true;}
  function show(){clearTimeout(t);l.hidden=false;l.classList.remove('gone','launch-active');void l.offsetHeight;l.classList.add('launch-active');t=setTimeout(hide,window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?120:2600);}
@@ -40,7 +53,7 @@ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fresh=()=>({version:3,attempts:[],custom:[],session:null,exam:'',sound:false});
 let state=fresh(), base=[], cards=[], page='home', category='', cacheReady=false, storageOK=true, importMode='backup', noticeTimer, result=null, timer=null;
 let loadError='';
-const RELEASE='3.0.0', CACHE='science-sprint-v3.0.0';
+const RELEASE='3.1.1', CACHE='science-sprint-v3.1.1';
 let swRegistration=null;
 const subjects={science:'理科',japanese:'国語',math:'算数'};
 const groups={science:CATS,japanese:['漢字の読み','漢字の書き','語彙','同音異義語','対義語、類義語','四字熟語','慣用句','ことわざ'],math:['公式','公式の成立条件','単位換算','頻出数値','その他の短時間暗記事項']};
@@ -106,8 +119,9 @@ function packPlan(x){
  const summary=Object.keys(counts).map(k=>subjects[k]+counts[k]).join(' ・ ')+'\n追加 '+add+'　更新 '+update+'　競合 '+conflict;
  if(conflict)throw Error(summary+'　変更を中止しました');
  const packs=(state.packs||[]).filter(p=>p.id!==x.packId);
- if(!legacy)packs.push({id:x.packId,version:x.packVersion,pins});
- return {summary,data:{...state,packs,focus:unique([...(state.focus||[]),...pins]),custom:[...next.values()].slice(base.length)}};
+ if(legacy)return {summary,data:{...state,custom:[...next.values()].slice(base.length)}};
+ if(!legacy)packs.push({id:x.packId,version:x.packVersion,pins,title:x.title,createdAt:x.createdAt});
+ return {summary,data:{...state,packs,focus:unique([...(state.focus||[]),...(!legacy&&prior?.version===x.packVersion?[]:pins)]),custom:[...next.values()].slice(base.length)}};
 }
 function install(data){
  if(!storageOK)throw Error('保存停止中です。別タブや空き容量を確認してください');
@@ -143,8 +157,9 @@ function schedule(a){
  a.independent?(a.stage>1?'別日に再現できた':'思い出せた'):last?.status||'未確認';
  const exam=Date.parse(state.exam+'T00:00:00');
  a.due=failed&&!a.retry?now:offset(now,[1,1,3,7][a.stage]);
+ if(!failed&&a.retry&&last?.tomorrow>now)a.due=last.tomorrow;
  if(failed)a.tomorrow=offset(now,1);else delete a.tomorrow;
- if(!failed&&!a.independent&&last?.due>now)a.due=last.due;
+ if(!failed&&!a.independent&&!a.retry&&last?.due>now)a.due=last.due;
  if(exam>now)a.due=Math.min(a.due,exam);
 }
 function rank(c,pins){
@@ -152,8 +167,8 @@ function rank(c,pins){
  if(last&&dueAt(c.id)>Date.now()&&(last.stage>=2||!newToday(c)))return 7;
  if(pins.has(c.id))return 0;
  if(last&&dueAt(c.id)<midnight(Date.now()))return 1;
- if(last?.rating<2&&history.filter(a=>a.rating<2).length>=2)return 2;
- if(last&&(last.rating<2||dueAt(c.id)<=Date.now()))return 3;
+ if(unresolved(c.id)&&history.filter(a=>!a.retry&&a.rating<2).length>=2)return 2;
+ if(last&&(unresolved(c.id)||dueAt(c.id)<=Date.now()))return 3;
  if(!last&&c.priority===3)return 4;
  return last?6:5;
 }
@@ -188,7 +203,12 @@ function dueAt(id){const latest=attempts(id).at(-1);
  if(latest?.at>Date.now())return 0;
  if(Number.isFinite(latest?.due))return latest.due;
  let as=attempts(id).filter(a=>!a.retry);if(!as.length)return 0;let last=as.at(-1),run=0;for(let i=as.length-1;i>=0&&as[i].rating===2;i--)run++;return last.at+([1,3,7,14][Math.min(Math.max(run-1,0),3)])*DAY}
-const weak=()=>cards.filter(c=>{const a=attempts(c.id).at(-1);return a&&a.rating<2});
+// A same-session retry is practice, not proof of recall on another day.
+function unresolved(id){
+ const a=attempts(id).at(-1);
+ return !!a&&(a.rating<2||a.status==='あいまい'||a.status==='思い出せなかった');
+}
+const weak=()=>cards.filter(c=>unresolved(c.id));
 const due=()=>cards.filter(c=>attempts(c.id).length&&dueAt(c.id)<=Date.now());
 const xp=()=>state.attempts.reduce((x,a)=>x+(a.rating===2&&!a.retry?10:0),0);
 const todayCount=()=>new Set(state.attempts.filter(a=>day(a.at)===today()&&!a.retry).map(a=>a.cardId)).size;
@@ -201,6 +221,77 @@ const metric=(n,v)=>'<div class="metric"><small>'+esc(n)+'</small><strong>'+esc(
 const bar=(n)=>'<div class="progress" role="progressbar" aria-valuenow="'+Math.round(n)+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+Math.min(100,Math.max(0,n))+'%"></i></div>';
 const tile=(name,desc,ico,act)=>'<button class="tile" data-act="'+esc(act)+'"><span class="symbol">'+icon(ico)+'</span><span><b>'+esc(name)+'</b><small>'+esc(desc)+'</small></span><span class="arrow">›</span></button>';
 const heading=(title,sub='')=>'<div class="row"><div><h1>'+esc(title)+'</h1>'+(sub?'<p style="margin-top:8px">'+esc(sub)+'</p>':'')+'</div></div>';
+
+const standalone=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+let receipt='';
+function libraryPanel(){
+ const counts=Object.keys(subjects).map(k=>'<span>'+subjects[k]+'<b>'+cards.filter(c=>subject(c)===k).length+'問</b></span>').join('');
+ const packs=(state.packs||[]).map((p,i)=>{
+  const count=state.custom.filter(c=>c.packId===p.id).length;
+  return '<div class="packRow"><b>'+esc(p.title||p.id)+'</b><small>第'+esc(p.version)+'版 ・ '+count+'問</small>'+
+   btn('教材だけコピー','copyPack:'+i,'secondary',!count)+'</div>';
+ }).join('');
+ return '<section class="panel stack library"><h2>この画面の教材</h2>'+
+ '<p>'+(standalone()?'ホーム画面版':'ブラウザ版')+' ・ 記録 '+state.attempts.length+'件</p>'+
+ '<div class="counts">'+counts+'</div>'+
+ '<p>Safariとホーム画面では保存先が分かれることがあります。ふだん使う画面で教材を追加してください。</p>'+
+ (receipt?'<p class="receipt" role="status">'+esc(receipt)+'</p>':'')+
+ btn('問題パックJSONを追加','pack','primary',!storageOK)+
+ '<small>端末に保存した JSON または TXT を選びます。学習記録は残ります。</small>'+
+ '<details id="pastePanel"><summary>ファイルを選べないとき</summary>'+
+ '<p>教材の全文をコピーして貼り付けます。Safariに登録済みなら、Safariで開いたSprintの「設定」にある「教材だけコピー」も使えます。</p>'+
+ '<label>教材の貼り付け<textarea id="packText" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="ここを長押ししてペースト"></textarea></label>'+
+ btn('貼り付けた教材を確認','pastePack','secondary',!storageOK)+'</details>'+
+ (packs?'<h3>追加済みの教材</h3>'+packs+'<small>コピーには教材と配布時の指定IDが入ります。個人用です。公開しないでください。</small>':'')+
+ (pinned().length?btn('指定カードで学習','start:focus','secondary'):'')+
+ '</section>';
+}
+function portablePack(p){
+ // Explicit allowlist: no answers by the learner, session, history or preferences.
+ const fields=['cardId','subject','category','questionType','prompt','answer','explanation','priority','knowledgeKey','verificationStatus','sourceQuestionId','sourceReference','relatedCardIds','choices','acceptedAnswers'];
+ const items=state.custom.filter(c=>c.packId===p.id).map(c=>Object.fromEntries(fields.filter(k=>k in c).map(k=>[k,c[k]])));
+ const payload={schemaVersion:3,packId:p.id,packVersion:p.version,title:p.title||p.id,createdAt:p.createdAt||new Date().toISOString(),sample:false,cards:items,focusIds:p.pins||[]};
+ packPlan(payload);
+ return JSON.stringify(payload);
+}
+async function copyPack(index){
+ try{
+  const payload=portablePack(state.packs[index]);
+  try{await navigator.clipboard.writeText(payload);toast('教材をコピーしました。移動先の設定で貼り付けてください')}
+  catch{
+   if(!$('#pastePanel'))return;
+   $('#pastePanel').open=true;
+   const field=$('#packText');field.value=payload;field.focus();field.select();
+   toast('選択した教材を手動でコピーしてください');
+  }
+ }catch{toast('元の教材ファイルを使ってください')}
+}
+function readData(raw,mode){
+ if(!storageOK)throw Error(loadError);
+ if(new Blob([raw]).size>10e6)throw Error('ファイルが大きすぎます');
+ let x;
+ try{x=JSON.parse(raw.trim())}catch{throw Error('JSONを読み取れません。教材の全文かファイルを確認してください')}
+ if(mode==='pack'){
+  if(x?.attempts||x?.custom)throw Error('これはバックアップです。教材パックを選んでください');
+  const plan=packPlan(x);
+  if(!confirm(plan.summary+'\n確認済みの教材を追加しますか？ 学習履歴は残ります。'))return;
+  install(plan.data);
+  receipt='教材を登録しました。合計 '+cards.length+'問';
+  render();toast(receipt);
+ }else{
+  if(!validState(x))throw Error('バックアップの形式が不正です');
+  if(!confirm('現在の記録 '+state.attempts.length+'件をバックアップの '+x.attempts.length+'件で置き換えますか？\n教材の追加は「キャンセル」を選んでください。'))return;
+  install({...fresh(),...x,version:3});receipt='';render();toast('復元しました');
+ }
+}
+function announceUpdate(){
+ const note=$('#updateNote');
+ if(note)note.textContent=swRegistration?.waiting?'更新の準備ができました。学習を保存してから同じアプリとタブをすべて閉じ、開き直してください。':'';
+}
+function watchUpdate(r){
+ const watch=()=>r.installing?.addEventListener('statechange',announceUpdate);
+ r.addEventListener('updatefound',watch);watch();announceUpdate();
+}
 function render(){clearInterval(timer);timer=null;
  $('#nav').innerHTML=[['home','ホーム','home'],['review','復習','review'],['analysis','分析','chart'],['settings','設定','settings']].map(([p,n,i])=>'<button class="'+(page===p?'active':'')+'" data-act="nav:'+p+'" '+(page===p?'aria-current="page"':'')+'>'+icon(i)+esc(n)+'</button>').join('');
  $('#topStats').innerHTML='<span class="status">'+(cacheReady?'オフライン準備完了':'オフライン準備未確認')+'</span><span>'+icon('bolt')+xp()+' XP</span><span>Lv.'+(1+Math.floor(xp()/100))+'</span>';
@@ -208,8 +299,8 @@ function render(){clearInterval(timer);timer=null;
  let html='';
  if(page==='home'){html=heading('今日の学習','三教科から、重要な復習を先に。')+
  '<div class="hero"><div><small style="color:#c5ebed">TODAY’S SPRINT</small><h2>今日の目標 '+goal()+'問</h2><p>'+todayCount()+' / '+goal()+' 問学習済み</p>'+bar(Math.min(100,todayCount()/goal()*100))+'<div style="margin-top:18px">'+btn(state.session?'学習を再開':todayCount()>=goal()?'追加で学習':'今日の5問を開始',state.session?'resume':'start:daily')+(state.session?btn('今日の5問を開始','start:daily','secondary'):'')+'</div></div><div class="art"><img src="./icon-512.png" alt="六角形ロゴ"></div></div>'+
- '<div class="strip">'+metric('連続学習',streak()+' 日')+metric('復習予定',due().length+' 問')+metric('収録カード',cards.length+' 枚')+'</div>'+ (state.exam?'<div class="note examnote">'+icon('clock')+' 入試まで '+Math.max(0,Math.round((new Date(state.exam+'T00:00:00')-new Date(new Date().setHours(0,0,0,0)))/DAY))+' 日</div>':'')+'<div class="panel stack">'+btn(pinned().length?'指定カードで学習（'+Math.min(5,pinned().length)+'枚）':'学習するカードを選んでください','start:focus','primary',!pinned().length)+btn('カードを指定・変更','nav:pick','secondary')+'</div>'+tabs()+ '<div class="heading"><h2>単元別学習</h2></div><div class="grid">'+groups[tab].map((c,i)=>tile(c,pool().filter(x=>x.category===c).length+' 問',tab!=='science'?'cards':['physics','chem','bio','earth'][i],'cat:'+c)).join('')+'</div><div class="heading"><h2>学習モード</h2></div><div class="grid">'+tile('フラッシュカード','自分の言葉で想起','cards','start:flash')+tile('タイムチャレンジ','3分目安・4択最大10問','clock','start:challenge')+'</div>';}
-function tabs(){return '<div class="rates" style="margin-top:16px">'+Object.keys(subjects).map(k=>btn(subjects[k],'tab:'+k,k===tab?'primary':'secondary')).join('')+'</div>'}
+ '<div class="strip">'+metric('連続学習',streak()+' 日')+metric('復習予定',due().length+' 問')+metric('収録カード',cards.length+' 枚')+'</div>'+ (state.exam?'<div class="note examnote">'+icon('clock')+' 入試まで '+Math.max(0,Math.round((new Date(state.exam+'T00:00:00')-new Date(new Date().setHours(0,0,0,0)))/DAY))+' 日</div>':'')+'<div class="panel stack">'+btn(pinned().length?'指定カードで学習（'+Math.min(5,pinned().length)+'枚）':'学習するカードを選んでください','start:focus','primary',!pinned().length)+btn('カードを指定・変更','nav:pick','secondary')+'</div>'+tabs()+(pool().length?'':'<div class="panel stack library"><b>'+subjects[tab]+'の教材はこの画面に未登録です</b><p>Safariで追加済みでも、ホーム画面側で再度取り込めます。</p>'+btn('設定で教材を追加','nav:settings')+'</div>')+'<div class="heading"><h2>単元別学習</h2></div><div class="grid">'+groups[tab].map((c,i)=>tile(c,pool().filter(x=>x.category===c).length+' 問',tab!=='science'?'cards':['physics','chem','bio','earth'][i],'cat:'+c)).join('')+'</div><div class="heading"><h2>学習モード</h2></div><div class="grid">'+tile('フラッシュカード','自分の言葉で想起','cards','start:flash')+tile('タイムチャレンジ','3分目安・4択最大10問','clock','start:challenge')+'</div>';}
+function tabs(){return '<div class="rates" style="margin-top:16px">'+Object.keys(subjects).map(k=>btn(subjects[k]+' '+cards.filter(c=>subject(c)===k).length,'tab:'+k,k===tab?'primary':'secondary')).join('')+'</div>'}
  if(page==='pick'){const selectedPins=new Set(state.focus||[]);html=heading('カード指定','三教科共通 ・ 既存の理科は答えを隠して出題')+tabs()+btn('指定で開始（'+pinned().length+'枚）','start:focus','primary',!pinned().length)+
  '<div class="stack">'+(pool().map(c=>'<label class="panel"><input type="checkbox" data-pin="'+esc(c.id)+'" '+(selectedPins.has(c.id)?'checked':'')+'> '+esc(c.prompt)+'<small>'+esc(c.id)+' ・ '+esc(attempts(c.id).at(-1)?.status||(attempts(c.id).length?'不明':'未確認'))+'</small></label>').join('')||'<p>未収録です。設定から教材を追加してください。</p>')+'</div>';
  }
@@ -218,14 +309,14 @@ function tabs(){return '<div class="rates" style="margin-top:16px">'+Object.keys
  html=heading(category,xs.length?'学習方法を選ぼう':'未収録です。設定から教材を追加してください。')+'<div class="panel stack">'+
  (xs.length?btn('教材の方式で学習','start:catmixed')+btn('4択クイズ','start:catquiz','secondary',!xs.some(c=>c.options.length))+btn('フラッシュカード','start:catflash','secondary'):'')+btn('ホームへ戻る','nav:home','plain')+'</div>';
  }
- if(page==='review')html=heading('復習','忘れる前に、もう一度。')+'<div class="strip">'+metric('今日の復習',due().length)+metric('苦手カード',weak().length)+metric('学習済み',new Set(state.attempts.map(a=>a.cardId)).size)+'</div><div class="panel stack" style="margin-top:20px">'+btn('今日の復習を開始','start:due','primary',!due().length)+btn('苦手問題だけ','start:weak','secondary',!weak().length)+btn('全カードを復習','start:allflash','secondary')+(!due().length?'<p class="muted">今日の復習予定はありません。新しいカードから始めよう。</p>':'')+'</div>';
+ if(page==='review')html=heading('復習','忘れる前に、もう一度。')+'<div class="strip">'+metric('今日の復習',due().length)+metric('苦手カード',weak().length)+metric('学習済み',new Set(state.attempts.map(a=>a.cardId)).size)+'</div><div class="panel stack" style="margin-top:20px">'+'<small>期限が来た問題から。内蔵の理科は選択肢を隠して出します。</small>'+btn('思い出す復習（最大5問）','start:quick','primary',!due().some(c=>!attempts(c.id).at(-1)?.pending))+btn('今日の復習を開始','start:due','primary',!due().length)+btn('苦手問題だけ','start:weak','secondary',!weak().length)+btn('全カードを復習','start:allflash','secondary')+(!due().length?'<p class="muted">今日の復習予定はありません。新しいカードから始めよう。</p>':'')+'</div>';
  if(page==='study'){const s=state.session;if(!s){page='home';return render()}const q=s.queue[s.pos],c=lookup(q.id);if(!c){page='home';return render()}let a=s.committed, selected=s.selected;
  html='<div class="quiz"><div class="row">'+btn('← 中断して戻る','pause','plain')+'<span class="muted">'+(q.retry?'再挑戦 · ':'')+(s.pos+1)+' / '+s.queue.length+'</span></div>'+bar(100*s.pos/s.queue.length)+(s.mode==='challenge'?'<div id="countdown" class="row note"><span>残り時間</span><b id="clock">—</b></div>':'')+'<div class="question panel"><small>'+esc(subjects[subject(c)]+' · '+c.category+' · '+names[s.mode])+'</small><h2>'+esc(c.prompt)+'</h2>'+(('speechSynthesis' in window)?btn('問題を読み上げる','speak','plain'):'')+'</div>';
  if(s.mode==='short'){
  html+='<label>答え<input maxlength="999" id="short" autocomplete="off" value="'+esc(s.selected??s.draft??'')+'" '+(a?'disabled':'')+'></label>'+(a?'<b>'+(a.correct?'正解':'不正解')+'</b>':btn('答え合わせ','submit'));
  }else if(selfMode(s.mode)){
  if(s.mode==='writing')html+='<p>紙に書いてから答えを確認し、字の形を自己評価してください。</p>';
- html+='<button class="flash '+(s.revealed?'revealed':'')+'" data-act="flip" '+(s.revealed?'disabled':'')+'>'+(s.revealed?esc(c.answer)+'<small>'+esc(c.explanation)+'</small>':'答えを思い出してからタップ<small>答えを見る</small>')+'</button>';
+ html+='<button class="flash '+(s.revealed?'revealed':'')+'" data-act="flip" '+(s.revealed?'disabled':'')+'>'+(s.revealed?(c.options.length===4?'<small>解答例</small>':'')+esc(c.answer)+'<small>'+esc(c.explanation)+'</small>':'答えを思い出してからタップ<small>答えを見る</small>')+'</button>';
  if(s.revealed&&!a)html+='<h3>どのくらい覚えていた？</h3><div class="rates">'+btn('覚えていない','rate:0','secondary')+btn('少し迷った','rate:1','secondary')+btn('思い出せた','rate:2','primary')+'</div>';
  }else{
  html+='<div class="options">'+s.order.map((o,i)=>'<button class="option '+(selected!==null&&o===c.answer?'good':selected===o?'bad':'')+'" data-act="answer:'+i+'" '+(selected!==null?'disabled':'')+'><span class="letter">'+(i+1)+'</span>'+esc(o)+'</button>').join('')+'</div>';
@@ -235,8 +326,9 @@ function tabs(){return '<div class="rates" style="margin-top:16px">'+Object.keys
  }
  if(page==='result'&&result)html=heading('学習完了！','今日の積み重ねが、合格への一歩。')+'<div class="strip">'+metric('初回4択正答',result.quizN?result.quizGood+'/'+result.quizN:'—')+metric('初回回答数',result.first)+metric('再挑戦',result.retry)+'</div><div class="panel stack" style="margin-top:20px"><p>'+esc(result.timed?'時間終了。':'セッション終了。')+' 学習履歴を'+(storageOK?'端末に保存しました。':'メモリに保持しています。バックアップしてください。')+'</p>'+btn('ホームへ戻る','nav:home')+btn('復習を見る','nav:review','secondary')+'</div>';
  if(page==='analysis'){let a=firstQuiz();html=heading('学習分析','4択の初回回答と再挑戦を区別。')+analytics()+'<div class="strip">'+metric('初回4択正答率',a.length?Math.round(100*a.filter(x=>x.correct).length/a.length)+'%':'—')+metric('総回答',state.attempts.length)+metric('連続学習',streak()+' 日')+'</div><div class="panel stack" style="margin-top:20px"><h2>分野別正答率</h2>'+CATS.map(c=>{let x=a.filter(q=>lookup(q.cardId)?.category===c),v=x.length?Math.round(100*x.filter(q=>q.correct).length/x.length):0;return '<div><div class="row"><b>'+c+'</b><small>'+(x.length?v+'%（'+x.length+'問）':'未回答')+'</small></div>'+bar(v)+'</div>'}).join('')+'</div><div class="panel" style="margin-top:18px"><h2>最近の学習記録</h2><div class="history">'+(state.attempts.length?state.attempts.slice(-15).reverse().map(a=>'<div class="entry"><small>'+esc(new Date(a.at).toLocaleString('ja-JP'))+' · '+(a.retry?'再挑戦':'初回')+'</small><p>'+esc(lookup(a.cardId)?.prompt||a.cardId)+'</p><b>'+esc(names[a.mode]+' ・ '+(a.status||'想起不明')+(selfMode(a.mode)?'':a.correct?'（正解）':'（不正解）'))+'</b></div>').join(''):'<p>まだ学習記録がありません。</p>')+'</div></div>';}
- if(page==='settings'){let ex=state.exam?new Date(state.exam+'T00:00:00'):null,days=ex?Math.round((ex-new Date(new Date().setHours(0,0,0,0)))/DAY):null;html='<div class="settings">'+heading('設定・データ管理','Web v3.0.0')+'<div class="panel stack"><h2>オフライン</h2><p>'+esc(cacheReady?'教材・アプリのキャッシュ準備完了。機内モードで再起動して確認してください。':'初回はオンラインで開き、準備完了を待ってください。')+'</p><p>通信：'+(navigator.onLine?'オンライン':'オフライン')+' ／ 保存：'+(storageOK?'端末内':'保存エラー')+'</p><p class="muted">iPad Safariの共有メニューから「ホーム画面に追加」。端末間・DE-FORCE自動同期は未接続です。</p>'+btn('起動演出を再生','launch','secondary')+'</div><div class="panel stack"><h2>学習目標</h2><label>1日の目標<select id="goal">'+[5,10,15,20].map(n=>'<option value="'+n+'" '+(goal()===n?'selected':'')+'>'+n+' 問</option>').join('')+'</select></label><p class="muted">目標は端末内に保存されます。</p></div><div class="panel"><h2>入試カウントダウン</h2><label>入試日<input type="date" id="exam" value="'+esc(state.exam)+'"></label><p>'+(days===null?'日付を設定してください':days>=0?'本番まで '+days+' 日':'設定した入試日は終了しました')+'</p></div><div class="panel stack"><h2>学習データ</h2>'+btn('JSONバックアップを書き出す','export')+btn('バックアップを復元','import','secondary')+btn('問題パックJSONを追加','pack','secondary')+'<p class="muted">確認済み教材のみ追加。端末内保存で、Drive同期はありません。公開リポジトリに学習記録・バックアップを入れないでください。</p>'+btn('学習記録をリセット','reset','danger')+'</div></div>';}
- main.innerHTML=(!storageOK?'<p role="alert">'+esc(loadError)+'</p>':'')+html;
+ if(page==='settings'){let ex=state.exam?new Date(state.exam+'T00:00:00'):null,days=ex?Math.round((ex-new Date(new Date().setHours(0,0,0,0)))/DAY):null;html='<div class="settings">'+heading('設定・データ管理','Web v3.1.1')+libraryPanel()+'<div class="panel stack"><h2>オフライン</h2><p>'+esc(cacheReady?'アプリのキャッシュ準備完了。追加教材は上の件数で確認できます。機内モードで再起動して確認してください。':'初回はオンラインで開き、準備完了を待ってください。')+'</p><p>通信：'+(navigator.onLine?'オンライン':'オフライン')+' ／ 保存：'+(storageOK?'端末内':'保存エラー')+'</p><p class="muted">iPad Safariの共有メニューから「ホーム画面に追加」。端末間・DE-FORCE自動同期は未接続です。</p>'+btn('起動演出を再生','launch','secondary')+'</div><div class="panel stack"><h2>学習目標</h2><label>1日の目標<select id="goal">'+[5,10,15,20].map(n=>'<option value="'+n+'" '+(goal()===n?'selected':'')+'>'+n+' 問</option>').join('')+'</select></label><p class="muted">目標は端末内に保存されます。</p></div><div class="panel"><h2>入試カウントダウン</h2><label>入試日<input type="date" id="exam" value="'+esc(state.exam)+'"></label><p>'+(days===null?'日付を設定してください':days>=0?'本番まで '+days+' 日':'設定した入試日は終了しました')+'</p></div><div class="panel stack"><h2>学習データ</h2>'+btn('JSONバックアップを書き出す','export')+btn('バックアップを復元','import','secondary')+'<p class="muted">確認済み教材のみ追加。端末内保存で、Drive同期はありません。公開リポジトリに学習記録・バックアップを入れないでください。</p>'+btn('学習記録をリセット','reset','danger')+'</div></div>';}
+ main.innerHTML=(['home','settings'].includes(page)?'<div id="updateNote" role="status"></div>':'')+(!storageOK?'<p role="alert">'+esc(loadError)+'</p>':'')+html;
+ announceUpdate();
  if(['study','home','category','result'].includes(page))window.scrollTo(0,0);
  if(page==='study'&&state.session?.mode==='challenge'){const tick=()=>{let s=state.session;if(!s)return;let n=Math.max(0,Math.ceil((s.deadline-Date.now())/1000));if($('#clock'))$('#clock').textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,'0');if(n<=0)clearInterval(timer)};timer=setInterval(tick,300);tick();}
 }
@@ -245,7 +337,7 @@ function methodFor(q,recallIds=[]){
 }
 function start(mode){
  if(!storageOK)return toast(loadError);
- let xs=mode==='due'?due():mode==='weak'?weak():mode==='focus'?pinned():mode.startsWith('cat')?pool().filter(c=>c.category===category):['flash','challenge'].includes(mode)?pool():cards;
+ let xs=mode==='quick'?due().filter(c=>!attempts(c.id).at(-1)?.pending):mode==='due'?due():mode==='weak'?weak():mode==='focus'?pinned():mode.startsWith('cat')?pool().filter(c=>c.category===category):['flash','challenge'].includes(mode)?pool():cards;
  if(['catquiz','challenge'].includes(mode))xs=xs.filter(c=>c.options.length===4);
  if(!xs.length){toast('対象の問題がありません');return}
  if(state.session){if(!confirm('途中の学習を終了しますか？回答履歴は残ります'))return;const previous=state.session;
@@ -257,14 +349,14 @@ function start(mode){
   settlePending(previous)
  }
  const ordered=mode==='focus'?xs.slice():shuffle(xs);
- if(mode==='daily'||mode==='focus'){
+ if(['daily','focus','due','weak','quick'].includes(mode)){
   const pins=new Set(state.focus||[]);
   const scores=new Map(xs.map(c=>[c,rank(c,pins)]));
   ordered.sort((a,b)=>scores.get(a)-scores.get(b)||(b.priority||0)-(a.priority||0));
  }
- const mixed=['daily','focus','due','weak','catmixed'].includes(mode);
- const recallIds=['daily','focus'].includes(mode)?pinned().filter(c=>!c.questionType).map(c=>c.id):[];
- const q=ordered.slice(0,['daily','focus'].includes(mode)?5:LIMIT).map(c=>({id:c.id,retry:false})),m=mixed?methodFor(q[0],recallIds):mode.includes('flash')?'flash':mode==='challenge'?'challenge':'quiz';
+ const mixed=['quick','daily','focus','due','weak','catmixed'].includes(mode);
+ const recallIds=mode==='quick'?xs.filter(c=>base.includes(c)).map(c=>c.id):['daily','focus'].includes(mode)?pinned().filter(c=>!c.questionType).map(c=>c.id):[];
+ const q=ordered.slice(0,['quick','daily','focus'].includes(mode)?5:LIMIT).map(c=>({id:c.id,retry:false})),m=mixed?methodFor(q[0],recallIds):mode.includes('flash')?'flash':mode==='challenge'?'challenge':'quiz';
  state.session={mixed,recallIds,mode:m,queue:q,pos:0,started:Date.now(),deadline:m==='challenge'?Date.now()+180000:0,selected:null,revealed:false,committed:null,order:shuffle(lookup(q[0].id).options),results:[]};save();page='study';render();
 }
 function recordSelected(){const s=state.session;if(!s||selfMode(s.mode)||s.selected===null||s.committed)return null;
@@ -284,13 +376,15 @@ function next(){let s=state.session;if(!s?.committed)return;if(s.pos+1>=s.queue.
 function showLaunch(){window.sprintLaunch?.show()}
 function hideLaunch(){window.sprintLaunch?.hide()}
 document.addEventListener('click',e=>{let b=e.target.closest('button[data-act]');if(!b||b.disabled)return;let a=b.dataset.act;
+ if(a==='pastePack'){try{readData($('#packText').value,'pack')}catch(err){toast(err.message)}return}
+ if(a.startsWith('copyPack:')){copyPack(Number(a.split(':')[1]));return}
  if(a.startsWith('tab:')){tab=a.slice(4);render()}
  else if(a==='submit'){
   const s=state.session;if(!s||s.committed||s.mode!=='short')return;
   const value=$('#short').value.trim();if(!value)return toast('答えを入力してください');
   s.selected=value;rate(2);
  }
- else  if(a.startsWith('nav:')){page=a.split(':')[1];render();main.focus()}
+ else  if(a.startsWith('nav:')){page=a.split(':')[1];render();main.focus();window.scrollTo(0,0)}
  else if(a.startsWith('cat:')){category=a.slice(4);page='category';render()}
  else if(a.startsWith('start:'))start(a.slice(6));
  else if(a==='resume'){page='study';render()}
@@ -313,18 +407,17 @@ document.addEventListener('change',e=>{
  if(id){const ids=pinned().map(c=>c.id);state.focus=e.target.checked?unique([...ids,id]):ids.filter(x=>x!==id);save();render()}
 });
 document.addEventListener('change',e=>{if(e.target.id==='exam'){state.exam=e.target.value;save();render()}else if(e.target.id==='goal'){state.goal=Number(e.target.value);save();render()}});
-$('#file').addEventListener('change',async e=>{try{let f=e.target.files[0];if(!f)return;if(f.size>10e6)throw Error('ファイルが大きすぎます');let x=JSON.parse(await f.text());if(importMode==='pack'){
- const plan=packPlan(x);
- if(confirm(plan.summary+'\n教材の正答・解説を確認済みですか？')){install(plan.data);toast('教材を登録しました')}
- }else if(confirm('現在の記録をバックアップで置き換えますか？')){
- if(!validState(x))throw Error('形式が不正です');
- install({...fresh(),...x,version:3});toast('復元しました')
- }
- }catch(e){toast(e.message||'読み込み失敗')}});
-
-
+$('#file').addEventListener('change',async e=>{
+ const file=e.target.files[0],mode=importMode;
+ if(!file)return;
+ try{
+  if(file.size>10e6)throw Error('ファイルが大きすぎます');
+  const raw=await file.text();
+  readData(raw,mode);
+ }catch(e){toast(e.name==='NotReadableError'?'端末に保存してから選んでください':e.message||'読み込み失敗')}
+});
 document.addEventListener('keydown',e=>{if(page!=='study'||e.target.matches('input,textarea,button'))return;let s=state.session;if(!s)return;if(e.key>='1'&&e.key<='4'&&s.mode!=='flash'&&s.selected===null){document.querySelector('[data-act="answer:'+(Number(e.key)-1)+'"]')?.click()}if(e.key==='Enter'&&s.committed){document.querySelector('[data-act="next"]')?.click()}});
-window.addEventListener('online',()=>{if(page==='settings')render();checkOffline();swRegistration?.update().catch(()=>{})});window.addEventListener('offline',()=>{if(page==='settings')render()});
+window.addEventListener('online',()=>{checkOffline();swRegistration?.update().catch(()=>{})});window.addEventListener('offline',checkOffline);
 window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue!==JSON.stringify(state)){storageOK=false;loadError='別のタブで学習データが変更されました。上書きを避けるため保存を停止しました。学習を再開する前に、この画面を再読み込みしてください。';toast(loadError);render()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkOffline()});
 async function checkOffline(){try{const cache=await caches.open(CACHE),response=await cache.match(new URL('./index.html',location.href).href);
@@ -336,13 +429,16 @@ async function checkOffline(){try{const cache=await caches.open(CACHE),response=
   controller.postMessage('version',[channel.port2]);
   setTimeout(()=>resolve(null),2000);
  });
- cacheReady=Boolean(active===CACHE&&controller===navigator.serviceWorker.controller&&response&&files.every(Boolean)&&navigator.serviceWorker.controller&&(await response.clone().text()).includes('science-sprint-release-3.0.0'));}catch{cacheReady=false}
- if(base.length&&page!=='study')render();
+ cacheReady=Boolean(active===CACHE&&controller===navigator.serviceWorker.controller&&response&&files.every(Boolean)&&navigator.serviceWorker.controller&&(await response.clone().text()).includes('science-sprint-release-3.1.1'));}catch{cacheReady=false}
+ if(base.length&&page!=='study'){
+  if(page==='settings'&&$('#pastePanel')?.open){announceUpdate();return}
+  render();
+ }
 }
 function boot(){try{base=JSON.parse(document.getElementById('builtin-cards').textContent);if(state.custom.some(c=>base.some(b=>b.id===c.id))||!Array.isArray(base)||base.length!==60||!base.every(validCard)||new Set(base.map(c=>c.id)).size!==base.length)throw Error('教材形式エラー');
  rebuild();if(state.session&&!safeSession(state.session)){storageOK=false;loadError="途中記録の形式を確認してください";}else if(storageOK&&snapshot===null&&localStorage.getItem(OLD))save();state.session=safeSession(state.session);if(state.session?.selected!==null&&state.session&&!state.session.committed){recordSelected();save()}render();
  }catch(e){main.innerHTML='<div class="panel stack"><h2>起動できませんでした</h2><p>保存データは消去せず、再読み込みしてください。</p><button class="primary" onclick="location.reload()">再読み込み</button></div>';hideLaunch();return}
- if('serviceWorker'in navigator&&location.protocol!=='file:'){checkOffline();navigator.serviceWorker.addEventListener('controllerchange',checkOffline);navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>{swRegistration=r;checkOffline();navigator.serviceWorker.ready.then(checkOffline);r.update().catch(()=>{})}).catch(()=>{checkOffline()});}
+ if('serviceWorker'in navigator&&location.protocol!=='file:'){checkOffline();navigator.serviceWorker.addEventListener('controllerchange',checkOffline);navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>{swRegistration=r;watchUpdate(r);checkOffline();navigator.serviceWorker.ready.then(checkOffline);r.update().catch(()=>{})}).catch(()=>{checkOffline()});}
 }
 boot();
 
