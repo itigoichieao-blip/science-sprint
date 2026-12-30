@@ -55,7 +55,7 @@ with sync_playwright() as p:
   print(f'PASS {w}x{h}: fixed shell, accessible choices, press depth/hitbox, direct advance, flash, short Enter, long scroll, diagnostic, offline',flush=True)
   ctx.close()
  # Small visual viewport models an on-screen keyboard, not actual iOS IME.
- ctx=b.new_context(viewport={'width':390,'height':844},has_touch=True);t=ctx.new_page();t.goto(url);t.wait_for_function('cacheReady');t.evaluate('hideLaunch()');prepare('short');t.locator('#short').focus();t.set_viewport_size({'width':390,'height':320});check();t.locator('#short').fill('12');t.locator('#short').press('Enter');check();assert t.locator('.feedback').count()==1
+ ctx=b.new_context(viewport={'width':390,'height':844},has_touch=True);t=ctx.new_page();t.goto(url);t.wait_for_function('cacheReady');t.evaluate('hideLaunch()');prepare('short');t.locator('#short').focus();t.set_viewport_size({'width':390,'height':320});t.wait_for_function("document.documentElement.style.getPropertyValue('--lesson-height')==='320px'");check();t.locator('#short').fill('12');t.locator('#short').press('Enter');check();assert t.locator('.feedback').count()==1
  # Touch cancellation and keyboard release restore depth without activation.
  prepare();o=t.locator('[data-act="answer:0"]');o.dispatch_event('pointerdown',{'pointerId':1,'pointerType':'touch','isPrimary':True,'button':0});assert o.evaluate("e=>e.classList.contains('is-pressed')");o.dispatch_event('pointercancel',{'pointerId':1,'pointerType':'touch','isPrimary':True});assert not o.evaluate("e=>e.classList.contains('is-pressed')") and t.evaluate('state.session.selected') is None
  o.focus();t.keyboard.down(' ');assert o.evaluate("e=>e.classList.contains('is-pressed')");t.keyboard.up(' ');assert t.locator('.feedback').count()==1
