@@ -43,7 +43,13 @@ def open_page(ctx):
     return t
 
 def click(action):
-    t.locator('[data-act="'+action+'"]').first.click()
+
+    loc=t.locator('[data-act="'+action+'"]:visible')
+    if action.startswith('nav:') and not loc.count():
+        exit=t.locator('[data-act="pause"]:visible,[data-act="blind:pause"]:visible,[data-act="nav:home"]:visible')
+        assert exit.count(), 'No visible exit from lesson'
+        exit.first.click()
+    loc.first.click()
 
 def import_file():
     with t.expect_file_chooser() as chooser:
@@ -81,7 +87,7 @@ with sync_playwright() as p:
         import_file()
         before=t.evaluate('state')
         t=change_build('.')
-        assert t.evaluate('RELEASE')=='4.1.1'
+        assert t.evaluate('RELEASE')=='4.1.2'
         assert t.evaluate('state')==before
         assert len(json.loads(t.evaluate('portablePack(state.packs[0])'))['cards'])==len(pack['cards'])
         click('nav:settings')

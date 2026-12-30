@@ -42,9 +42,48 @@
 @keyframes crystal-genesis{0%{opacity:0;transform:perspective(500px) rotateY(-148deg) scale(.84);filter:brightness(2)}100%{opacity:1;transform:perspective(500px) rotateY(0) scale(1);filter:brightness(1)}}@keyframes crystal-scan{from{opacity:0;transform:translateX(-70%)}50%{opacity:.9}to{opacity:0;transform:translateX(70%)}}@keyframes vault-idle{0%,100%{transform:translateY(0);filter:drop-shadow(0 0 8px var(--tier))}50%{transform:translateY(-2px) rotate(.35deg);filter:drop-shadow(0 0 14px var(--tier))}}@keyframes vault-flash{from{opacity:.88}to{opacity:0}}@keyframes lid-open{from{transform:translateY(0)}to{transform:translateY(-16%) rotateX(22deg)}}@keyframes reward-light{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}@keyframes gem-fall{0%{top:-30px;opacity:0}18%{opacity:1}75%{top:78%;opacity:1}90%{top:69%;opacity:1}100%{top:81%;opacity:.85}}
 @media(max-width:760px){#topStats .status{display:none}.mission{gap:6px}.vault-stage{min-height:240px}.vault-touch{max-width:270px}.profile-trigger{font-size:12px;padding:5px 7px}.profile-card .strip{gap:6px}}@media(prefers-reduced-motion:reduce){.vault-touch,.vault-touch .vault-base,.vault-stage:after,.gem-rain i,.launch-core .hex3d,.launch-core .hex3d:after{animation:none!important}.gem-rain{display:none}.vault-stage:after{display:none}.primary:active,.secondary:active{transform:none}}
 
-</style><meta name="science-sprint-release" content="science-sprint-release-4.1.1"><title>Science Sprint</title></head>
+/* v4.1.2 — viewport-contained lesson flow; only the content pane can scroll. */
+html.lesson-mode,html.lesson-mode body{height:100%;overflow:hidden;overscroll-behavior:none}
+.lesson-mode .shell{position:fixed;inset:var(--lesson-top,0px) 0 auto;max-width:none;height:100vh;height:100dvh;height:var(--lesson-height,100dvh);min-height:0;display:block;overflow:hidden;background:var(--bg)}
+.lesson-mode .workspace{height:100%;min-height:0;overflow:hidden}
+.lesson-mode aside,.lesson-mode .workspace>header,.lesson-mode .workspace>footer{display:none}
+.lesson-mode #main{display:flex;flex-direction:column;max-width:none;width:100%;height:100%;min-height:0;margin:0;padding:0;overflow:hidden}
+.lesson-mode #main>[role=alert]{flex:none;padding:6px 12px;background:var(--paper);font-size:13px;max-height:25%;overflow:auto}
+.lesson-frame{display:grid;grid-template-rows:auto minmax(0,1fr) auto;flex:1;min-height:0;width:100%;max-width:720px;margin:auto;overflow:hidden}
+.lesson-head{padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));background:var(--paper);border-bottom:1px solid var(--line)}
+.lesson-top{display:flex;align-items:center;gap:12px}.lesson-top .plain{width:auto;min-width:44px;min-height:44px;padding:6px 4px;white-space:nowrap;font-size:13px}.lesson-top .progress{flex:1;min-width:24px}.lesson-count{font-size:13px;white-space:nowrap;color:var(--sub);font-variant-numeric:tabular-nums}
+.lesson-body{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:14px max(16px,env(safe-area-inset-right)) 16px max(16px,env(safe-area-inset-left));scrollbar-width:thin;scroll-padding:12px;overflow-wrap:anywhere}
+.lesson-body>.question{min-height:0;margin:0 0 12px;padding:14px 16px;display:block;box-shadow:none}
+.lesson-body>.question h2{font-size:clamp(18px,4.8vw,24px);line-height:1.45;margin-top:5px;letter-spacing:0}
+.lesson-body .question .plain{width:auto;min-height:44px;padding:4px 0;font-size:13px;text-align:left;margin:0}
+.lesson-body .options{gap:8px}.lesson-body .option{min-height:48px;padding:9px 12px;gap:9px;line-height:1.35;overflow-wrap:anywhere}.lesson-body .option .letter{width:26px;height:26px}
+.lesson-body>.feedback{padding:12px 14px;margin:0 0 10px}.lesson-body>.feedback p{margin-top:5px}.lesson-body>.panel:not(.question){padding:12px 14px;margin:0 0 10px;box-shadow:none}.lesson-body .insight,.lesson-body .deep{margin:0 0 10px}
+.lesson-actions .flash{min-height:48px;margin:0;font-size:17px;border-radius:13px;background:var(--brand);color:white}.lesson-body .flash{min-height:0;margin:0;padding:12px}.lesson-body .flash.revealed{display:block;background:var(--pale);border-radius:14px;color:var(--ink);font-size:21px;text-align:left}
+.lesson-body .flash.revealed small{font-size:14px;line-height:1.5;margin-top:6px}
+.lesson-actions{min-width:0;background:var(--paper);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:grid;gap:7px;max-height:calc(var(--lesson-height,100dvh) * .65);overflow:auto;overscroll-behavior:contain}
+.lesson-actions:empty{display:none}.lesson-actions h3{font-size:14px;line-height:1.35}.lesson-actions .rates{gap:7px}.lesson-actions .rates button{min-height:48px;font-size:13px;line-height:1.25;padding:8px 4px;overflow-wrap:anywhere}
+.lesson-actions .primary,.lesson-actions .secondary{padding:10px 14px}.lesson-actions .rates .primary,.lesson-actions .rates .secondary{padding:8px 4px}.lesson-actions .short-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px}.lesson-actions .short-row label{display:grid;gap:3px;font-size:12px;min-width:0}.lesson-actions #short{width:100%;font-size:17px;min-height:48px;padding:9px 11px;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}.lesson-actions .short-row button{width:auto;white-space:nowrap}
+.lesson-body .strip{margin:12px 0;gap:6px}.lesson-body .metric{padding:10px}.lesson-body .metric strong{font-size:22px}
+.lesson-answer{font-size:14px;color:var(--sub);margin-bottom:6px}.lesson-result .lesson-head{padding-top:max(10px,env(safe-area-inset-top))}.lesson-result .lesson-body>.panel{margin-top:12px}
+.lesson-mode #toast{bottom:auto;top:max(62px,calc(env(safe-area-inset-top) + 55px))}
+@media(max-height:680px){.lesson-head{padding-top:max(4px,env(safe-area-inset-top));padding-bottom:4px}.lesson-body{padding-top:8px;padding-bottom:8px}.lesson-body>.question{padding:10px 12px;margin-bottom:8px}.lesson-body>.question h2{font-size:clamp(17px,4.6vw,22px);line-height:1.4}.lesson-body .options{gap:6px}.lesson-body .option{padding:7px 10px;min-height:48px}.lesson-actions{padding-top:7px;padding-bottom:max(8px,env(safe-area-inset-bottom))}}
+@media(max-height:420px){.lesson-body>.question{padding:8px 12px}.lesson-body>.question h2{font-size:18px}.lesson-head .plain{min-height:40px}.lesson-actions .short-row label{font-size:11px}}
+/* Physical button: fixed outer hitbox. The lower edge turns into a transparent
+   top inset on press; the face and label descend exactly one depth. */
+button:is(.primary,.secondary,.option,.tile,.flash,.profile-trigger,.danger){--press-depth:5px;--press-outline:0px;--press-edge:color-mix(in srgb,var(--dark) 36%,var(--line));--press-border:var(--line);border-top:var(--press-outline) solid var(--press-border);border-bottom:calc(var(--press-depth) + var(--press-outline)) solid var(--press-edge);box-shadow:none;margin-bottom:0;background-clip:padding-box;transition:background .10s,color .10s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button.primary{--press-edge:color-mix(in srgb,var(--brand) 65%,#082835)}
+button:is(.option,.tile,.flash,.profile-trigger){--press-outline:1px}
+button.profile-trigger{--press-depth:3px}
+button.danger{--press-edge:#ce9090}
+.hero button.primary{--press-edge:#b6d6dc}
+button:is(.primary,.secondary,.option,.tile,.flash,.profile-trigger,.danger):is(:active,.is-pressed):not(:disabled){border-top-width:calc(var(--press-outline) + var(--press-depth));border-top-color:transparent;border-bottom-width:var(--press-outline);border-bottom-color:var(--press-border);box-shadow:none;transform:none}
+button:is(.primary,.secondary,.option,.tile,.flash,.profile-trigger,.danger):disabled{border-bottom-color:var(--press-border);box-shadow:none;transform:none}
+button:focus-visible{outline-offset:2px}
+@media(prefers-reduced-motion:reduce){button:is(.primary,.secondary,.option,.tile,.flash,.profile-trigger,.danger){transition:none}}
+
+</style><meta name="science-sprint-release" content="science-sprint-release-4.1.2"><title>Science Sprint</title></head>
 <body><div id="launch" hidden aria-label="Science Sprint 起動中"><div class="launch-core"><div class="orbit"></div><div class="hex3d"><div class="hex face"></div><div class="hex back"></div><div class="hex edge"></div></div><div class="pulse"></div></div><h1>Science <em>Sprint.</em></h1><p>知る、その先へ。</p><div class="loadline"></div><button id="skip" class="plain">スキップ</button></div>
-<div class="shell"><aside id="sidebar"><div class="brand"><img src="./icon-192.png" alt=""><div>Science <em>Sprint.</em><small>理科・国語・算数</small></div></div><nav id="nav" aria-label="メインナビゲーション"></nav><div class="sidefoot"><span class="dot"></span> <span id="offlineDesktop">オフライン準備中</span><small>データはこの端末に保存</small></div></aside><div class="workspace"><header><div class="mobilebrand"><img src="./icon-192.png" alt="">Science <em>Sprint.</em></div><div id="topStats"></div></header><main id="main" tabindex="-1"><div class="panel stack"><h2>学習を準備しています</h2><p>画面が切り替わらない場合は再読み込みしてください。保存データは削除しないでください。</p><button class="primary" onclick="location.reload()">再読み込み</button><noscript>JavaScriptを有効にしてください。</noscript></div></main><footer>Science Sprint · Web v4.1.1</footer></div></div><div id="toast" role="status" aria-live="polite"></div><input type="file" id="file" hidden><script>
+<div class="shell"><aside id="sidebar"><div class="brand"><img src="./icon-192.png" alt=""><div>Science <em>Sprint.</em><small>理科・国語・算数</small></div></div><nav id="nav" aria-label="メインナビゲーション"></nav><div class="sidefoot"><span class="dot"></span> <span id="offlineDesktop">オフライン準備中</span><small>データはこの端末に保存</small></div></aside><div class="workspace"><header><div class="mobilebrand"><img src="./icon-192.png" alt="">Science <em>Sprint.</em></div><div id="topStats"></div></header><main id="main" tabindex="-1"><div class="panel stack"><h2>学習を準備しています</h2><p>画面が切り替わらない場合は再読み込みしてください。保存データは削除しないでください。</p><button class="primary" onclick="location.reload()">再読み込み</button><noscript>JavaScriptを有効にしてください。</noscript></div></main><footer>Science Sprint · Web v4.1.2</footer></div></div><div id="toast" role="status" aria-live="polite"></div><input type="file" id="file" hidden><script>
 (function(){const l=document.getElementById('launch'), b=document.getElementById('skip');let t;
  function hide(){clearTimeout(t);l.classList.remove('launch-active');l.classList.add('gone');l.hidden=true;}
  function show(){clearTimeout(t);l.hidden=false;l.classList.remove('gone','launch-active');void l.offsetHeight;l.classList.add('launch-active');t=setTimeout(hide,window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?80:900);}
@@ -62,7 +101,7 @@ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fresh=()=>({version:3,attempts:[],custom:[],session:null,exam:'',sound:false});
 let state=fresh(), base=[], cards=[], page='home', category='', cacheReady=false, storageOK=true, importMode='backup', noticeTimer, result=null, timer=null;
 let loadError='';
-const RELEASE='4.1.1', CACHE='science-sprint-v4.1.1';
+const RELEASE='4.1.2', CACHE='science-sprint-v4.1.2';
 let swRegistration=null;
 const subjects={science:'理科',japanese:'国語',math:'算数'};
 const groups={science:CATS,japanese:['漢字の読み','漢字の書き','語彙','同音異義語','対義語、類義語','四字熟語','慣用句','ことわざ'],math:['公式','公式の成立条件','単位換算','頻出数値','その他の短時間暗記事項']};
@@ -233,22 +272,36 @@ function blindList(){
  listControls(n)+'<section class="panel stack"><p>自信ありで根拠が不十分な場合は、潜在的な弱点として優先復習します。</p>'+
  (xs.length?xs.sort((a,b)=>Number(blindRoles.some(r=>blindUnresolved(b.id,r)))-Number(blindRoles.some(r=>blindUnresolved(a.id,r)))).map(c=>'<div class="concept"><b>'+esc(c.prompt)+'</b><div class="concept-grid">'+blindRoles.map(r=>'<span><small>'+esc(roles[r])+'</small>'+esc(blindStatus(c.id,r))+'<button class="plain" data-act="blind:one:'+esc(c.id)+':'+r+'" aria-label="'+esc(roles[r])+'を診断">診断</button></span>').join('')+'</div></div>').join(''):'<p>この教科の理解拡張教材は未登録です。</p>')+'</section>';
 }
+// Fixed lesson frame. Only lesson-body scrolls during normal use.
+function lessonFrame(head,body,actions,extra=''){
+ return '<section class="quiz lesson-frame '+extra+'"><div class="lesson-head">'+head+'</div><div class="lesson-body" tabindex="0" aria-label="問題と解説">'+body+'</div><div class="lesson-actions" aria-label="回答・次の操作">'+actions+'</div></section>';
+}
+function lessonHeader(pause,pos,total,extra='',retry=false){
+ return '<div class="lesson-top">'+btn('← 中断',''+pause,'plain')+bar(100*pos/Math.max(1,total))+'<span class="lesson-count">'+(retry?'再 · ':'')+(pos+1)+' / '+total+'</span>'+extra+'</div>';
+}
 function blindPage(){
  const s=state.blindSession;
- if(!s)return heading('理解診断完了','次回は別の日に、答えを見ずに確かめよう。')+blindPanel();
+ if(!s)return lessonFrame('<h2>理解診断完了</h2>','<p>次回は別の日に、答えを見ずに確かめよう。</p>'+blindPanel(),btn('ホームへ戻る','nav:home'),'lesson-result');
  const q=s.queue[s.pos],c=lookup(q.id),i=insightFor(c);
- if(!i)return heading('教材が見つかりません','保存データは消去せず、元の教材を確認してください。');
+ if(!i)return lessonFrame('<h2>教材が見つかりません</h2>','<p>保存データは消去せず、元の教材を確認してください。</p>',btn('ホームへ戻る','blind:pause'));
  const prompt=s.paired?c.prompt+'　答えと、なぜそうなるかを別々に思い出そう。':q.role==='transfer'?i.transferPrompt:q.role==='approach'?c.prompt+'　最初に注目する条件・判断のポイントは？':c.prompt+'　答えと、その理由・区別の根拠を説明できる？';
  const answer=q.role==='transfer'?i.transferAnswer:q.role==='approach'?i.cue:c.answer+' — '+c.explanation+' ／ '+i.cue;
- return '<div class="quiz"><div class="row">'+btn('← 中断して戻る','blind:pause','plain')+'<span>'+ (s.pos+1)+' / '+s.queue.length+'</span></div>'+bar(100*s.pos/s.queue.length)+
- '<section class="question panel"><small>'+esc(subjects[subject(c)]+' · '+roles[q.role])+'</small><h2>'+esc(prompt)+'</h2></section>'+
- (s.confidence===null?'<section class="panel stack"><p>頭の中か紙で答えてから、答えを見る前の自信を選んでください。</p><div class="rates">'+btn('自信なし','blind:conf:0','secondary')+btn('少し迷う','blind:conf:1','secondary')+btn('自信あり','blind:conf:2')+'</div></section>':
- !s.revealed?'<section class="panel stack"><p>自信：'+['自信なし','少し迷う','自信あり'][s.confidence]+'</p>'+btn('答え・根拠を見る','blind:reveal')+'</section>':
- '<section class="panel stack"><h3>確認するポイント</h3><p>'+esc(answer)+'</p>'+diagramRelation(i)+(q.role==='transfer'?'<p><b>使う考え方：</b>'+esc(i.cue)+'</p>':'')+'<small>'+(s.practice?'今日は関連する答えを見た可能性があるため、練習として記録します。':'自己評価による確認です。')+'</small>'+(s.paired&&s.knowledgeRating==null?'<h3>まず答えは合っていた？</h3><div class="rates">'+btn('違った','blind:knowledge:0','secondary')+btn('一部だけ','blind:knowledge:1','secondary')+btn('合っていた','blind:knowledge:2')+'</div>':'<h3>'+(s.paired?'理由は説明できた？':'答えと根拠は合っていた？')+'</h3><div class="rates">'+btn('違った・不明','blind:rate:0','secondary')+btn('一部だけ','blind:rate:1','secondary')+btn('根拠まで合った','blind:rate:2')+'</div>')+'</section>')+'</div>';
+ let body='<section class="question panel"><small>'+esc(subjects[subject(c)]+' · '+roles[q.role])+'</small><h2>'+esc(prompt)+'</h2></section>',actions='';
+ if(s.confidence===null){
+  body+='<p>頭の中か紙で答えてから、答えを見る前の自信を選んでください。</p>';
+  actions='<h3>答える前の自信は？</h3><div class="rates">'+btn('自信なし','blind:conf:0','secondary')+btn('少し迷う','blind:conf:1','secondary')+btn('自信あり','blind:conf:2')+'</div>';
+ }else if(!s.revealed){
+  body+='<p>自信：'+['自信なし','少し迷う','自信あり'][s.confidence]+'</p>';
+  actions=btn('答え・根拠を見る','blind:reveal');
+ }else{
+  body+='<section class="panel stack"><h3>確認するポイント</h3><p>'+esc(answer)+'</p>'+diagramRelation(i)+(q.role==='transfer'?'<p><b>使う考え方：</b>'+esc(i.cue)+'</p>':'')+'<small>'+(s.practice?'今日は関連する答えを見た可能性があるため、練習として記録します。':'自己評価による確認です。')+'</small></section>';
+  actions=s.paired&&s.knowledgeRating==null?'<h3>まず答えは合っていた？</h3><div class="rates">'+btn('違った','blind:knowledge:0','secondary')+btn('一部だけ','blind:knowledge:1','secondary')+btn('合っていた','blind:knowledge:2')+'</div>':'<h3>'+(s.paired?'理由は説明できた？':'答えと根拠は合っていた？')+'</h3><div class="rates">'+btn('違った・不明','blind:rate:0','secondary')+btn('一部だけ','blind:rate:1','secondary')+btn('根拠まで合った','blind:rate:2')+'</div>';
+ }
+ return lessonFrame(lessonHeader('blind:pause',s.pos,s.queue.length),body,actions);
 }
 function blindAction(a){
- if(!storageOK)return toast(loadError);
  if(a==='blind:pause'){page='home';render();return}
+ if(!storageOK)return toast(loadError);
  if(a.startsWith('blind:one:')){
   if(state.blindSession){page='blind';render();return toast('途中の診断を先に再開しました')}
   const [, ,id,role]=a.split(':');
@@ -622,24 +675,38 @@ function tabs(){return '<div class="rates" style="margin-top:16px">'+Object.keys
  if(page==='review')html=heading('復習','忘れる前に、もう一度。')+'<div class="strip">'+metric('今日の復習',due().length)+metric('苦手カード',weak().length)+metric('学習済み',new Set(state.attempts.map(a=>a.cardId)).size)+'</div><div class="panel stack" style="margin-top:20px">'+'<small>期限が来た問題から。内蔵の理科は選択肢を隠して出します。</small>'+btn('思い出す復習（最大5問）','start:quick','primary',!due().some(c=>!attempts(c.id).at(-1)?.pending))+btn('今日の復習を開始','start:due','primary',!due().length)+btn('苦手問題だけ','start:weak','secondary',!weak().length)+btn('全カードを復習','start:allflash','secondary')+(!due().length?'<p class="muted">今日の復習予定はありません。新しいカードから始めよう。</p>':'')+'</div>';
  if(page==='blind')html=blindPage();
  if(page==='blindList')html=blindList();
- if(page==='study'){const s=state.session;if(!s){page='home';return render()}const q=s.queue[s.pos],c=lookup(q.id);if(!c){page='home';return render()}let a=s.committed, selected=s.selected;
- html='<div class="quiz"><div class="row">'+btn('← 中断して戻る','pause','plain')+'<span class="muted">'+(q.retry?'再挑戦 · ':'')+(s.pos+1)+' / '+s.queue.length+'</span></div>'+bar(100*s.pos/s.queue.length)+(s.mode==='challenge'?'<div id="countdown" class="row note"><span>残り時間</span><b id="clock">—</b></div>':'')+'<div class="question panel"><small>'+esc(subjects[subject(c)]+' · '+c.category+' · '+(roles[c.learningRole]||names[s.mode]))+'</small><h2>'+esc(c.prompt)+'</h2>'+(('speechSynthesis' in window)?btn('問題を読み上げる','speak','plain'):'')+'</div>';
- if(s.mode==='short'){
- html+='<label>答え<input maxlength="999" id="short" autocomplete="off" value="'+esc(s.selected??s.draft??'')+'" '+(a?'disabled':'')+'></label>'+(a?'':btn('答え合わせ','submit'));
+ if(page==='study'){const s=state.session;if(!s){page='home';return render()}const q=s.queue[s.pos],c=lookup(q.id);if(!c){page='home';return render()}let a=s.committed,selected=s.selected;
+ const head=lessonHeader('pause',s.pos,s.queue.length,s.mode==='challenge'?'<span class="lesson-count" id="countdown" aria-label="残り時間"><b id="clock">—</b></span>':'',q.retry);
+ let body='<div class="question panel"><small>'+esc(subjects[subject(c)]+' · '+c.category+' · '+(roles[c.learningRole]||names[s.mode]))+'</small><h2>'+esc(c.prompt)+'</h2>'+(!a&&selected===null&&!s.revealed&&('speechSynthesis' in window)?btn('問題を読み上げる','speak','plain'):'')+'</div>',actions='';
+ if(a){
+  body+=(s.mode==='short'?'<p class="lesson-answer">あなたの答え：'+esc(s.selected??a.answer??'')+'</p>':'')+'<div class="feedback '+(a.grade==='near'?'near':a.rating===2?'good confetti':'bad')+'" role="status"><h3>'+(a.grade==='near'?'惜しい！':a.grade==='review'?'要確認':a.correct?'正解！':'復習に追加')+'</h3>'+ (a.gradeReason?'<p>'+esc(a.gradeReason)+'</p>':'')+'<p>'+esc(c.answer)+' — '+esc(c.explanation)+'</p></div>'+insightPanel(c)+explanationPanel(c);
+  actions=btn(s.pos===s.queue.length-1?'結果を見る':'次の問題','next');
+ }else if(s.mode==='short'){
+  actions='<div class="short-row"><label>答え<input maxlength="999" id="short" enterkeyhint="done" autocomplete="off" value="'+esc(s.selected??s.draft??'')+'"></label>'+btn('答え合わせ','submit')+'</div>';
  }else if(selfMode(s.mode)){
- if(s.mode==='writing')html+='<p>紙に書いてから答えを確認し、字の形を自己評価してください。</p>';
- html+='<button class="flash '+(s.revealed?'revealed':'')+'" data-act="flip" '+(s.revealed?'disabled':'')+'>'+(s.revealed?(c.options.length===4?'<small>解答例</small>':'')+esc(c.answer)+'<small>'+esc(c.explanation)+'</small>':'答えを思い出してからタップ<small>答えを見る</small>')+'</button>';
- if(s.revealed&&!a)html+='<h3>どのくらい覚えていた？</h3><div class="rates">'+btn('覚えていない','rate:0','secondary')+btn('少し迷った','rate:1','secondary')+btn('思い出せた','rate:2','primary')+'</div>';
+  if(s.mode==='writing')body+='<p>紙に書いてから答えを確認し、字の形を自己評価してください。</p>';
+  if(s.revealed){
+   body+='<div class="flash revealed" role="status"><small>解答'+(c.options.length===4?'例':'')+'</small>'+esc(c.answer)+'<small>'+esc(c.explanation)+'</small></div>'+insightPanel(c)+explanationPanel(c);
+   actions='<h3>どのくらい覚えていた？</h3><div class="rates">'+btn('覚えていない','rate:0','secondary')+btn('少し迷った','rate:1','secondary')+btn('思い出せた','rate:2','primary')+'</div>';
+  }else{
+   body+='<p>答えを思い出してから確認しよう。</p>';
+   actions='<button class="primary flash" data-act="flip">答えを見る</button>';
+  }
+ }else if(selected===null){
+  body+='<div class="options">'+s.order.map((o,i)=>'<button class="option" data-act="answer:'+i+'"><span class="letter">'+(i+1)+'</span>'+esc(o)+'</button>').join('')+'</div>';
  }else{
- html+='<div class="options">'+s.order.map((o,i)=>'<button class="option '+(selected!==null&&o===c.answer?'good':selected===o?'bad':'')+'" data-act="answer:'+i+'" '+(selected!==null?'disabled':'')+'><span class="letter">'+(i+1)+'</span>'+esc(o)+'</button>').join('')+'</div>';
- if(selected!==null&&!a){const good=selected===c.answer;html+='<div class="feedback '+(good?'good confetti':'bad')+'"><h3>'+(good?'正解！':'正解：'+esc(c.answer))+'</h3><p>'+esc(c.explanation)+'</p></div><h3>自信はどのくらい？</h3><div class="rates">'+btn('自信なし','rate:0','secondary')+btn('少し迷った','rate:1','secondary')+btn('自信あり','rate:2')+'</div>';}
+  const good=selected===c.answer;
+  body+='<p class="lesson-answer">あなたの答え：'+esc(selected)+'</p><div class="feedback '+(good?'good confetti':'bad')+'" role="status"><h3>'+(good?'正解！':'正解：'+esc(c.answer))+'</h3><p>'+esc(c.explanation)+'</p></div>'+insightPanel(c)+explanationPanel(c);
+  actions='<h3>自信はどのくらい？</h3><div class="rates">'+btn('自信なし','rate:0','secondary')+btn('少し迷った','rate:1','secondary')+btn('自信あり','rate:2')+'</div>';
  }
- if(a)html+='<div class="feedback '+(a.grade==='near'?'near':a.rating===2?'good confetti':'bad')+'" role="status"><h3>'+(a.grade==='near'?'惜しい！':a.grade==='review'?'要確認':a.correct?'正解！':'復習に追加')+'</h3>'+ (a.gradeReason?'<p>'+esc(a.gradeReason)+'</p>':'')+'<p>'+esc(c.answer)+' — '+esc(c.explanation)+'</p></div>'+insightPanel(c)+explanationPanel(c)+btn(s.pos===s.queue.length-1?'結果を見る':'次の問題','next');else if(s.revealed||selected!==null)html+=insightPanel(c)+explanationPanel(c);html+='</div>';
+ html=lessonFrame(head,body,actions);
  }
- if(page==='result'&&result)html=heading('学習完了！','今日の積み重ねが、合格への一歩。')+'<div class="strip">'+metric('初回4択正答',result.quizN?result.quizGood+'/'+result.quizN:'—')+metric('初回回答数',result.first)+metric('再挑戦',result.retry)+'</div><div class="panel stack" style="margin-top:20px"><p>'+esc(result.timed?'時間終了。':'セッション終了。')+' 学習履歴を'+(storageOK?'端末に保存しました。':'メモリに保持しています。バックアップしてください。')+'</p>'+btn('ホームへ戻る','nav:home')+btn('復習を見る','nav:review','secondary')+'</div>';
+ if(page==='result'&&result)html=lessonFrame('<h2>学習完了！</h2>','<p>今日の積み重ねが、合格への一歩。</p>'+'<div class="strip">'+metric('初回4択正答',result.quizN?result.quizGood+'/'+result.quizN:'—')+metric('初回回答数',result.first)+metric('再挑戦',result.retry)+'</div><div class="panel stack"><p>'+esc(result.timed?'時間終了。':'セッション終了。')+' 学習履歴を'+(storageOK?'端末に保存しました。':'メモリに保持しています。バックアップしてください。')+'</p></div>',btn('ホームへ戻る','nav:home')+btn('復習を見る','nav:review','secondary'),'lesson-result');
  if(page==='analysis'){let a=firstQuiz();html=heading('学習分析','4択の初回回答と再挑戦を区別。')+blindPanel(true)+deepPanel()+analytics()+'<div class="strip">'+metric('初回4択正答率',a.length?Math.round(100*a.filter(x=>x.correct).length/a.length)+'%':'—')+metric('総回答',state.attempts.length)+metric('連続学習',streak()+' 日')+'</div><div class="panel stack" style="margin-top:20px"><h2>分野別正答率</h2>'+CATS.map(c=>{let x=a.filter(q=>lookup(q.cardId)?.category===c),v=x.length?Math.round(100*x.filter(q=>q.correct).length/x.length):0;return '<div><div class="row"><b>'+c+'</b><small>'+(x.length?v+'%（'+x.length+'問）':'未回答')+'</small></div>'+bar(v)+'</div>'}).join('')+'</div><div class="panel" style="margin-top:18px"><h2>最近の学習記録</h2><div class="history">'+(state.attempts.length?state.attempts.slice(-15).reverse().map(a=>'<div class="entry"><small>'+esc(new Date(a.at).toLocaleString('ja-JP'))+' · '+(a.retry?'再挑戦':'初回')+'</small><p>'+esc(lookup(a.cardId)?.prompt||a.cardId)+'</p><b>'+esc(names[a.mode]+' ・ '+(a.status||'想起不明')+(selfMode(a.mode)?'':a.correct?'（正解）':'（不正解）'))+'</b></div>').join(''):'<p>まだ学習記録がありません。</p>')+'</div></div>';}
- if(page==='settings'){let ex=state.exam?new Date(state.exam+'T00:00:00'):null,days=ex?Math.round((ex-new Date(new Date().setHours(0,0,0,0)))/DAY):null;html='<div class="settings">'+heading('設定・データ管理','Web v4.1.1')+libraryPanel()+'<div class="panel stack"><h2>オフライン</h2><p>'+esc(cacheReady?'アプリのキャッシュ準備完了。追加教材は上の件数で確認できます。機内モードで再起動して確認してください。':'初回はオンラインで開き、準備完了を待ってください。')+'</p><p>通信：'+(navigator.onLine?'オンライン':'オフライン')+' ／ 保存：'+(storageOK?'端末内':'保存エラー')+'</p><p class="muted">iPad Safariの共有メニューから「ホーム画面に追加」。端末間・DE-FORCE自動同期は未接続です。</p>'+btn('起動演出を再生','launch','secondary')+'</div><div class="panel stack"><h2>学習目標</h2><label>1日の目標<select id="goal">'+[5,10,15,20].map(n=>'<option value="'+n+'" '+(goal()===n?'selected':'')+'>'+n+' 問</option>').join('')+'</select></label><p class="muted">目標は端末内に保存されます。</p></div><div class="panel"><h2>入試カウントダウン</h2><label>入試日<input type="date" id="exam" value="'+esc(state.exam)+'"></label><p>'+(days===null?'日付を設定してください':days>=0?'本番まで '+days+' 日':'設定した入試日は終了しました')+'</p></div><div class="panel stack"><h2>学習データ</h2>'+btn('JSONバックアップを書き出す','export')+btn('バックアップを復元','import','secondary')+'<p class="muted">確認済み教材のみ追加。端末内保存で、Drive同期はありません。公開リポジトリに学習記録・バックアップを入れないでください。</p>'+btn('学習記録をリセット','reset','danger')+'</div></div>';}
+ if(page==='settings'){let ex=state.exam?new Date(state.exam+'T00:00:00'):null,days=ex?Math.round((ex-new Date(new Date().setHours(0,0,0,0)))/DAY):null;html='<div class="settings">'+heading('設定・データ管理','Web v4.1.2')+libraryPanel()+'<div class="panel stack"><h2>オフライン</h2><p>'+esc(cacheReady?'アプリのキャッシュ準備完了。追加教材は上の件数で確認できます。機内モードで再起動して確認してください。':'初回はオンラインで開き、準備完了を待ってください。')+'</p><p>通信：'+(navigator.onLine?'オンライン':'オフライン')+' ／ 保存：'+(storageOK?'端末内':'保存エラー')+'</p><p class="muted">iPad Safariの共有メニューから「ホーム画面に追加」。端末間・DE-FORCE自動同期は未接続です。</p>'+btn('起動演出を再生','launch','secondary')+'</div><div class="panel stack"><h2>学習目標</h2><label>1日の目標<select id="goal">'+[5,10,15,20].map(n=>'<option value="'+n+'" '+(goal()===n?'selected':'')+'>'+n+' 問</option>').join('')+'</select></label><p class="muted">目標は端末内に保存されます。</p></div><div class="panel"><h2>入試カウントダウン</h2><label>入試日<input type="date" id="exam" value="'+esc(state.exam)+'"></label><p>'+(days===null?'日付を設定してください':days>=0?'本番まで '+days+' 日':'設定した入試日は終了しました')+'</p></div><div class="panel stack"><h2>学習データ</h2>'+btn('JSONバックアップを書き出す','export')+btn('バックアップを復元','import','secondary')+'<p class="muted">確認済み教材のみ追加。端末内保存で、Drive同期はありません。公開リポジトリに学習記録・バックアップを入れないでください。</p>'+btn('学習記録をリセット','reset','danger')+'</div></div>';}
  main.innerHTML=(['home','settings'].includes(page)?'<div id="updateNote" role="status"></div>':'')+(!storageOK?'<p role="alert">'+esc(loadError)+'</p>':'')+html;
+ document.documentElement.classList.toggle('lesson-mode',!!main.querySelector('.lesson-frame'));
+ syncLessonViewport();
  announceUpdate();
  if(['study','home','category','result','blind'].includes(page))window.scrollTo(0,0);
  if(page==='study'&&state.session?.mode==='challenge'){const tick=()=>{let s=state.session;if(!s)return;let n=Math.max(0,Math.ceil((s.deadline-Date.now())/1000));if($('#clock'))$('#clock').textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,'0');if(n<=0)clearInterval(timer)};timer=setInterval(tick,300);tick();}
@@ -732,7 +799,28 @@ $('#file').addEventListener('change',async e=>{
   readData(raw,mode);
  }catch(e){toast(e.name==='NotReadableError'?'端末に保存してから選んでください':e.message||'読み込み失敗')}
 });
-document.addEventListener('keydown',e=>{if(page!=='study'||e.target.matches('input,textarea,button'))return;let s=state.session;if(!s)return;if(e.key>='1'&&e.key<='4'&&s.mode!=='flash'&&s.selected===null){document.querySelector('[data-act="answer:'+(Number(e.key)-1)+'"]')?.click()}if(e.key==='Enter'&&s.committed){document.querySelector('[data-act="next"]')?.click()}});
+function syncLessonViewport(){
+ const root=document.documentElement,v=window.visualViewport;
+ if(root.classList.contains('lesson-mode')&&v&&Math.abs(v.scale-1)<.01){
+  root.style.setProperty('--lesson-height',Math.round(v.height)+'px');
+  root.style.setProperty('--lesson-top',Math.max(0,Math.round(v.offsetTop))+'px');
+ }else{root.style.removeProperty('--lesson-height');root.style.removeProperty('--lesson-top')}
+}
+window.visualViewport?.addEventListener('resize',syncLessonViewport);
+window.visualViewport?.addEventListener('scroll',syncLessonViewport);
+window.addEventListener('resize',syncLessonViewport);
+const physical='button:is(.primary,.secondary,.option,.tile,.flash,.profile-trigger,.danger):not(:disabled)';
+let press=null;
+function clearPress(){press?.classList.remove('is-pressed');press=null}
+document.addEventListener('pointerdown',e=>{clearPress();if(e.isPrimary&&e.button===0){press=e.target.closest(physical);press?.classList.add('is-pressed')}});
+document.addEventListener('pointerup',clearPress,true);
+document.addEventListener('pointercancel',clearPress,true);
+document.addEventListener('pointerout',e=>{if(press&&press.contains(e.target)&&!press.contains(e.relatedTarget))clearPress()});
+document.addEventListener('focusout',clearPress);
+window.addEventListener('blur',clearPress);
+document.addEventListener('keydown',e=>{if(e.isComposing)return;if(e.target.id==='short'&&e.key==='Enter'&&!e.repeat){e.preventDefault();document.querySelector('[data-act="submit"]')?.click();return}if([' ','Enter'].includes(e.key)&&!e.repeat&&e.target.matches(physical)){clearPress();press=e.target;press.classList.add('is-pressed')}});
+document.addEventListener('keyup',e=>{if([' ','Enter'].includes(e.key))clearPress()});
+document.addEventListener('keydown',e=>{if(e.isComposing||e.repeat||page!=='study'||e.target.matches('input,textarea,button,select,summary'))return;let s=state.session;if(!s)return;if(e.key>='1'&&e.key<='4'&&s.mode!=='flash'&&s.selected===null){document.querySelector('[data-act="answer:'+(Number(e.key)-1)+'"]')?.click()}if(e.key==='Enter'&&s.committed){document.querySelector('[data-act="next"]')?.click()}});
 window.addEventListener('online',()=>{checkOffline();swRegistration?.update().catch(()=>{})});window.addEventListener('offline',checkOffline);
 window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue!==JSON.stringify(state)){storageOK=false;loadError='別のタブで学習データが変更されました。上書きを避けるため保存を停止しました。学習を再開する前に、この画面を再読み込みしてください。';toast(loadError);render()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkOffline()});
@@ -745,7 +833,7 @@ async function checkOffline(){try{const cache=await caches.open(CACHE),response=
   controller.postMessage('version',[channel.port2]);
   setTimeout(()=>resolve(null),2000);
  });
- cacheReady=Boolean(active===CACHE&&controller===navigator.serviceWorker.controller&&response&&files.every(Boolean)&&navigator.serviceWorker.controller&&(await response.clone().text()).includes('science-sprint-release-4.1.1'));}catch{cacheReady=false}
+ cacheReady=Boolean(active===CACHE&&controller===navigator.serviceWorker.controller&&response&&files.every(Boolean)&&navigator.serviceWorker.controller&&(await response.clone().text()).includes('science-sprint-release-4.1.2'));}catch{cacheReady=false}
  if(base.length&&!['study','blind','vault'].includes(page)){
   if(page==='settings'&&$('#pastePanel')?.open){announceUpdate();return}
   render();

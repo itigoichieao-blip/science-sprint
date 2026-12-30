@@ -26,7 +26,13 @@ with sync_playwright() as p:
         global t
         t=ctx.new_page();t.on('pageerror',lambda e:errors.append(str(e)));t.on('dialog',lambda d:d.accept())
         t.goto(url);t.wait_for_function('cacheReady');t.evaluate('hideLaunch()')
-    def click(a): t.locator('[data-act="'+a+'"]').first.click()
+    def click(a):
+        loc=t.locator('[data-act="'+a+'"]:visible')
+        if a.startswith('nav:') and not loc.count():
+            exit=t.locator('[data-act="pause"]:visible,[data-act="blind:pause"]:visible,[data-act="nav:home"]:visible')
+            assert exit.count(), 'No visible exit from lesson'
+            exit.first.click()
+        loc.first.click()
     def upload(pack):
         click('nav:settings')
         with t.expect_file_chooser() as c: click('pack')
