@@ -53,7 +53,13 @@ def openapp():
     ev('hideLaunch()')
     assert ev('base')==json.loads(Path('cards.json').read_text())
 def click(a):
-    t.locator('[data-act="'+a+'"]').first.click()
+
+    loc=t.locator('[data-act="'+a+'"]:visible')
+    if a.startswith('nav:') and not loc.count():
+        exit=t.locator('[data-act="pause"]:visible,[data-act="blind:pause"]:visible,[data-act="nav:home"]:visible')
+        assert exit.count(), 'No visible exit from lesson'
+        exit.first.click()
+    loc.first.click()
 def put(obj,action='pack'):
     ev("document.querySelector('#toast').classList.remove('show')")
     click('nav:settings')
@@ -94,7 +100,7 @@ shutil.copy('launch.jpg',root/'launch.jpg')
 ev("swRegistration.update().then(()=>true)")
 t.wait_for_function('!!swRegistration.waiting')
 reopen()
-assert ev('RELEASE')=='4.1.1'
+assert ev('RELEASE')=='4.1.2'
 assert ev('state')==dict(old,version=3)
 assert ev('localStorage.getItem(OLD)')==oldraw
 ctx.set_offline(True)
