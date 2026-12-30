@@ -97,8 +97,9 @@ with sync_playwright() as p:
     assert t.evaluate('(n)=>cards.length===n&&deepCards().every(c=>attempts(c.id).length===1)',arg=60+len(new['cards']))
     click('nav:analysis'); assert t.get_by_text('知識・理解・応用の記録').count()==1
     t.locator('.deep details summary').click();assert t.locator('.concept').count()==5
-    # Advance the local test clock to the next day, without changing real clock or records.
-    t.evaluate('Date.now=()=>offset(state.attempts[0].at,1)+60000')
+    # v4.1.4: automatic lessons wait 12 hours from display, so midnight alone is not enough.
+    assert t.evaluate('deepPlan().length')==0
+    t.evaluate('(()=>{const n=Date.now(),v=Math.max(offset(state.attempts[0].at,1),n+LOCK)+60000;Date.now=()=>v})()')
     click('nav:home')
     q=t.evaluate('deepPlan().map(c=>c.id)')
     assert q and len(q)<=5

@@ -26,6 +26,10 @@ class Handler(http.SimpleHTTPRequestHandler):
         super().__init__(*args,directory=root,**kwargs)
     def log_message(self,*args):
         pass
+    def send_head(self):
+        # Two builds deployed within one second share an HTTP date; a 304 would hide the update.
+        del self.headers['If-Modified-Since']
+        return super().send_head()
 
 server = http.ThreadingHTTPServer(('127.0.0.1',0),Handler)
 threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -87,7 +91,7 @@ with sync_playwright() as p:
         import_file()
         before=t.evaluate('state')
         t=change_build('.')
-        assert t.evaluate('RELEASE')=='4.1.2'
+        assert t.evaluate('RELEASE')=='4.1.4'
         assert t.evaluate('state')==before
         assert len(json.loads(t.evaluate('portablePack(state.packs[0])'))['cards'])==len(pack['cards'])
         click('nav:settings')
@@ -160,6 +164,8 @@ with sync_playwright() as p:
     assert t.locator('.option').count()==0
     click('flip')
     click('rate:1')
+    # v4.1.4: a miss ends the lesson; the learner chooses to repeat it.
+    click('retry')
     click('flip')
     click('rate:2')
     assert t.evaluate('weak().length===1&&due().length===0&&state.attempts.at(-1).stage===0')

@@ -79,7 +79,8 @@ with sync_playwright() as p:
     # Older app may have removed optional pack annotations; allow same-version restoration.
     t.evaluate('delete state.packs[0].insights;save()');upload(new);assert t.evaluate('state.blindAttempts')==snap['blindAttempts']
     assert t.evaluate('(x)=>validState(x)&&blindLinksOK()',snap)
-    t.evaluate('Date.now=()=>offset(state.blindAttempts[0].at,1)+60000')
+    # v4.1.4: next day and 12 hours from display.
+    t.evaluate('(()=>{const n=Date.now(),v=Math.max(offset(state.blindAttempts[0].at,1),n+LOCK)+60000;Date.now=()=>v})()')
     assert t.evaluate('(q)=>blindPlan().some(x=>x.id===q.id&&x.role===q.role)',q)
     click('nav:home');click('blind:start');click('blind:conf:2');click('blind:reveal');click('blind:rate:2')
     assert t.evaluate('(q)=>!blindFlag(blindLast(q.id,q.role))',q)

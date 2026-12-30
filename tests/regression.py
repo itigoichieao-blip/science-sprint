@@ -100,7 +100,7 @@ shutil.copy('launch.jpg',root/'launch.jpg')
 ev("swRegistration.update().then(()=>true)")
 t.wait_for_function('!!swRegistration.waiting')
 reopen()
-assert ev('RELEASE')=='4.1.2'
+assert ev('RELEASE')=='4.1.4'
 assert ev('state')==dict(old,version=3)
 assert ev('localStorage.getItem(OLD)')==oldraw
 ctx.set_offline(True)
@@ -158,6 +158,9 @@ reopen()
 assert ev('state.attempts.length')==5
 click('resume')
 click('rate:2')
+# v4.1.4: a miss is repeated only when the learner chooses it on the result screen.
+assert ev("page==='result'&&state.attempts.length===5")
+click('retry')
 click('flip')
 click('rate:2')
 assert ev('state.attempts.at(-1).stage')==0
@@ -173,6 +176,8 @@ assert not ev('state.attempts.length')
 assert '復元' in put(data,'import')
 assert ev('state')==data
 print('All modes, double click, resume, offline backup and restore OK')
+# v4.1.4: one-card fixtures were just shown; move that history 13 hours back so automatic lessons may use them.
+ev("()=>{state.shown={};state.attempts.forEach(a=>a.at-=13*3600000);save()}")
 click('nav:home')
 for k,cat in [('science','化学'),('japanese','漢字の書き'),('math','単位換算')]:
     click('tab:'+k)
@@ -315,6 +320,7 @@ t.fill('#short','士')
 click('submit')
 assert ev("!state.attempts.at(-1).correct && state.attempts.at(-1).answer==='士'")
 click('next')
+click('retry')
 t.fill('#short','土')
 click('submit')
 assert ev("state.attempts.at(-1).correct && !state.attempts.at(-1).independent")
