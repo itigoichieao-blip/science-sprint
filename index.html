@@ -89,7 +89,6 @@ button:focus-visible{outline-offset:2px}
 .wx canvas{display:block;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .wx canvas[tabindex="0"]{cursor:grab}
 .wx .wx-big{height:292px}.wx .wx-half{height:138px}.wx .wx-sky{height:172px}.wx .wx-rec0{height:132px}.wx .wx-rec{height:160px}
-.wx .wx-guess{position:absolute;left:33%;right:8px;top:10px;display:grid;gap:8px}
 .wx .wx-guess button{display:flex;align-items:center;gap:10px;font-weight:700;text-align:left}
 .wx .wx-guess svg{flex:none;width:28px;height:28px}
 .wx .wx-move{display:grid;grid-template-columns:1fr 1.6fr;gap:8px;margin-bottom:8px}
@@ -144,7 +143,52 @@ button:focus-visible{outline-offset:2px}
  .wx .wx-wide{display:block}
  .wx .wx-wide .wx-body{max-width:760px;margin:10px auto 0}
 }
-
+.wx .wx-head:has(.wx-undo){padding-right:122px}
+.wx .wx-soft{color:var(--sub)}
+.wx .wx-wait{position:absolute;inset:0;margin:0;display:grid;place-content:center;text-align:center;color:var(--sub);border:2px dashed var(--line);border-radius:14px}
+.wx .wx-head{position:relative}
+.wx button.wx-undo{position:absolute;right:0;top:4px;width:auto;margin:0}
+/* 高さの決まった箱：図がのびちぢみして、1画面に1場面。ボタンは箱の下 */
+.wx.wx-fit{height:100%;min-height:0;overflow:auto;scroll-margin-top:0;line-height:1.5}
+.wx.wx-fit .wx-in{display:flex;flex-direction:column;gap:8px;height:100%;max-width:760px}
+/* 図が途中で大きさも場所も変えないように、見出しと文の場所を先にあけておく（--h、--b） */
+.wx.wx-fit .wx-in .wx-head{flex:none;min-height:var(--h,0)}
+.wx.wx-fit .wx-body{flex:none;min-height:var(--b,0);display:flex;flex-direction:column}
+.wx.wx-fit .wx-body>*{flex:none}
+.wx.wx-fit .wx-body>.wx-stage{flex:1 1 0;margin-bottom:8px}
+.wx.wx-fit .wx-body>:is(button,.wx-row,.wx-opts):last-child{margin-top:auto}
+.wx.wx-fit{--h:60px}
+.wx-fit[data-step="1"]{--b:128px}.wx-fit[data-step="2"]{--b:200px}.wx-fit[data-step="3"]{--b:116px;--l:64px}.wx-fit[data-step="4"]{--b:122px}.wx-fit[data-step="5"]{--b:290px}
+.wx-fit[data-step="6"]{--h:0px}
+.wx.wx-fit .wx-lead,.wx.wx-fit .wx-cap{font-size:16px;line-height:1.4}
+.wx.wx-fit .wx-pic{flex:1 1 0;min-height:96px;display:flex;flex-direction:column;gap:8px}
+.wx.wx-fit .wx-pic>.wx-cap{flex:none;margin:0 2px}
+.wx.wx-fit .wx-stage{flex:1 1 0;min-height:80px;margin:0}
+.wx.wx-fit .wx-stage canvas{position:absolute;inset:0;height:100%}
+.wx.wx-fit .wx-lines{flex-grow:1.7;display:flex}
+.wx.wx-fit .wx-lines canvas{position:static;height:auto;flex:1;min-width:0;min-height:0}
+.wx.wx-fit .wx-pair{grid-template-columns:minmax(0,1fr);flex:1;min-height:0;grid-auto-rows:minmax(0,1fr);gap:4px}
+.wx.wx-fit .wx-pair>div{display:flex;flex-direction:column;min-height:0}
+.wx.wx-fit .wx-lane{flex:none;min-height:var(--l,0);font-size:16px;line-height:1.6}
+.wx.wx-fit .wx-won{padding-top:96px}.wx.wx-fit .wx-won .wx-hw{top:44px}.wx.wx-fit .wx-won .wx-hc{top:70px}
+.wx.wx-fit .wx-data{min-height:160px}
+.wx.wx-fit .wx-data svg{position:absolute;inset:0}
+.wx.wx-fit .wx-body .wx-cap{margin:0 0 8px}
+.wx.wx-fit .wx-body>:last-child{margin-bottom:0}
+.wx.wx-fit .wx-body p:last-child{margin-bottom:0}
+.wx.wx-fit .wx-body .wx-why{margin-bottom:8px}
+.wx.wx-fit button.wx-go{margin-top:0}
+.wx.wx-fit button.wx-sub{margin:0}
+.wx.wx-fit .wx-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.wx.wx-fit .wx-row button{padding:6px 8px;line-height:1.3}
+.wx.wx-fit .wx-opts{margin:0}
+.wx.wx-fit .wx-opts button{line-height:1.3}
+.wx.wx-fit .wx-three button{font-size:16px;padding:4px 2px}
+.wx.wx-fit .wx-picks button{font-size:16px}
+.wx.wx-fit table{height:100%;margin:0}
+.wx.wx-fit th,.wx.wx-fit td{height:auto;padding:2px 4px;line-height:1.3}
+.wx.wx-fit tbody th{font-size:16px}
+@container(min-width:600px){.wx.wx-fit .wx-in{--h:54px}.wx-fit[data-step="3"] .wx-in{--b:112px;--l:36px}.wx-fit[data-step="6"] .wx-in{--h:0px}}
 
 :root{--near:#8fcfd2;--far:#087e89;--spot:#c9591b}@media(prefers-color-scheme:dark){:root{--near:#2b6a70;--far:#39c6c5;--spot:#ff9d63;--good:#4fc48c;--bad:#ff938a}}
 /* v5.0 — the fixed shell: top and bottom never move, only #main scrolls. */
@@ -219,7 +263,7 @@ h1{font-size:26px;letter-spacing:-.03em}.sr{position:absolute;width:1px;height:1
 .lesson-actions{max-height:none;overflow:visible;gap:8px;padding-top:6px}
 .over{position:fixed;inset:0;z-index:20;background:#0006;display:grid;align-items:end}.over[hidden]{display:none}.over-in{background:var(--paper);border-radius:22px 22px 0 0;max-width:680px;width:100%;margin:auto auto 0;max-height:88%;overflow:auto;overscroll-behavior:contain;padding:14px 18px max(20px,env(safe-area-inset-bottom));display:grid;gap:12px;animation:up .18s ease-out}.over-in>p{color:var(--ink);font-size:18px;line-height:1.65}.over-top{display:flex;justify-content:space-between;align-items:center}.over-top .x{width:48px;font-size:22px}.over .deep{border:0;padding:0;margin:0}@keyframes up{from{transform:translateY(30px);opacity:.4}}
 .done-hero{text-align:center;display:grid;justify-items:center;gap:10px;margin-top:auto}.done-hero img{width:min(112px,20vh)}.done-hero h2{font-size:24px;line-height:1.4}.lesson-result .strip{width:100%}.lesson-result .lesson-body>:last-child{margin-bottom:auto}.mid{text-align:center}.metric{text-align:center;padding:10px 6px}.metric small{line-height:1.3}
-.has-kit .lesson-body{padding-bottom:max(12px,env(safe-area-inset-bottom))}#kitHost,#kitCase{height:100%;min-height:0}.wk-guess{justify-content:safe center}
+.has-kit .lesson-body{padding-bottom:max(12px,env(safe-area-inset-bottom))}#kitHost,#kitCase,#lessonHost{height:100%;min-height:0}.wk-guess{justify-content:safe center}
 .pair-ask{text-align:center;font-weight:700;color:var(--ink)}.pairs{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;flex:1;min-height:0}.pairs>div{display:grid;grid-auto-rows:minmax(0,1fr);gap:8px;min-height:0}.pairs .option{font-size:15px;padding:4px 10px;min-height:0;line-height:1.35;width:100%}.pairs .option.on{--press-border:var(--brand);--press-edge:var(--brand);border-color:var(--brand);background:var(--pale)}.pairs .option.ok{opacity:.45}
 .sort-item{border:0!important;padding:4px 0!important;background:none}.sort-item p[role=status]{margin-top:4px}
 .fit1 .lesson-body{gap:8px}.fit1 .lesson-body .option{min-height:50px;padding:5px 12px;font-size:17px}.fit1 .options{gap:7px}.fit1 .lesson-body>.question h2{font-size:20px;line-height:1.4;margin-top:2px}.fit1 .lesson-body .flash.revealed{font-size:20px;padding:12px 14px}
@@ -229,6 +273,7 @@ h1{font-size:26px;letter-spacing:-.03em}.sr{position:absolute;width:1px;height:1
 @media(max-width:359px){.brandmark span{display:none}.chip{padding:0 5px}}
 @media(max-height:480px){#top{padding-top:max(3px,env(safe-area-inset-top));padding-bottom:4px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}#top>*{max-width:none;width:100%}#top>.top-row:only-child{grid-column:1/-1}.top-row{grid-column:1;min-height:44px}.subjects{grid-column:1;grid-row:2;margin-top:0!important;padding:2px}.subjects button{min-height:40px;font-size:14px}#unitBar{grid-column:2;grid-row:1/3;align-self:center}.unit-bar{margin:0;min-height:64px}#nav{padding-top:2px;padding-bottom:max(2px,env(safe-area-inset-bottom))}#nav button{flex-direction:row;gap:6px;min-height:44px;font-size:12px}#nav svg{width:21px;height:21px}#goNow{bottom:calc(58px + env(safe-area-inset-bottom))}}
 @media(max-height:480px) and (min-width:560px){.study{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);max-width:none!important}.study .lesson-head{grid-column:1/-1}.study .lesson-actions{align-content:center;overflow:auto}.study .lesson-body{grid-column:1}}
+@media(max-height:480px) and (min-width:560px){.wx.wx-fit .wx-in{display:grid;max-width:none;grid-template:auto minmax(0,1fr) / minmax(0,1.25fr) minmax(0,1fr);gap:4px 14px;--h:0px;--b:0px;--l:0px}.wx.wx-fit .wx-pic{grid-area:1/1/3/2;gap:4px;min-height:0}.wx.wx-fit .wx-head{grid-area:1/2;min-height:0}.wx.wx-fit .wx-body{grid-area:2/2;min-height:0}.wx.wx-fit .wx-h{font-size:18px}.wx.wx-fit .wx-lead,.wx.wx-fit .wx-cap,.wx.wx-fit .wx-lane{font-size:15px;line-height:1.35}.wx.wx-fit .wx-body{font-size:15px;line-height:1.45}.wx.wx-fit .wx-body .wx-why,.wx.wx-fit .wx-body p{margin-bottom:4px}.wx.wx-fit .wx-pic .wx-stage{min-height:0}}
 @media(max-height:480px) and (min-width:560px){#main>.has-kit{display:grid;grid-template:minmax(0,1fr) / 52px minmax(0,1fr);max-width:none}.has-kit .lesson-actions:empty{display:none}.has-kit .lesson-head{padding:6px 0 0 max(4px,env(safe-area-inset-left))}.has-kit .lesson-top{flex-direction:column}.has-kit .lesson-count{display:none}.has-kit .lesson-body{padding:6px 14px 6px 6px;height:100%}
  #main .wk{gap:4px}#main .wk-body{font-size:15px;line-height:1.4;gap:6px}#main .wk small{font-size:12px}#main .wk :is(h2,.wk-case h2){font-size:16px;line-height:1.35}#main .wk button{min-height:44px;padding:4px 10px;box-shadow:0 3px 0 var(--line);margin-bottom:3px}#main .wk .wk-main{box-shadow:0 3px 0 color-mix(in srgb,var(--dark) 62%,#000)}
  #main .wk-opt{font-size:15px!important;line-height:1.25!important}#main .wk-guess{width:100%;max-width:720px}#main .wk-guess .wk-opts{grid-template-columns:1fr 1fr;margin-top:4px}#main .wk-guess h2{font-size:20px}#main .wk-guess .wk-opt{min-height:56px;font-size:17px!important}#main .wk-say .wk-talk p{font-size:17px}#main .wk table{font-size:14px}#main .wk :is(th,td){padding:2px 5px}#main .wk-note{min-height:3em}#main .wk-end,#main .wk-hint{width:100%;max-width:720px}#main .wk-end ol{gap:4px}#main .wk-read h2{font-size:18px}}
@@ -628,7 +673,8 @@ function mergeAction(a){
  mergePlan=null;render();
 }
 /* 天気と前線の体験。WeatherLesson.mount(el,{start,only,onStep,onCheck,onEnd}) → 後始末の関数
-   onCheck(ok,n)：ok＝1回目で全部合った、n＝何回目で解けたか（見方を見た時は0） */
+   onCheck(ok,n)：ok＝1回目で全部合った、n＝何回目で解けたか（見方を見た時は0）
+   el の高さが決まっている時（320px以上）は、その箱にちょうど収める（wx-fit）。決まっていない時は、上から下へ並べる */
 const WeatherLesson=(()=>{
 'use strict';
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)},
@@ -718,8 +764,8 @@ class Push extends Scene{
   if(p>.04){if(cold)this.riseCold(f,ss(0,.35,p));else{const e=Math.min(.94,.2+.8*p)-f;this.riseWarm(f,.05-f,Math.min(.17,e));if(e>.24)this.riseWarm(f,.21,Math.min(e,.42));if(e>.52)this.riseWarm(f,.46,e)}}
   this.floor();this.wet=0;for(let i=0;i<PEOPLE;i++){const x=(i+.5)/PEOPLE,w=R.a>.6&&x>R.x1&&x<R.x2;this.wet+=w;this.person(this.X(x),w)}
   const n=this.small?15:18;if(cold){this.text('寒気',this.X(Math.max(.09,f-.3)),this.Y(.3),n);if(!this.o.guess)this.text('暖気',this.X(lerp(.62,.9,p)),this.Y(.3),n)}else{this.text('暖気',this.X(.09),this.Y(.4),n);this.text('寒気',this.X(.88),this.Y(.24),n)}
-  if(this.o.names){this.text(cold?'積乱雲':'乱層雲',this.X(cold?f+.01:.68),this.Y(cold?.68:ramp(.68-f)+.2),n+1,'#17384a');this.text(cold?'寒冷前線':'温暖前線',this.X(f),this.Hh-7,15,P.ink)}
-  this.ew(this.o.names?f:.5);if(this.o.hand&&!this.d.drag&&!this.d.lock&&p<.9)this.hand(this.X(cold?f*.5+(p>.2?.05:0):.1),this.Y(.17))}
+  if(this.o.names){this.text(cold?'積乱雲':'乱層雲',this.X(cold?f+.01:.68),this.Y(cold?.68:ramp(.68-f)+.2),n+1,cold?'#17384a':null);if(this.o.front)this.text(cold?'寒冷前線':'温暖前線',this.X(f),this.Hh-7,15,P.ink)}
+  this.ew(this.o.front?f:.5);if(this.o.hand&&!this.d.drag&&!this.d.lock&&p<.9)this.hand(this.X(cold?f*.5+(p>.2?.05:0):.1),this.Y(.17))}
  person(x,wet){const g=this.g,P=this.P,y=this.G,s=this.small?.85:1;this.dot(x,y-17*s,4*s,P.man);g.fillRect(x-3*s,y-13*s,6*s,13*s);
   if(wet){g.fillStyle=P.um;g.strokeStyle=P.ink;g.lineWidth=1.5;g.beginPath();g.moveTo(x+6*s,y-6*s);g.lineTo(x+6*s,y-28*s);g.stroke();g.beginPath();g.arc(x+4*s,y-23*s,14*s,Math.PI,0);g.closePath();g.fill();g.stroke()}}
 }
@@ -731,9 +777,9 @@ class Town extends Scene{
   if(hw){this.rain(w+.06,w+.72,x=>this.under(x-w),false);this.puffs(env.L.map(q=>[this.X(w+q[0]),this.Y(Math.max(.2+q[1]*.6,ramp(q[0])+.03+q[1])),(.042+.02*q[2])*m,1]),false);for(const[i,j]of[[-.14,.15],[.2,.4],[.45,.66]])this.riseWarm(w,i,j)}
   if(hc){this.rain(c-.1,c+.05,()=>.36,true);this.puffs(env.T.map(q=>[this.X(c+q[0]*(1-.3*Math.abs(q[1]*2-1))),this.Y(.38+.46*q[1]),(.055+.03*q[2])*m,1]),true);this.riseCold(c)}
   this.floor();this.house();const lab=(s,x,y,n,k)=>{if(x>.07&&x<.93)this.text(s,this.X(x),y,n,k)};
-  if(hw){lab('乱層雲',w+.44,this.Y(ramp(.44)+.16),16,'#17384a');lab('温暖前線',w,this.Hh-7,15,P.ink);if(w<.55)lab('寒気',Math.min(w+.62,.9),this.Y(.1),17)}
-  if(hc){lab('積乱雲',c,this.Y(.69),16,'#17384a');lab('寒冷前線',c,this.Hh-7,15,P.ink);lab('寒気',c-.33,this.Y(.32),17)}
-  lab('暖気',hw&&hc?(w+c)/2:hc?c+.45:w-.35,this.Y(.45),17);const on=[w,c].filter(x=>x!==null&&x>.05&&x<.95);if(!on.some(x=>x<.22))this.text('西',13,this.Hh-7,15,P.ink);if(!on.some(x=>x>.78))this.text('東',W-13,this.Hh-7,15,P.ink);
+  if(hw){lab('乱層雲',w+.44,this.Y(ramp(.44)+.16),16);lab('温暖前線',w,this.Hh-7,15,P.ink);if(w<.55)lab('寒気',Math.min(w+.62,.9),this.Y(.1),17)}
+  if(hc){if(c>.28)lab('積乱雲',c,this.Y(.69),16,'#17384a');lab('寒冷前線',c,this.Hh-7,15,P.ink);lab('寒気',c-.33,this.Y(.32),17)}
+  {const x=hw&&hc?(w+c)/2:hc?c+.45:w-.35;if(x>.2)lab('暖気',x,this.Y(.45),17)}const on=[w,c].filter(x=>x!==null&&x>.05&&x<.95);if(!on.some(x=>x<.22))this.text('西',13,this.Hh-7,15,P.ink);if(!on.some(x=>x>.78))this.text('東',W-13,this.Hh-7,15,P.ink);
   this.text(this.o.label(),10,24,17,null,'left')}
 }
 class Night extends Scene{
@@ -764,27 +810,31 @@ function mount(el,{start=0,only=null,onStep=()=>{},onCheck=()=>{},onEnd=()=>{}}=
  const $=s=>root.querySelector(s),box=$('.wx-in'),title=$('.wx-h'),lead=$('.wx-lead'),pic=$('.wx-pic'),body=$('.wx-body');
  const calmQ=matchMedia('(prefers-reduced-motion:reduce)'),darkQ=matchMedia('(prefers-color-scheme:dark)'),r=rng(9);
  let dead=false,raf=0,last=0,scenes=[],drives=[],tween=null,timers=new Set(),P=null,Pk=null,began=false,at=-1;
- const env={calm:()=>calmQ.matches,C:Array.from({length:44},()=>[r(),r()]),Q:Array.from({length:60},()=>[r(),r()]),L:Array.from({length:72},(_,i)=>[.06+.7*(i+r())/72,.2*r(),r()]),T:Array.from({length:46},()=>[-.08+.15*r(),r(),r()]),
+ const env={calm:()=>calmQ.matches||document.documentElement.classList.contains('calm'),C:Array.from({length:44},()=>[r(),r()]),Q:Array.from({length:60},()=>[r(),r()]),L:Array.from({length:72},(_,i)=>[.06+.7*(i+r())/72,.2*r(),r()]),T:Array.from({length:46},()=>[-.08+.15*r(),r(),r()]),
   pal(){if(!P||Pk!==darkQ.matches){Pk=darkQ.matches;P={};const s=getComputedStyle(root);for(const n of['warm','warm2','cold','cold2','dotw','dotc','cl','cl2','cl3','edge','halo','rain','rise','push','ground','man','um','temp','real','night'])P[n]=s.getPropertyValue('--wx-'+n).trim();for(const n of['ink','sub','line'])P[n]=s.getPropertyValue('--'+n).trim()}return P}};
  const frame=t=>{if(dead)return;const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;
   if(tween){const w=tween;w.t+=dt*1000;const k=env.calm()?1:clamp(w.t/w.ms);w.f(lerp(w.a,w.b,k));if(k===1&&tween===w){tween=null;w.done()}}
   for(const d of drives)d.step(dt);for(const s of scenes)s.draw(dt);raf=requestAnimationFrame(frame)};
  const later=(f,ms)=>{const id=setTimeout(()=>{timers.delete(id);if(!dead)f()},ms);timers.add(id)};
+ /* 親の高さが、中身によらず決まっているか */
+ let fit=false;const measure=()=>{const q=document.createElement('div');q.style.cssText='height:100%;width:0;flex:none;visibility:hidden';el.append(q);let h=q.offsetHeight;if(h&&!fit){const o=root.style.position;root.style.position='absolute';h=q.offsetHeight;root.style.position=o}q.remove();fit=h>=320;root.classList.toggle('wx-fit',fit)};
+ measure();const watch=new ResizeObserver(()=>{if(!dead)measure()});watch.observe(el);
  const smooth=()=>env.calm()?'auto':'smooth';
  const play=(a,b,ms,f,done)=>{tween={a,b,ms,f,done,t:0}};
  const ask=(t,l)=>{title.innerHTML=ph(t);if(l!==undefined){lead.innerHTML=l;lead.hidden=!l}if(began&&(document.activeElement===document.body||!document.activeElement))title.focus({preventScroll:true})};
- const msg=h=>{body.innerHTML=h};
+ const msg=h=>{body.innerHTML=h;root.querySelector('.wx-undo')?.remove()};
  const btn=(t,f,cls='wx-go',to=body)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.innerHTML=t;b.onclick=f;to.append(b);return b};
  const opts=(list,f,cls='')=>{const e=document.createElement('div');e.className='wx-opts '+cls;list.forEach(o=>btn(o[1],ev=>f(o[0],ev.currentTarget),'',e));body.append(e);return e};
  /* 下のボタンが見えるまで送る。ただし、見出しより先へは送らない */
- const reveal=()=>later(()=>{let e=root.parentElement;while(e&&!(/auto|scroll/.test(getComputedStyle(e).overflowY)&&e.scrollHeight>e.clientHeight))e=e.parentElement;const win=!e||e===document.body||e===document.documentElement,y=Math.min(body.getBoundingClientRect().bottom-(win?innerHeight:e.getBoundingClientRect().bottom),title.getBoundingClientRect().top-(win?0:e.getBoundingClientRect().top)-parseFloat(getComputedStyle(root).scrollMarginTop));if(y>0)(win?window:e).scrollBy({top:y,behavior:smooth()})},350);
- const top=()=>{if(root.getBoundingClientRect().top<0)root.scrollIntoView({block:'start',behavior:'auto'})};
+ const reveal=()=>later(()=>{if(fit)return;let e=root.parentElement;while(e&&!(/auto|scroll/.test(getComputedStyle(e).overflowY)&&e.scrollHeight>e.clientHeight))e=e.parentElement;const win=!e||e===document.body||e===document.documentElement,y=Math.min(body.getBoundingClientRect().bottom-(win?innerHeight:e.getBoundingClientRect().bottom),title.getBoundingClientRect().top-(win?0:e.getBoundingClientRect().top)-parseFloat(getComputedStyle(root).scrollMarginTop));if(y>0)(win?window:e).scrollBy({top:y,behavior:smooth()})},350);
+ const top=()=>{if(!fit&&root.getBoundingClientRect().top<0)root.scrollIntoView({block:'start',behavior:'auto'})};
  const moves=(d,b)=>{const m=document.createElement('div');m.className='wx-move';btn('◀ もどす',()=>d.set(d.to-.2),'',m);btn(b+' ▶',()=>d.set(d.to+.2),'',m);body.prepend(m)};
+ const row=()=>{const e=document.createElement('div');e.className='wx-row';body.append(e);return e}; // 箱の中では、2つのボタンを横に並べる
  const cv=(cls,label)=>'<div class="wx-stage"><canvas class="'+cls+'"'+(label?' role="img" aria-label="'+label+'"':'')+'></canvas></div>';
  const cap=t=>'<p class="wx-cap">'+t+'</p>';
  const clear=()=>{tween=null;scenes=[];drives=[];pic.innerHTML='';body.innerHTML='';box.classList.remove('wx-wide')};
  const told=n=>{if(!only&&n!==at)onStep(at=n)}; // 3の終わりでは、先に4を知らせる
- const go=n=>{clear();told(n);if(dead)return;STEPS[n]();top();if(began)title.focus({preventScroll:true});began=true};
+ const go=n=>{clear();root.dataset.step=n+1;told(n);if(dead)return;STEPS[n]();top();if(began)title.focus({preventScroll:true});began=true};
 
  /* 1 なぞ */
  function riddle(){let t=24;pic.innerHTML=cv('wx-sky','雨の夜の町')+cv('wx-rec0','21時からの気温の記録');const c=pic.querySelectorAll('canvas');
@@ -797,7 +847,7 @@ function mount(el,{start=0,only=null,onStep=()=>{},onCheck=()=>{},onEnd=()=>{}}=
   function setup(kind,o){pic.innerHTML=cv('wx-big')+cap(SKYNOTE);const c=pic.querySelector('canvas'),d=new Drive(env),s=new Push(env,c,d,kind,o);d.lock=true;d.bind(c,(kind==='cold'?'寒気':'暖気')+'を右へおす');scenes=[s];drives=[d];
    const run=(t,l,end)=>{o.guess=false;o.hand=true;d.free(c);msg('<p>図の上を、指で右へ。</p>');moves(d,'おす');ask(t,l);c.focus({preventScroll:true});let done=false;d.on=()=>{if(!done&&d.p>.96){done=true;body.lastElementChild.remove();end(s.wet);reveal()}}};return run}
   function cold(){const run=setup('cold',{guess:true});ask('寒気でおすと、|暖気はどこへ行く？','青は冷たい空気、赤はあたたかい空気。');msg('<p>まず予想。1つさわろう。</p>');
-   const g=document.createElement('div');g.className='wx-guess';pic.firstChild.append(g);
+   const g=document.createElement('div');g.className='wx-opts wx-guess';body.append(g);
    for(const[k,t]of shuffle([['r','右へ、にげる'],['u','上へ、にげる'],['m','寒気と、まざる']]))btn(icon(k)+'<span>'+t+'</span>',()=>{g.remove();run('寒気を、|右へおしてみよう。','寒気は重い。暖気は軽い。',n=>{n1=n;
      body.insertAdjacentHTML('beforeend','<p>'+{u:'予想の通り、<b>上へ行った</b>。',r:'右へにげきらず、<b>上へ行った</b>。',m:'すぐにはまざらず、<b>上へ行った</b>。'}[k]+'上がった暖気の中に、雲ができた。</p><p>今、かさをさす人は<b>'+n+'人</b>。</p>');btn('次は、暖気でおす',()=>{body.innerHTML='';warm();top()})})},'',g)}
   function warm(){const run=setup('warm',{});ask('暖気でおすと、|かさの人数は？','8人いる。寒気でおした時は、'+n1+'人。');msg('<p>まず予想。</p>');
@@ -807,90 +857,103 @@ function mount(el,{start=0,only=null,onStep=()=>{},onCheck=()=>{},onEnd=()=>{}}=
  /* 3 なぜ */
  function why(){box.classList.add('wx-wide');const L=['cold','warm'],nm=['寒気がおす','暖気がおす'],o={};pic.innerHTML='<div class="wx-pair">'+nm.map(t=>'<div>'+cv('wx-half')+'<div class="wx-lane">'+t+'</div></div>').join('')+'</div>';
   const c=pic.querySelectorAll('canvas'),lanes=pic.querySelectorAll('.wx-lane'),d=new Drive(env,1);L.forEach((k,i)=>{d.bind(c[i],nm[i]+'図');scenes.push(new Push(env,c[i],d,k,o))});drives=[d];
-  ask('なぜ、|雨のふり方がちがう？','図を指で動かすと、2つがいっしょに動く。');msg('<p class="wx-say">「暖気が……のぼるから、雲が……。だから雨が……」<br>わけを、声に出してみよう。</p>');btn('言ってみた。文を作る',build);
+  ask('なぜ、|雨のふり方がちがう？','わけを、声に出してみよう。');lanes[0].innerHTML+='　<span class="wx-soft wx-ph">指で動かすと、2つがいっしょに動く。</span>';msg('<p class="wx-why">「暖気が……のぼるから、雲が……。だから雨が……」</p>');btn('言ってみた。文を作る',build);
   let slot=[[null,null,null],[null,null,null]],ok=[false,false],cur=[0,0],miss=0,pool;
   function build(){pool=shuffle(PARTS.flatMap((p,k)=>p.map((t,i)=>({t,k,i}))));cur=[0,0];show();table()}
   const nextFree=()=>{for(let i=0;i<2;i++)for(let k=0;k<3;k++)if(!ok[i]&&!slot[i][k])return[i,k];return null};
   function show(mark){lanes.forEach((e,i)=>{const s=k=>'<span class="wx-slot'+(slot[i][k]?'':' wx-empty')+(cur&&cur[0]===i&&cur[1]===k?' wx-now':'')+'">'+(slot[i][k]?slot[i][k].t.replace('|',''):KIND[k])+'</span>';e.className='wx-lane'+(ok[i]?' wx-yes':mark?' wx-no':'');e.innerHTML='<span class="wx-ph">暖気が'+s(0)+'のぼる→</span> <span class="wx-ph">雲は'+s(1)+'→</span> <span class="wx-ph">雨は'+s(2)+'</span>'})}
   function table(){const used=slot.flat();cur=nextFree();show();
-   if(!cur){msg('<p>2つの文は、図と合うかな。</p>');btn('たしかめる',check);btn('1つもどす',back,'wx-sub');return reveal()}
-   ask('光っている所に、|入る言葉は？',nm[cur[0]]+'図の「'+KIND[cur[1]]+'」');msg('');const e=document.createElement('div');e.className='wx-opts wx-three';body.append(e);
+   if(!cur){ask('2つの文は、|図と合うかな。','');msg('');const e=row();btn('1つもどす',back,'wx-sub',e);btn('たしかめる',check,'wx-go',e);return reveal()}
+   ask('光る所に入る|言葉は？',nm[cur[0]]+'図の「'+KIND[cur[1]]+'」');msg('');const e=document.createElement('div');e.className='wx-opts wx-three';body.append(e);
    pool.forEach(p=>{const b=btn(ph(p.t),()=>{slot[cur[0]][cur[1]]=p;table();(body.querySelectorAll('.wx-opts button:not(:disabled)')[0]||body.querySelector('button')).focus({preventScroll:true})},'',e);b.disabled=used.includes(p)});
-   if(slot.some((s,i)=>!ok[i]&&s.some(Boolean)))btn('1つもどす',back,'wx-sub')}
+   if(slot.some((s,i)=>!ok[i]&&s.some(Boolean)))btn('1つもどす',back,'wx-sub wx-undo',lead.parentNode)}
   function back(){for(let i=1;i>=0;i--)for(let k=2;k>=0;k--)if(!ok[i]&&slot[i][k]){slot[i][k]=null;return table()}}
   /* 1組だけ逆なら言葉を残し、どの組かは自分で見つける。ほかは、合わない文を作り直す */
   function check(){ok=slot.map((s,i)=>s.every((p,k)=>p.k===k&&p.i===i));cur=null;show(true);if(ok[0]&&ok[1])return name();miss++;
    const order=slot.some(s=>s.some((p,k)=>p.k!==k)),bad=[0,1,2].filter(k=>slot.some((s,i)=>s[k].k!==k||s[k].i!==i)),look=miss>1?LOOK[bad[0]]:'';
    if(!order&&bad.length===1){ask('1組だけ、逆になっている。|どれかな？','');msg('<p class="wx-hint">'+(look||'図とくらべて、入れかえる組を選ぼう。')+'</p>');opts(KIND.map((t,k)=>[k,t]),k=>{const a=slot[0][k];slot[0][k]=slot[1][k];slot[1][k]=a;ok=[false,false];table()},'wx-three');return reveal()}
    ask('図と合わない文がある。|もう一度くらべよう。','');msg('<p class="wx-hint">'+(order?'「のぼり方 → 雲 → 雨」の順に入れよう。':look||'矢印のかたむき、雲の向き、かさの数。2つの図で、何がちがう？')+'</p>');btn('文を作り直す',()=>{slot=slot.map((s,i)=>ok[i]?s:[null,null,null]);table()});reveal()}
-  function name(){lanes.forEach((e,i)=>e.textContent=slot[i].map(p=>p.t.replace('|','')).join(' → '));ask('背の高い雲の名前は、|どちら？','文は、図と合っている。');
-   msg('<div class="wx-why"><p><b>寒気は重い。</b>下から急におし上げる。</p><p><b>暖気は軽い。</b>上へゆるやかにはい上がる。</p><p>のぼると冷えて、水蒸気が水や氷のつぶになる。これが雲。</p></div><p><b>積</b>＝つみ重なる　<b>層</b>＝横に広い重なり</p>');
-   opts(shuffle([[1,'<b>積乱雲</b><br>せきらんうん'],[0,'<b>乱層雲</b><br>らんそううん']]),k=>{o.names=true;lanes.forEach((e,i)=>{e.className='wx-lane';e.innerHTML=nm[i]+' → <b>'+FN[L[i]]+'</b>、<b>'+['積乱雲','乱層雲'][i]+'</b>'});ask('雲と前線に、|名前がついた。','');
-    msg('<div class="wx-why"><p>'+(k?'':'こちらは積乱雲。')+'縦に<b>積</b>み上がるから積乱雲。横に広い<b>層</b>だから乱層雲。「乱」は、雨をふらせる雲の字。</p><p>進んでおす空気の名前が、<b>前線の名前</b>。前線は、2つの空気の境目が地面と交わる所。</p></div>');body.insertAdjacentHTML('beforeend','<p class="wx-cap">ここで一区切り。続きは、後でもいい。</p>');told(3);btn('はじめの夜の、なぞへ',()=>go(3));top();reveal()},'wx-two');reveal()}
+  /* のぼり方のわけ → 雲の名前 → 前線の名前 */
+  function name(){lanes.forEach((e,i)=>{e.className='wx-lane';e.innerHTML=['<b>寒気は重い。</b>|下から急におし上げる。','<b>暖気は軽い。</b>|上へゆるやかにはい上がる。'][i].split('|').map(x=>'<span class="wx-ph">'+x+'</span>').join('')});ask('のぼり方がちがうのは、|なぜ？','文は、図と合っている。');
+   msg('<p class="wx-why">のぼると冷えて、水蒸気が水や氷のつぶになる。これが雲。</p>');btn('雲に、名前をつける',cloud);reveal()}
+  function cloud(){lanes.forEach((e,i)=>e.textContent=slot[i].map(p=>p.t.replace('|','')).join(' → '));ask('背の高い雲の名前は、|どちら？','');msg('<p><span class="wx-ph"><b>積</b>＝つみ重なる　</span><span class="wx-ph"><b>層</b>＝横に広い重なり</span></p>');
+   opts(shuffle([[1,'<b>積乱雲</b><br>せきらんうん'],[0,'<b>乱層雲</b><br>らんそううん']]),k=>{o.names=true;lanes.forEach((e,i)=>e.innerHTML=nm[i]+' → <b>'+['積乱雲','乱層雲'][i]+'</b>');ask('雲に、|名前がついた。','「乱」は、雨をふらせる雲の字。');
+    msg('<p class="wx-why">'+(k?'':'こちらは積乱雲。')+'縦に<b>積</b>み上がるから積乱雲。横に広い<b>層</b>だから乱層雲。</p>');told(3);btn('前線の名前は？',front);top();reveal()},'wx-two');reveal()}
+  function front(){o.front=true;lanes.forEach((e,i)=>e.innerHTML=nm[i]+' → <b>'+FN[L[i]]+'</b>');ask('前線の名前は、|おす空気の名前。','ここで一区切り。続きは、後でもいい。');
+   msg('<p class="wx-why">進んでおす空気の名前がつく。<b>前線</b>は、2つの空気の境目が地面と交わる所。</p>');btn('はじめの夜の、なぞへ',()=>go(3));top();reveal()}
  }
 
  /* 4 つきとめる */
  function solve(){let m=[33,23],moved=[0,0],ran=null,t=T1,busy=false,won=false,miss=0;const nm=['温暖','寒冷'];
-  pic.innerHTML='<div class="wx-stage" hidden><canvas class="wx-sky"></canvas></div><div class="wx-stage wx-lines">'+['w','c'].map((k,i)=>'<div class="wx-hd wx-h'+k+'" role="slider" tabindex="0" aria-label="'+nm[i]+'前線の時こく" aria-valuemin="0" aria-valuemax="18"><i></i><span></span></div>').join('')+'<canvas class="wx-rec" role="img" aria-label="町の記録。気温は21時から8度、2時ごろ上がって15度、11時ごろ下がって約8度。雨は21時から1時半まで弱く、11時ごろ強い。風は南東、南西、北西とかわる。"></canvas></div>';
+  pic.innerHTML='<div class="wx-stage"'+(fit?'':' hidden')+'><canvas class="wx-sky"></canvas><p class="wx-wait">'+ph('線を2つ決めると、|ここに空が出る。')+'</p></div><div class="wx-stage wx-lines">'+['w','c'].map((k,i)=>'<div class="wx-hd wx-h'+k+'" role="slider" tabindex="0" aria-label="'+nm[i]+'前線の時こく" aria-valuemin="0" aria-valuemax="18"><i></i><span></span></div>').join('')+'<canvas class="wx-rec" role="img" aria-label="町の記録。気温は21時から8度、2時ごろ上がって15度、11時ごろ下がって約8度。雨は21時から1時半まで弱く、11時ごろ強い。風は南東、南西、北西とかわる。"></canvas></div>';
   const sky=pic.firstChild,sc=sky.firstChild,box2=pic.lastChild,rc=box2.lastChild,hd=[...box2.querySelectorAll('.wx-hd')],d=new Drive(env,0,8/18);d.lock=true;d.bind(sc,'空を動かす');
   const time=()=>T0+d.p*18,rec=new Rec(env,rc,null,{full:true,to:()=>T1,mine:()=>ran,mineTo:()=>T0+d.max*18,now:time});
   const place={draw(){if(!rec.W)return;hd.forEach((h,i)=>{const x=rec.x(m[i]),l=clamp(x,56,rec.W-56);h.style.left=l+'px';h.style.setProperty('--wx-dx',x-l+'px');h.style.setProperty('--wx-ln',rec.Hh-47+(won?(1-i)*26:(1-i)*48)+'px')})}};
-  scenes=[new Town(env,sc,d,{pos:()=>ran?{w:.5+(time()-ran[0])*SP,c:.5+(time()-ran[1])*SP}:{w:null,c:-1},label:()=>hour(time())}),rec,place];drives=[d];
+  const town=new Town(env,sc,d,{pos:()=>({w:.5+(time()-ran[0])*SP,c:.5+(time()-ran[1])*SP}),label:()=>hour(time())});scenes=[{draw(dt){if(ran)town.draw(dt)}},rec,place];drives=[d];
   const put=(i,v)=>{if(busy||won)return;m[i]=clamp(v,T0,T1);moved[i]=1;label();if(run)run.disabled=!(moved[0]&&moved[1])};
   const label=()=>hd.forEach((h,i)=>{h.lastChild.textContent='◂ '+nm[i]+' '+hour(m[i])+' ▸';h.setAttribute('aria-valuenow',m[i]-T0);h.setAttribute('aria-valuetext',hour(m[i]))});
   let hold=-1,run=null;const tick=e=>Math.round(T0+(e.clientX-box2.getBoundingClientRect().left-50)*18/(rec.W-66));
   box2.onpointerdown=e=>{if(busy||won)return;const h=e.target.closest('.wx-hd'),p=tick(e);hold=h?hd.indexOf(h):Math.abs(p-m[0])<=Math.abs(p-m[1])?0:1;try{box2.setPointerCapture(e.pointerId)}catch{}if(!h)put(hold,p)};box2.onpointermove=e=>{if(hold>=0)put(hold,tick(e))};box2.onpointerup=box2.onpointercancel=()=>hold=-1;
   hd.forEach((h,i)=>h.onkeydown=e=>{const k={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(k){e.preventDefault();put(i,m[i]+k)}});
-  const Q='前線が通ったのは、|それぞれ何時ごろ？';ask(Q,'はじめの夜の、続きの記録。');label();panel('');
-  function panel(h){msg((h?'<p class="wx-say">'+h+'</p>':'<p>2つの線を、左右に動かして決めよう。</p>'));run=btn('この時こくで、空を動かす',start);run.disabled=!(moved[0]&&moved[1]);if(miss>2)btn('合う線を見る',()=>{m=[W0,C0];label();start()},'wx-sub')}
+  const Q='それぞれの前線は、|何時ごろ？';ask(Q,'はじめの夜の、続きの記録。');label();panel('');
+  function panel(h){msg((h?'<p>'+h+'</p>':'<p>2つの線を、左右に動かして決めよう。</p>'));const e=row();run=btn(ph('この時こくで、|空を動かす'),start,'wx-go',e);run.disabled=!(moved[0]&&moved[1]);if(miss>2)btn('合う線を見る',()=>{m=[W0,C0];label();start()},'wx-sub',e)}
   function start(){if(m[0]>=m[1]){miss++;panel('この順だと、気温は先に下がって、あとで上がる。記録では、先に上がる？ 下がる？');return reveal()}
-   const hit=Math.abs(m[0]-W0)<=1&&Math.abs(m[1]-C0)<=1;if(hit){m=[W0,C0];label()}ran=[...m];busy=true;d.lock=true;d.max=0;d.put(0);sky.hidden=false;msg('<p class="wx-say">オレンジが、きみの空の記録。</p>');ask('記録と、|重なるかな？','');top();
-   play(0,1,6500,v=>d.put(v),()=>{busy=false;d.free(sc);if(hit){won=true;box2.classList.add('wx-won');hd.forEach((h,i)=>{h.tabIndex=-1;h.lastChild.textContent=nm[i]+' '+hour(m[i])});d.to=(W0+1-T0)/18;ask('重なった。では、真夜中に|7℃上がったのは、なぜ？','');msg('<p class="wx-say">「……前線が通って、町が……」と、声に出してみよう。</p>');btn('言ってみた。たしかめる',tell);return reveal()}
-    miss++;ask('ずれているのは、|どこ？','');const[w,c]=ran,i=Math.abs(w-W0)>1?0:1;panel('この空だと、気温は<b>'+hour([w,c][i])+'ごろ</b>'+['上がる','下がる'][i]+'。記録で'+['上がる','下がる'][i]+'のは、もっと前？ もっと後？');reveal()})}
-  function tell(){ask('空気が、|入れかわった。','');msg('<div class="wx-why"><p><b>2時ごろ、温暖前線。</b>町は暖気の中に入り、真夜中でも上がった。</p><p><b>11時ごろ、寒冷前線。</b>町は寒気の中に入り、昼でも下がった。</p><p>風は<b>南東 → 南西 → 北西</b>。風向きは、ふいて<b>くる</b>方角。</p><p>弱い雨は広いから長く続く。強い雨はせまいから、すぐ終わる。</p></div>');btn('ちがう日の記録で、1問',()=>go(4));reveal()}
+   const hit=Math.abs(m[0]-W0)<=1&&Math.abs(m[1]-C0)<=1;if(hit){m=[W0,C0];label()}ran=[...m];busy=true;d.lock=true;d.max=0;d.put(0);sky.hidden=false;sky.querySelector('.wx-wait')?.remove();msg('<p class="wx-say">オレンジが、きみの空の記録。</p>');ask('記録と、|重なるかな？','');top();
+   play(0,1,6500,v=>d.put(v),()=>{busy=false;d.free(sc);if(hit){won=true;box2.classList.add('wx-won');hd.forEach((h,i)=>{h.tabIndex=-1;h.lastChild.textContent=nm[i]+' '+hour(m[i])});d.to=(W0+1-T0)/18;ask('重なった。では、真夜中に|7℃上がったのは、なぜ？','');msg('<p class="wx-why">「……前線が通って、町が……」と、声に出してみよう。</p>');btn('言ってみた。たしかめる',tell);return reveal()}
+    miss++;ask('ずれているのは、|どこ？','オレンジはきみの線、灰色は記録。');const[w,c]=ran,i=Math.abs(w-W0)>1?0:1;panel('きみの線だと、気温は<b>'+hour([w,c][i])+'ごろ</b>'+['上がる','下がる'][i]+'。記録で'+['上がる','下がる'][i]+'のは、もっと前？ もっと後？');reveal()})}
+  /* 空を前線の時こくへ、ゆっくり動かす */
+  function tell(){const to=t=>{const p=(t-T0)/18;d.to=d.p;if(env.calm())d.put(p);else play(d.p,p,3000,v=>{if(!d.drag)d.put(v);else tween=null},()=>{})},say=(q,l,h,b,f)=>{ask(q,l);msg('<p class="wx-why">'+h+'</p>');btn(b,f);top();reveal()};
+   to(W0);say('2時ごろ、|温暖前線が通った。','風は、<b>南東 → 南西</b>（ふいて<b>くる</b>方角）。','町は暖気の中に入り、真夜中でも気温が上がった。','つぎの前線へ',()=>{
+    to(C0);say('11時ごろ、|寒冷前線が通った。','風は、<b>南西 → 北西</b>。','町は寒気の中に入り、昼でも気温が下がった。','雨は、どうだった？',()=>
+     say('雨の長さも、|前線でちがう。','下の記録で、雨の所を見よう。','弱い雨は広いから長く続く。強い雨はせまいから、すぐ終わる。','ちがう日の記録で、1問',()=>go(4)))})}
  }
 
  /* 5 ちがう日の1問 */
- function quiz(){clear();const kind=pick(['cold','warm']),q=makeCase(kind),n=7,k=q.k,cold=kind==='cold';let a={t:null,f:null,w:null},miss=0,on='t',end=false,W=0,x0=0,cw=0;
-  pic.innerHTML='<div class="wx-stage" hidden><canvas class="wx-sky"></canvas></div><div class="wx-data wx-stage"></div>'+cap('雨は、その時こくまでの1時間の量（mm）。');const sky=pic.firstChild,data=pic.children[1],d=new Drive(env,0,8/6);d.lock=true;
-  const hh=i=>(q.h0+i)%24,span=i=>hh(i)+'時と'+hh(i+1)+'時の間',lo=Math.min(...q.temp),hi=Math.max(...q.temp),y=t=>104-(t-lo)/(hi-lo)*66;
-  function board(){W=data.clientWidth;x0=48;cw=(W-x0-20)/(n-1);const x=i=>x0+cw*i,t=(s,X,Y,w='')=>'<text x="'+X+'" y="'+Y+'" font-size="15" text-anchor="middle" '+w+'>'+s+'</text>';
-   let h='<svg height="226" viewBox="0 0 '+W+' 226" role="img" aria-label="'+q.temp.map((v,i)=>hh(i)+'時 '+v+'度 '+q.wind[i]+'の風 雨'+q.rain[i]+'ミリ').join('、')+'">';if(a.t!==null)h+='<rect x="'+x(a.t)+'" width="'+cw+'" height="226" fill="var(--wx-mark)"/>';
-   h+=t('気温',20,62)+t('(℃)',20,80)+t('風',20,150)+t('雨',20,180)+t('時',20,214)+'<path d="M8 194H'+(W-8)+q.temp.map((_,i)=>'M'+x(i)+' 14V128').join('')+'" stroke="var(--line)" stroke-width="1.5"/><path d="M'+q.temp.map((v,i)=>x(i)+' '+y(v)).join('L')+'" fill="none" stroke="var(--wx-temp)" stroke-width="4" stroke-linejoin="round"/>';
-   q.temp.forEach((v,i)=>h+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="5" fill="var(--wx-temp)"/>'+t(v,x(i),y(v)-12,'font-weight="700"')+t(q.wind[i],x(i),150)+t(q.rain[i],x(i),180,q.rain[i]?'font-weight="700"':'')+t(hh(i),x(i),214));data.innerHTML=h+'</svg>'+(end?'<b></b>':'');
+ function quiz(){clear();const kind=pick(['cold','warm']),q=makeCase(kind),n=7,k=q.k,cold=kind==='cold';let a={t:null,f:null,w:null},miss=0,on='t',end=false,W=0,HH=0,x0=0,cw=0;
+  root.dataset.step=5;pic.innerHTML='<div class="wx-data wx-stage"></div>';const sky=document.createElement('div'),data=pic.firstChild;sky.className='wx-stage';sky.innerHTML='<canvas class="wx-sky"></canvas>';const d=new Drive(env,0,8/6);d.lock=true;
+  const hh=i=>(q.h0+i)%24,span=i=>hh(i)+'時と'+hh(i+1)+'時の間',lo=Math.min(...q.temp),hi=Math.max(...q.temp),short=()=>HH<226,y=t=>lerp(HH-(short()?98:122),38,(t-lo)/(hi-lo)); // 箱が低い時は、グラフと行の間をつめる
+  function board(){W=data.clientWidth;HH=fit?Math.max(160,data.clientHeight):226;const yw=HH-(short()?66:76),yr=HH-(short()?42:46),yl=HH-(short()?31:32),yh=HH-(short()?10:12);x0=54;cw=(W-x0-20)/(n-1);const x=i=>x0+cw*i,t=(s,X,Y,w='')=>'<text x="'+X+'" y="'+Y+'" font-size="15" text-anchor="middle" '+w+'>'+s+'</text>';
+   let h='<svg style="height:'+HH+'px" viewBox="0 0 '+W+' '+HH+'" role="img" aria-label="'+q.temp.map((v,i)=>hh(i)+'時 '+v+'度 '+q.wind[i]+'の風 雨'+q.rain[i]+'ミリ').join('、')+'">';if(a.t!==null)h+='<rect x="'+x(a.t)+'" width="'+cw+'" height="'+HH+'" fill="var(--wx-mark)"/>';
+   h+=t('気温',20,(HH-114)/2+6)+t('(℃)',20,(HH-114)/2+24)+t('風',20,yw)+'<text x="5" y="'+yr+'" font-size="15">雨<tspan font-size="13">mm</tspan></text>'+t('時',20,yh)+'<path d="M8 '+yl+'H'+(W-8)+q.temp.map((_,i)=>'M'+x(i)+' 14V'+(yw-22)).join('')+'" stroke="var(--line)" stroke-width="1.5"/><path d="M'+q.temp.map((v,i)=>x(i)+' '+y(v)).join('L')+'" fill="none" stroke="var(--wx-temp)" stroke-width="4" stroke-linejoin="round"/>';
+   q.temp.forEach((v,i)=>h+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="5" fill="var(--wx-temp)"/>'+t(v,x(i)+(i<n-1&&y(q.temp[i+1])<y(v)-18?-9:0)+(i&&y(q.temp[i-1])<y(v)-18?9:0),y(v)-12,'font-weight="700"')+t(q.wind[i],x(i),yw)+t(q.rain[i],x(i),yr,q.rain[i]?'font-weight="700"':'')+t(hh(i),x(i),yh));data.innerHTML=h+'</svg>'+(end?'<b></b>':'');
    if(!end)for(let i=0;i<n-1;i++){const b=btn('',()=>{a.t=i;on=a.f===null?'f':a.w===null?'w':'c';board();step()},'',data);b.style.cssText='left:'+x(i)+'px;width:'+cw+'px';b.setAttribute('aria-label',span(i));b.setAttribute('aria-pressed',a.t===i)}}
-  scenes=[new Town(env,sky.firstChild,d,{pos:()=>{const p=.5+(d.p*6-k-.5)*SP;return{w:cold?null:p,c:cold?p:null}},label:()=>hour(q.h0+d.p*6)}),{draw(){if(data.clientWidth!==W)board();const l=data.querySelector('b');if(l)l.style.left=x0+cw*d.p*6+'px'}}];drives=[d];
+  scenes=[new Town(env,sky.firstChild,d,{pos:()=>{const p=.5+(d.p*6-k-.5)*SP;return{w:cold?null:p,c:cold?p:null}},label:()=>hour(q.h0+d.p*6)}),{draw(){if(data.clientWidth!==W||fit&&data.clientHeight&&Math.max(160,data.clientHeight)!==HH||!fit&&HH!==226)board();const l=data.querySelector('b');if(l)l.style.left=x0+cw*d.p*6+'px'}}];drives=[d];
   const WD=['南東 → 南西','南西 → 北西'],r=(up,w)=>'気温が'+(up?'上がり':'下がり')+'、風が '+WD[w],WHY=shuffle([['ok',r(!cold,+cold)],['wind',r(!cold,+!cold)],['temp',r(cold,+cold)],['rain','雨がふれば、その時に前線が通ったと言えるから']]);
-  const TT={t:'前線が通ったのは、|何時と何時の間？',f:'通ったのは、|どちらの前線？',w:'そう言えるのは、|なぜ？',c:'わけを声に出してから、|答え合わせ。'};
-  function step(hint){msg(hint?'<p class="wx-hint">'+hint+'</p>':'');ask(TT[on],'ちがう日の、海ぞいの町。前線は1つだけ通った。');const p=document.createElement('div');p.className='wx-picks';body.append(p);const chip=(s,z)=>btn(s+' ✎',()=>{on=z;step()},'',p).setAttribute('aria-label',s+'。選び直す');
-   if(a.t!==null&&on!=='t')chip(span(a.t),'t');if(a.f&&on!=='f')chip(FN[a.f],'f');if(a.w&&on==='c')chip(WHY.find(w=>w[0]===a.w)[1],'w');
-   if(on==='t')body.insertAdjacentHTML('beforeend','<p>記録の、線と線の間をさわろう。</p>');
+  const TT={t:'通ったのは、|何時と何時の間？',f:'通ったのは、|どちらの前線？',w:'そう言えるのは、|なぜ？',c:'声に出してから、|答え合わせ。'};
+  function step(hint){msg(hint?'<p class="wx-hint">'+hint+'</p>':'');ask(TT[on],'ちがう日の、海ぞいの町。前線は1つだけ。');const p=document.createElement('div');p.className='wx-picks';body.append(p);const chip=(s,z)=>btn(ph(s.replace('に前線が','に|前線が')+' ✎'),()=>{on=z;step()},'',p).setAttribute('aria-label',s+'。選び直す');
+   if(!(hint&&on==='w')){if(a.t!==null&&on!=='t')chip(span(a.t),'t');if(a.f&&on!=='f')chip(FN[a.f],'f');if(a.w&&on==='c')chip(WHY.find(w=>w[0]===a.w)[1],'w');}else p.remove(); // 時こくと前線が合っている時は、選び直すボタンを出さない
+   if(on==='t')body.insertAdjacentHTML('beforeend','<p>記録の、線と線の間をさわろう。</p>'+cap('雨は、その時こくまでの1時間の量（mm）。'));
    if(on==='f')opts([['warm',FN.warm],['cold',FN.cold]],v=>{a.f=v;on=a.w?'c':'w';step()},'wx-two');
-   if(on==='w')opts(WHY,v=>{a.w=v;on='c';step()});
+   if(on==='w')opts(WHY.map(w=>[w[0],ph(w[1].replace('に前線が','に|前線が'))]),v=>{a.w=v;on='c';step()});
    if(on==='c')btn('答え合わせをする',check);if(on!=='t'||hint)reveal()}
   function check(){const bt=a.t!==k,bf=a.f!==kind,bw=a.w!=='ok';if(!bt&&!bf&&!bw)return finish(miss+1);if(++miss>1)return finish(0);let h;
    if(bt){h=(!cold&&a.t===0?'そこは、雨のふり始め。前線が来る前から、ふる雨もある。':'')+'気温が大きく変わり、風向きも変わる所をさがそう。';a={t:null,f:null,w:null};on='t'}
    else if(bf){h='時こくは合っている。そのあと、町は冷たくなった？ あたたかくなった？';a.f=a.w=null;on='f'}
-   else{h='時こくと前線は合っている。'+(a.w==='rain'?'雨は、前線が来る前からふることもある。ほかの手がかりは？':'その時こくの前とあとで、気温と風を1つずつ読もう。');a.w=null;on='w'}
+   else{h='時こくと前線は合っている。'+(a.w==='rain'?'雨は、前線の前にもふる。ほかの手がかりは？':'その時こくの前とあとで、気温と風を1つずつ読もう。');a.w=null;on='w'}
    board();step(h)}
-  function finish(ok){/* 1か2＝その回で解けた、0＝見方を見た */end=true;a.t=k;board();pic.lastChild.hidden=true;sky.hidden=false;d.lock=false;d.bind(sky.firstChild,'空を動かす');onCheck(ok===1,ok);if(dead)return;
-   ask((ok?'解けた。':'見方は、こう。')+'|'+span(k)+'に、|'+FN[kind]+'。','その時の空。指で左右に動かせる。');
+  function finish(ok){/* 1か2＝その回で解けた、0＝見方を見た */end=true;a.t=k;board();d.lock=false;d.bind(sky.firstChild,'空を動かす');onCheck(ok===1,ok);if(dead)return;
+   ask((ok?'解けた。':'見方は、こう。')+'|'+span(k)+'に、|'+FN[kind]+'。','');
+   msg('<p>その時の空。指で左右に動かせる。</p>');body.append(sky);btn('わけを、たしかめる',()=>{tween=null;d.put((k+.5)/6);
    msg('<div class="wx-why"><p>気温は'+q.temp[k]+'℃ → '+q.temp[k+1]+'℃、風は'+q.wind[k]+' → '+q.wind[k+1]+'。町は'+(cold?'暖気から、寒気':'寒気から、暖気')+'の中に入った。</p><p>'+(cold?'雨は、前線が通るころに短く強い。':'雨は、前線が来る前から弱く続く。')+'</p></div>');
-   const out=()=>only?finishAll():go(5),lab=only?'おわり':'2つの前線を、表でくらべる';if(ok)btn(lab,out);else{btn('ちがう記録で、もう1問',()=>{quiz();top()});btn(lab,out,'wx-sub')}
-   top();if(env.calm())d.put((k+1)/6);else play(0,1,5000,v=>{if(!d.drag)d.put(v);else tween=null},()=>{})}
+   const out=()=>only?finishAll():go(5),lab=only?'おわり':ph('2つの前線を、|表でくらべる');if(ok)btn(lab,out);else{const e=row();btn(ph('ちがう記録で、|もう1問'),()=>{quiz();top()},'wx-go',e);btn(lab,out,'wx-sub',e)}reveal()});
+   top();reveal();if(env.calm())d.put((k+.75)/6);else play(0,1,5000,v=>{if(!d.drag)d.put(v);else tween=null},()=>{})}
   board();step()}
 
  /* 6 表 */
- function table(){ask('思い出してから、|めくろう。','全部めくらなくてもいい。');const S=k=>'<svg viewBox="0 0 84 22" aria-hidden="true"><path d="M2 17H82'+[18,42,66].map(x=>k?'M'+(x-8)+' 17A8 8 0 0 1 '+(x+8)+' 17Z':'M'+(x-8)+' 17L'+x+' 4L'+(x+8)+' 17Z').join('')+'" fill="var(--wx-'+(k?'rise':'push')+')" stroke="var(--wx-'+(k?'rise':'push')+')" stroke-width="2.5"/></svg>';
+ function table(){ask('思い出してから、|めくろう。','日本付近の低気圧の、|南側の代表的な例。'.split('|').map(x=>'<span class="wx-ph">'+x+'</span>').join(''));const S=k=>'<svg viewBox="0 0 84 22" aria-hidden="true"><path d="M2 17H82'+[18,42,66].map(x=>k?'M'+(x-8)+' 17A8 8 0 0 1 '+(x+8)+' 17Z':'M'+(x-8)+' 17L'+x+' 4L'+(x+8)+' 17Z').join('')+'" fill="var(--wx-'+(k?'rise':'push')+')" stroke="var(--wx-'+(k?'rise':'push')+')" stroke-width="2.5"/></svg>';
   const R=[['暖気の<br>のぼり方','ゆるやかに<br>はい上がる','急に<br>おし上げられる'],['雲','乱層雲<br>横に広い','積乱雲<br>縦に高い'],['雨','広い所に<br>弱く、長く','せまい所に<br>強く、短く'],['通った後<br>の気温','上がる','下がる'],['風向き','南東→南西','南西→北西']];
-  pic.innerHTML='<table><thead><tr><td></td><th scope="col">温暖前線'+S(1)+'</th><th scope="col">寒冷前線'+S(0)+'</th></tr></thead><tbody>'+R.map(r=>'<tr><th scope="row">'+r[0]+'</th><td></td><td></td></tr>').join('')+'</tbody></table>'+cap('日本付近の低気圧の、南側の代表的な例。人数や気温は、説明用の数字。');
+  pic.innerHTML='<table><thead><tr><td></td><th scope="col">温暖前線'+S(1)+'</th><th scope="col">寒冷前線'+S(0)+'</th></tr></thead><tbody>'+R.map(r=>'<tr><th scope="row">'+r[0]+'</th><td></td><td></td></tr>').join('')+'</tbody></table>';
   pic.querySelectorAll('tbody tr').forEach((tr,i)=>[1,2].forEach(j=>{const td=tr.children[j];btn('めくる',()=>{td.innerHTML=R[i][j];const b=pic.querySelector('button');(b||body.querySelector('button')).focus({preventScroll:true})},'',td).setAttribute('aria-label',['','温暖','寒冷'][j]+'前線の、'+R[i][0].replace('<br>','')+'をめくる')}));
-  msg('<p>「寒冷前線が通過」と聞いたら、<b>家の中から</b>、窓の外と気温を見てみよう。</p>');btn('おわり',finishAll)}
+  msg('');btn('全部めくらなくても、つぎへ',last);
+  /* 家の上を寒冷前線が通る空を見ながら、終わる */
+  function last(){clear();pic.innerHTML=cv('wx-big')+cap('人数や気温は、説明用の数字。');const c=pic.querySelector('canvas'),d=new Drive(env,0,8/6);d.bind(c,'空を動かす');scenes=[new Town(env,c,d,{pos:()=>({w:null,c:.12+d.p*.75}),label:()=>''})];drives=[d];
+   ask('本物の前線を、|見つけよう。','');msg('<p>「寒冷前線が通過」と聞いたら、<b>家の中から</b>、窓の外と気温を見てみよう。</p>');btn('おわり',finishAll);top();title.focus({preventScroll:true});
+   if(env.calm())d.put(.5);else play(0,1,6000,v=>{if(!d.drag)d.put(v);else tween=null},()=>{})}}
  const finishAll=()=>onEnd();
  const STEPS=[riddle,push,why,solve,quiz,table];
  raf=requestAnimationFrame(frame);
  go(only==='check'?4:clamp(Math.floor(+start)||0,0,5));
- return()=>{if(dead)return;dead=true;cancelAnimationFrame(raf);timers.forEach(clearTimeout);timers.clear();scenes=[];drives=[];tween=null;root.remove()}
+ return()=>{if(dead)return;dead=true;watch.disconnect();cancelAnimationFrame(raf);timers.forEach(clearTimeout);timers.clear();scenes=[];drives=[];tween=null;root.remove()}
 }
 return{mount};
 })();
@@ -902,7 +965,7 @@ const lessonStep=id=>state.mapLesson?.[id];
 const keepLesson=(id,step)=>{const old=state.mapLesson;state.mapLesson={...old,[id]:step};if(!save())state.mapLesson=old};
 const openLesson=(id,only)=>{lessonRun={id,only};page='mapLesson'};
 function lessonPage(){
- return lessonFrame('<div class="lesson-top">'+btn('✕','why:close','plain x')+'<span class="lesson-count grow">'+esc(unitInfo(lessonRun.id).name)+'</span></div>','<div id="lessonHost"></div>','','has-lesson');
+ return lessonFrame('<div class="lesson-top">'+btn('✕','why:close','plain x')+'<span class="lesson-count grow">'+esc(unitInfo(lessonRun.id).name)+'</span></div>','<div id="lessonHost"></div>','','has-kit has-lesson');
 }
 function lessonMount(){
  lessonOff?.();lessonOff=null;const host=$('#lessonHost'),r=lessonRun;if(!host||!r)return;

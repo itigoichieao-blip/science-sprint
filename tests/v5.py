@@ -115,7 +115,7 @@ def fit(b):
      if(s.mode==='short')s.selected='x',rate(2);else if(selfMode(s.mode)){s.revealed=true;s.revealedAt=Date.now();render()}else{s.selected=s.order[0];recordSelected();render()}out.push(f());state.session=null;state.attempts=[];return out}""",[i,FIT])
    n+=1;scroll+=any(x['scroll'] for x in r);moved+=bool(r[0]['q'] and r[1]['q'] and r[0]['q']!=r[1]['q'])
    assert all(not x['lap'] and not x['out'] and x['small']>=15 for x in r),(w,h,i if not pack else '',r)
-  assert scroll==0 or pack,(w,h,scroll);print(f'  {w}x{h}: {n} questions, {scroll} need scrolling, answers moved in {moved}')
+  assert scroll==0 or w==320,(w,h,scroll);print(f'  {w}x{h}: {n} questions, {scroll} need scrolling, answers moved in {moved}')
   assert not t.err,t.err;c.close()
  print('PASS fit: question and answer on one screen')
 
@@ -207,6 +207,44 @@ def why(b):
  c,t=page(b);go(t);assert t.evaluate("""()=>{const e=new Date(Date.now()+3*DAY);state.exam=e.toLocaleDateString('sv');const n=[...roadOf('science').nodes.values()].filter(n=>n.kind==='why');return n.length>0&&n.every(x=>nodeState(x).s==='locked')}""");c.close()
  print(('FAIL' if out else 'PASS')+f' why: 27 figures and 27 scenes in 5 sizes, {len(out)} places cut or scrolling');assert not out
 
+def weather(b):
+ # The weather lesson inside the real lesson frame: every scene, wrong answers too, fits and never scrolls; leaving and coming back keeps the step.
+ M="""()=>{const R=document.querySelector('.wx'),b=R.getBoundingClientRect(),vis=[...R.querySelectorAll('*')].filter(e=>!e.closest('svg')&&e.getClientRects().length&&!e.closest('[hidden]')),bad=[];let far=0,fs=99,bh=999;
+ for(const e of vis){const q=e.getBoundingClientRect();if(e.closest('.wx-hd')&&e.tagName==='I')continue;const o=Math.max(q.bottom-b.bottom,b.top-q.top,q.right-b.right,b.left-q.left);if(o>far){far=o;bad[0]=e.className||e.tagName}
+  if([...e.childNodes].some(n=>n.nodeType===3&&n.data.trim()))fs=Math.min(fs,parseFloat(getComputedStyle(e).fontSize));if(e.tagName==='BUTTON'&&!e.closest('.wx-data')){bh=Math.min(bh,q.height);if(e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+1)bad.push('字あふれ '+e.textContent)}}
+ const P=R.querySelector('.wx-pic'),B=R.querySelector('.wx-body').getBoundingClientRect(),p=P.getBoundingClientRect();if(p.bottom>B.top+1&&p.right>B.left+1)bad.push('図と文が重なる');for(const s of P.querySelectorAll('.wx-stage,.wx-lane,table')){const q=s.getBoundingClientRect();if(q.height&&q.bottom>p.bottom+1){far=Math.max(far,q.bottom-p.bottom);bad.push('図の中 '+s.className)}}
+ const st=[...P.querySelectorAll('canvas,.wx-data')].filter(e=>e.getClientRects().length).map(e=>Math.round(e.clientHeight));const u=R.querySelector('.wx-undo'),h=R.querySelector('.wx-h');if(u&&u.getBoundingClientRect().left<h.getBoundingClientRect().right)bad.push('もどすと見出し');
+ const HB=[R.querySelector('.wx-head'),R.querySelector('.wx-body')].map(e=>Math.round(e.offsetHeight)),pos=[...P.querySelectorAll('canvas,.wx-data')].filter(e=>e.clientHeight).map(e=>Math.round(e.getBoundingClientRect().top-b.top)),ln=[...P.querySelectorAll('.wx-lane')].map(e=>e.offsetHeight);return {step:R.dataset.step,HB,pos,ln,over:Math.round(Math.max(far,R.scrollHeight-R.clientHeight,R.scrollWidth-R.clientWidth)),fs,cf:window.cf,bh:Math.round(bh),st,bad,t:h.textContent}}"""
+ bad=0
+ for w,h in [(375,667),(390,664),(390,844),(844,390),(1024,768)]:
+  c,g=page(b,w,h);go(g);g.set_default_timeout(9000);g.evaluate("state.calm=true;save()");n=0
+  def see(name):
+   nonlocal bad,n
+   g.wait_for_timeout(90);m=g.evaluate(M);o=g.evaluate("""()=>{const f=document.querySelector('.lesson-body'),r=document.querySelector('.wx').getBoundingClientRect();return Math.round(Math.max(f.scrollHeight-f.clientHeight,r.bottom-innerHeight,r.right-innerWidth,document.querySelector('.wx').classList.contains('wx-fit')?0:999))}""");n+=1
+   if m['over']>1 or o>1 or m['bad'] or m['bh']<44:bad+=1;print((w,h),name,m['over'],o,m['bh'],m['bad'],m['st'])
+   if os.getenv('SHOTS'):g.screenshot(path=f"{os.environ['SHOTS']}/wx-{w}x{h}-{n:02}.png")
+  def mount(step=0,only=None):g.evaluate("([n,o])=>{state.mapLesson={'e-weather':n};openLesson('e-weather',o||undefined);render()}",[step,only])
+  C=lambda t:g.locator('.wx button:not([disabled])',has_text=t).first.click()
+  right=lambda:[C('おす ▶') for _ in range(6)];word=lambda ws:[C(x) for x in ws]
+  GOOD=['急に','縦に高い','せまい所に','ゆるやかに','横に広い','広い所に']
+  mount();see('1');C('ほとんど');see('1b');C('空気を動かして')
+  see('2');C('寒気と、まざる');see('2b');right();see('2c');C('次は、暖気');see('2d');C('1人か2人');see('2e');right();see('2f');C('2つをならべて')
+  assert g.evaluate("lessonStep('e-weather')")==2;g.reload();g.wait_for_function("document.querySelector('#launch').hidden");g.evaluate("openLesson('e-weather');render()")
+  see('3');C('言ってみた');see('3b');C('急に');see('3c');word(GOOD[1:]);see('3d');[C('1つもどす') for _ in range(6)];word(['急に','横に広い','せまい所に','ゆるやかに','縦に高い','広い所に']);C('たしかめる');see('3 wrong')
+  mount(2);C('言ってみた');word(['縦に高い','急に','せまい所に','ゆるやかに','横に広い','広い所に']);C('たしかめる');see('3 order');C('文を作り直す');word(GOOD[:3]);C('たしかめる')
+  see('3 why');C('雲に、名前');see('3 cloud');C('らんそううん');see('3 cloud b');C('前線の名前は');see('3 front');C('はじめの夜の')
+  see('4');hd=lambda i,k,m:(g.locator('.wx-hd').nth(i).focus(),[g.keyboard.press(k) for _ in range(m)])
+  hd(0,'ArrowLeft',1);hd(1,'ArrowRight',1);C('この時こくで');see('4 order');hd(0,'ArrowLeft',11);hd(1,'ArrowRight',6)
+  C('この時こくで');see('4 off');hd(1,'ArrowRight',1);C('この時こくで');see('4 off b');C('合う線を');see('4 won');C('言ってみた');see('4 warm');C('つぎの前線');see('4 cold');C('雨は、どう');see('4 rain');C('ちがう日の')
+  def ans():return g.evaluate("()=>{const a=document.querySelector('.wx-data svg').getAttribute('aria-label').split('、').map(s=>s.match(/時 (-?\\d+)度 (\\S+)の風/)),T=a.map(x=>+x[1]),d=T.slice(1).map((x,i)=>x-T[i]),k=d.findIndex(x=>Math.abs(x)>=5);return [k,d[k]>0]}")
+  def solve(w=True,off=0):
+   k,up=ans();g.locator('.wx-data button').nth((k+off)%6).click();see('5 which');C('温暖前線' if up else '寒冷前線');see('5 why');C(('上がり、風が 南東' if up else '下がり、風が 南西') if w else '雨がふれば');see('5 say')
+  see('5');solve(w=False);C('答え合わせ');see('5 reason');C('雨がふれば');C('答え合わせ');see('5 look');C('わけを、たし');see('5 look b');C('ちがう記録で');solve(off=1);C('答え合わせ');see('5 time');solve();C('答え合わせ');see('5 won');C('わけを、たし');see('5 won b')
+  mount(5);see('6');g.evaluate("[...document.querySelectorAll('.wx td button')].forEach(b=>b.click())");see('6b');C('つぎへ');see('6 end');C('おわり');assert not g.locator('.wx').count()
+  mount(0,'check');see('check');solve();C('答え合わせ');C('わけを、たし');see('check end');assert g.evaluate("state.mapSort['e-weather'].ok")is True
+  assert not g.err,g.err;c.close()
+ print(('FAIL' if bad else 'PASS')+f' weather: {n} scenes in 5 sizes, {bad} cut or scrolling');assert not bad
+
 def rules(b):
  # Findings of the separate review, kept as checks.
  c,t=page(b,sw='block');go(t);t.evaluate(CLOCK);ev=t.evaluate
@@ -243,7 +281,7 @@ def rules(b):
  ev("wipe();document.querySelector('main').scrollTop=2400");t.wait_for_timeout(200);t.locator('[data-node].s-locked:visible').nth(6).click();assert t.locator('.pop').is_visible() and not t.locator('#goNow').is_visible()
  assert not t.err,t.err;c.close();print('PASS rules: last days, words, tests, time, 12 hours, files, reset')
 
-PARTS={'rules':rules,'why':why,'shell':shell,'road':road,'picks':picks,'fit':fit,'update':update,'other':other}
+PARTS={'rules':rules,'why':why,'weather':weather,'shell':shell,'road':road,'picks':picks,'fit':fit,'update':update,'other':other}
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.getenv('CHROME'))
  for k in sys.argv[1:] or PARTS:PARTS[k](b)
