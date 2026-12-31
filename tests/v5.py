@@ -127,8 +127,8 @@ def update(b):
   t.evaluate("""()=>{for(let d=6;d>=1;d--)for(const c of base.slice(d*4,d*4+7)){const R=Date.now;Date.now=()=>R()-d*DAY;const a={id:uid(),cardId:c.id,at:Date.now(),mode:'quiz',rating:d%3?2:0,correct:d%3>0,retry:false,answer:c.answer,seconds:9};state.attempts.push(a);schedule(a);Date.now=R}
    state.exam='2027-01-16';state.goal=15;state.mapFirst=['p-buoy'];state.mapFirstAt=5;state.mapLesson={'e-weather':0};state.vault={chests:[{id:'2026-12-30:1',rank:1,rolls:[true,false,false,false],reward:20,earnedAt:1,claimedAt:2}]};save();start('daily')}""")
   before=json.loads(t.evaluate('localStorage.getItem(KEY)'));xp,g=t.evaluate('[xp(),gems()]')
-  H.root=new;t.close();t=c.new_page();t.err=[];t.on('pageerror',lambda e:t.err.append(str(e)));t.on('dialog',lambda d:d.accept());t.goto(URL);t.wait_for_function("caches.has('science-sprint-v5.0.0')");t.wait_for_timeout(1500)
-  t.close();t=c.new_page();t.err=[];t.on('pageerror',lambda e:t.err.append(str(e)));t.on('dialog',lambda d:d.accept());go(t);assert t.evaluate('RELEASE')=='5.0.0';t.wait_for_function('cacheReady')
+  H.root=new;t.close();t=c.new_page();t.err=[];t.on('pageerror',lambda e:t.err.append(str(e)));t.on('dialog',lambda d:d.accept());t.goto(URL);t.wait_for_function("caches.has('science-sprint-v5.1.0')");t.wait_for_timeout(1500)
+  t.close();t=c.new_page();t.err=[];t.on('pageerror',lambda e:t.err.append(str(e)));t.on('dialog',lambda d:d.accept());go(t);assert t.evaluate('RELEASE')=='5.1.0';t.wait_for_function('cacheReady')
   after=json.loads(t.evaluate('localStorage.getItem(KEY)'));assert after==before,'record changed on opening'
   assert t.evaluate('[xp(),allGems()]')==[xp,g] and t.evaluate("goal()===15&&firstUnits()[0]==='p-buoy'&&nodeDone(roadNode('e-weather.why'))&&!!state.session")
   click(t,'nav:review');click(t,'resume');assert t.evaluate('page')=='study';click(t,'pause')
@@ -143,13 +143,13 @@ def update(b):
   # A later version replaces an idle page by itself, and waits while a lesson is open.
   nxt=tempfile.mkdtemp();shutil.copytree(new,nxt,dirs_exist_ok=True,ignore=shutil.ignore_patterns('.git'))
   for f in ['index.html','sw.js']:
-   p=os.path.join(nxt,f);x=open(p).read().replace('5.0.0','5.0.1')
+   p=os.path.join(nxt,f);x=open(p).read().replace('5.1.0','5.1.1')
    if f=='index.html':h=hashlib.sha256(x.encode()).hexdigest()
    else:x=re.sub(r'"index.html": "[0-9a-f]+"',f'"index.html": "{h}"',x)
    open(p,'w').write(x)
-  H.root=new;c,t=page(b,sw='allow');go(t);t.wait_for_function('cacheReady');t.evaluate("roadStart(nowNode('science').id)");H.root=nxt;t.evaluate('swRegistration.update()');t.wait_for_function('updateReady');assert t.evaluate("RELEASE==='5.0.0'&&page==='study'")
+  H.root=new;c,t=page(b,sw='allow');go(t);t.wait_for_function('cacheReady');t.evaluate("roadStart(nowNode('science').id)");H.root=nxt;t.evaluate('swRegistration.update()');t.wait_for_function('updateReady');assert t.evaluate("RELEASE==='5.1.0'&&page==='study'")
   with t.expect_navigation():click(t,'pause')
-  t.wait_for_function("RELEASE==='5.0.1'");assert t.evaluate('!!state.session')
+  t.wait_for_function("RELEASE==='5.1.1'");assert t.evaluate('!!state.session')
   c.close();shutil.rmtree(nxt)
  finally:H.root=new;shutil.rmtree(old)
  print('PASS update: v4.3.0 record kept, one reopening is enough, offline, way back, no change during a lesson')

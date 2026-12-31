@@ -1,14 +1,15 @@
 'use strict';
-const CACHE = 'science-sprint-v5.0.0';
-const CORE = ["./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./logo.webp", "./fx.js", "./why-kit.js", "./why-kit.css", "./vendor/pixi.min.js", "./assets/chest-0.webp", "./assets/chest-1.webp", "./assets/chest-2.webp", "./assets/chest-3.webp"];
+const CACHE = 'science-sprint-v5.1.0';
+const CORE = ["./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./logo.webp", "./fx.js", "./sync.js", "./why-kit.js", "./why-kit.css", "./vendor/pixi.min.js", "./assets/chest-0.webp", "./assets/chest-1.webp", "./assets/chest-2.webp", "./assets/chest-3.webp"];
 const indexURL = () => new URL('./index.html', self.registration.scope).href;
 const expected = {
-  "index.html": "7f7c0f212133e8a76f42793ca073cda2a190e8df2ce75a06833812a3f994a2cb",
+  "index.html": "a34a453b3f283114320fee0d0e246f21909209e7c7cd3c78505674100b3459eb",
   "manifest.webmanifest": "75ccff3393f6141096820e61a5fed796fb78ed479f05bad515d7b1528658774a",
   "icon-192.png": "e8e54585df4c7ce2e82e93412f248f5a994b48cba806459f32b545087e5d7255",
   "icon-512.png": "91491042639cbec18d21e9084c7687df6644f2e34db38bb664ed02d1da6d5b2a",
   "apple-touch-icon.png": "14ce848193f535d8cdfce82dc6454a832dade9b5e380b4dc5e75086007f40af0",
   "logo.webp": "984f84a38727c09414605de036772b8e6035b93e5f66cefabc7ddfd826759370",
+  "sync.js": "901307a3f383e5557b4c5e47f02973bc96d60c637b7a2cffc72ec292475a78f0",
   "fx.js": "d0d68747d4c11b5645cc0305af3d2a9f48fae9249269ef78bd82ff90ec353f22",
   "why-kit.js": "85ea4be867ca465026a600b9e094fb852af50c60fde3bb74591ffd4538edb6b4",
   "why-kit.css": "20eb441ef9addaee86af6a68872fc0c5221fc4dadcf6548bc7e5328d752f10d1",
@@ -38,7 +39,7 @@ self.addEventListener('install', event => event.waitUntil((async () => {
 })()));
 // Keep the version before this one for recovery; drop older ones. Learning records are not in these caches.
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
- const keep=[CACHE,'science-sprint-v4.3.0'];
+ const keep=[CACHE,'science-sprint-v5.0.0'];
  for(const k of await caches.keys())if(k.startsWith('science-sprint-')&&!keep.includes(k))await caches.delete(k);
  await self.clients.claim();
 })()));

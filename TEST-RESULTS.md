@@ -1,3 +1,12 @@
+# Science Sprint v5.1.0 — 2026-12-31 (JST)
+基準：main ce19d3d。Linux の Chromium / Playwright、localhost。合成データのみ。
+- sync.py（新規。置き場の代わりを試験の中で動かす）：つなぐまで通信0、2台の記録が同じになる、増えた分がなければ書かない、問題を解いている間は合わせない、電波なし、置き場の停止、同時の書きこみ、こわれたファイル、合わせられない記録、合かぎの期限切れと交換、読むだけの合かぎ、公開の置き場の拒否、記録の消去、やめる。暗号の鍵、呼び名、教材の文字が送る中身とバックアップに出ないこと。回答6000件で約250KB。
+- 本物の非公開の置き場：一覧と読み出しは、アプリのコードで2台分を確認。書きこみは、この環境からGitHubの書きこみAPIを使えないため git で代用した。
+- 前からの試験（v5.py の9部、blind / crystal / deep / fresh / merge / regression / seamless / transfer）：PASS。
+- 未検証：iPhone/iPad実機、Safari、本物の合かぎでの書きこみ。
+
+---
+
 # Science Sprint v5.0.0 — 2026-12-31 (JST)
 基準：main 3ddd7b0b30e2c38b6398baff52567243992bbaeb。Linux の Chromium / Playwright、localhost。リポジトリの試験は合成データのみ。
 - v5.py（新規）
