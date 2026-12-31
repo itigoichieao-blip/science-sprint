@@ -102,9 +102,117 @@ button:focus-visible{outline-offset:2px}
 .mapdone{display:grid;justify-items:center;text-align:center;gap:8px;padding:22px 0 14px}.mapdone .hexmark{width:126px;height:150px;animation:celebrate .5s ease-out}.turned p{display:flex;gap:8px;color:var(--ink)}.turned svg{color:var(--far)}
 .tellapart summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:700;color:var(--dark)}
 
-</style><meta name="science-sprint-release" content="science-sprint-release-4.2.0"><title>Science Sprint</title></head>
+/* v4.3.0 — two devices. */
+.merge-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}.merge-sum span{background:var(--pale);border-radius:12px;padding:9px 4px;font-size:13px}.merge-sum b{display:block;font-size:20px;color:var(--ink)}.merge-steps{margin:0;padding-left:1.4em;line-height:1.7}
+/* v4.3.0 — moving pictures, another way of asking, units to do first. */
+.why h2{font-size:19px;line-height:1.45}.why-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}button.chosen{background:var(--dark);color:var(--paper)}button.right{outline:3px solid var(--good);outline-offset:-3px}
+.why-pic{background:var(--bg);border-radius:14px;padding:8px;overflow:hidden}.why-pic svg{display:block;width:100%;height:auto}.why-pic text{fill:var(--ink);font-family:inherit}.why-pic text.w-on{fill:#fff}.why-pic text.w-ink{fill:#17384a}
+.why-note{margin-top:10px;min-height:4.8em;color:var(--ink)}.why-note b{display:block;color:var(--dark)}.why-move{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:10px;align-items:center;margin-top:6px}.why-move button{padding:9px 4px}.why-move input{width:100%;height:44px;accent-color:var(--far)}.why summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:700;color:var(--dark)}
+.w-line{fill:none;stroke:var(--ink);stroke-width:2.5}.w-live{fill:none;stroke:#e07b1f;stroke-width:5}.w-guide{stroke:var(--sub);stroke-width:1.5}.w-warm{fill:#f7c9a6}.w-cold{fill:#a9cdea}.w-rain{stroke:#2368a8;stroke-width:2.5}.w-cloud{fill:#eef2f5;stroke:#7d909c;stroke-width:2}.w-house{fill:#17384a}
+.w-water{fill:#8cc7ea}.w-surface{stroke:#2368a8;stroke-width:3}.w-clay{fill:#8a5a3c}.w-air{fill:#fff6e8}.w-down{fill:none;stroke:#b3261e;stroke-width:5}.w-up{fill:none;stroke:#0a6a55;stroke-width:5}.w-coil{fill:none;stroke:var(--far);stroke-width:4;stroke-linejoin:round}.w-bar{stroke:var(--ink);stroke-width:7}.w-bar2{fill:var(--ink)}.w-dot{fill:var(--ink)}.w-stand{fill:var(--sub)}
+.w-none{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:4 4}.w-hcl{fill:#d9a400}.w-salt{fill:#cfe6e8;stroke:#17384a;stroke-width:2.5}.w-naoh{fill:#2368a8}.w-acid{fill:#ffe272}.w-neutral{fill:#8fd19a}.w-base{fill:#8db9ee}.w-litred{fill:#e8747c}.w-litblue{fill:#6f8fd8}.w-solid{fill:#fff;stroke:#7d909c;stroke-width:2}.w-burn{fill:#2b2320;stroke:#9a7b66;stroke-width:2}
+.w-pipe{fill:none;stroke-width:11;stroke-linejoin:round;opacity:.45}.w-pipe.w-now{opacity:1}.w-gap{stroke:var(--bg);stroke-width:19}.w-blue{stroke:#3a6fc4}.w-red{stroke:#d1433b}.w-blue2{fill:#c5d7f5;stroke:#3a6fc4;stroke-width:2}.w-red2{fill:#f8cfcb;stroke:#d1433b;stroke-width:2}.w-organ{fill:var(--pale);stroke:var(--sub);stroke-width:2}rect.w-now{stroke-width:5}.w-bead-b,.w-bead-r,.w-bead-m{stroke:#fff;stroke-width:3}.w-bead-b{fill:#234f9c}.w-bead-r{fill:#b3261e}.w-bead-m{fill:#8a3f86}
+.w-low{fill:#b9c6cd}.w-gain{fill:#e07b1f}
+.w-sunray{fill:none;stroke:#e0a21f;stroke-width:4}.w-orbit{fill:none;stroke:var(--sub);stroke-dasharray:5 5;stroke-width:2}.w-earth{fill:#3196bc}.w-night{fill:#33465a}.w-moonlit{fill:#ffd86b}.w-moondark{fill:#3a4c60}.w-sky{fill:#13233a}.w-bulb2{fill:#ffd23f;stroke:#17384a;stroke-width:2.5}.w-bulb1{fill:#f6e7b0;stroke:#17384a;stroke-width:2.5}.w-bulb0{fill:#8d99a1;stroke:#17384a;stroke-width:2.5}
+.kind>b{display:block;font-size:19px;margin:4px 6px 10px}.kind dl{margin:0;display:grid;gap:6px}.kind dl div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;padding:8px 10px;border-radius:10px;background:var(--paper)}.kind dt{font-size:13px;color:var(--sub);font-weight:700}.kind dd{margin:0}.kind .changed{background:var(--pale);box-shadow:inset 4px 0 var(--spot)}
+.sort-item b{display:block;font-size:18px;line-height:1.4}.sort-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}.sort-pick button:disabled{opacity:.75}.sort-pick button.right:disabled{opacity:1}
+.first-pick summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:700}.first-pick h3{margin-top:10px;font-size:15px}.first-pick label{display:flex;align-items:center;gap:10px;min-height:44px}.first-pick input{width:22px;height:22px}
+.mapfields:has(button:nth-child(5)){grid-template-columns:repeat(5,minmax(0,1fr))}
+#main>.heading:first-child{margin-top:0}#main>.swap{display:block;margin-bottom:26px}
+#main .unit-grid>.why{margin-top:12px}@media(min-width:1000px){#main .unit-grid>.why{margin-top:0}.unit-grid.has-why{display:grid;grid-template-columns:minmax(260px,2fr) minmax(0,3fr);gap:16px;align-items:start}.unit-grid>.why{margin-top:0}}
+@media(min-width:760px){.why h2{font-size:22px}.why-note{font-size:18px}.lesson-frame.has-why{max-width:1080px}.lesson-frame.has-why .lesson-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:0 16px;align-content:start;grid-auto-rows:max-content}.lesson-frame.has-why .question{min-height:max-content}.lesson-frame.has-why .lesson-body>*{grid-column:1}.lesson-frame.has-why .lesson-body>.why{grid-column:2;grid-row:1/span 9;margin:0!important;align-self:start}.first-pick div{display:grid;grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:no-preference){.why-pic .w-now{transition:opacity .2s}}
+.w-rise{fill:none;stroke:#c4321c;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.w-push{fill:none;stroke:#1f5f9e;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.w-temp{fill:none;stroke:#e07b1f;stroke-width:3.5}.w-now-dot{fill:#e07b1f;stroke:var(--bg);stroke-width:2}.w-water2{fill:#3b8fd0}.w-man{fill:#d1433b}.w-sub{fill:#2368a8;opacity:.4}
+.why-say{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}.why-say small{display:block;color:var(--sub)}
+#lessonHost{--wx-top:0px}.has-lesson .lesson-actions{display:none}.lesson-frame.has-lesson{max-width:1080px}.lesson-card .primary{margin-top:8px}
+.case-pick{display:grid;gap:8px;margin-top:8px}.case-pick button{text-align:left;font-size:17px;line-height:1.45}.case-table{overflow-x:auto;margin-top:10px}.case-table table{width:100%;border-collapse:collapse;font-size:16px}.case-table :is(th,td){border:1px solid var(--line);padding:6px 8px;text-align:center;color:var(--ink)}.case-pic svg{max-width:560px;margin:auto}
+@media(max-width:999px){.unit-grid:has(.lesson-card){display:flex;flex-direction:column}.unit-grid>.lesson-card{order:-1;margin:0 0 12px!important}}
+.panel.lesson-card{margin-bottom:16px}
+.case-pick button:disabled,.why-opts button:disabled{opacity:.72}.case-pick button.right:disabled,.why-opts button.right:disabled{opacity:1}
+@media(min-width:760px){.why-pic svg{max-width:540px;margin:auto}}
+/* 天気と前線の体験。すべて .wx の下だけに効く */
+.wx{--wx-warm:#fbdcc3;--wx-warm2:#f6bf97;--wx-cold:#a9cdea;--wx-cold2:#8dbce2;--wx-dotw:#e2643a;--wx-dotc:#4b8cc4;--wx-cl:#fff;--wx-cl2:#b9c7d0;--wx-cl3:#eaeff2;--wx-edge:#7d909c;--wx-halo:#ffffffc0;--wx-rain:#1f5f9e;--wx-rise:#c4321c;--wx-push:#1f5f9e;--wx-ground:#c9d8c4;--wx-man:#17384a;--wx-um:#c23b6b;--wx-temp:#b9540a;--wx-real:#7f97a3;--wx-mark:#ffe3b8;--wx-night:#e3eaf0;--wx-btn:#fff;
+ container-type:inline-size;width:100%;color:var(--ink);font-size:17px;line-height:1.6;text-align:left;scroll-margin-top:var(--wx-top,72px)}
+@media(prefers-color-scheme:dark){.wx{--wx-warm:#5b3b2b;--wx-warm2:#74472f;--wx-cold:#1f4a6b;--wx-cold2:#17384f;--wx-dotw:#ff9d6b;--wx-dotc:#79b6e6;--wx-cl:#e3ebef;--wx-cl2:#aebdc6;--wx-cl3:#d3dde3;--wx-edge:#5f7380;--wx-halo:#0f1c24b0;--wx-rain:#a5d3f7;--wx-rise:#ff8a6b;--wx-push:#9ed0fa;--wx-ground:#2b3d38;--wx-man:#e8f1f4;--wx-um:#ffc94d;--wx-temp:#ffb067;--wx-real:#8fa5b0;--wx-mark:#5a4320;--wx-night:#21343f;--wx-btn:#0c2229}}
+.wx *{box-sizing:border-box}
+.wx p{margin:0 0 8px}
+.wx .wx-in{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);max-width:640px;margin:0 auto}
+.wx .wx-head{min-height:58px}
+.wx .wx-head:has(.wx-lead[hidden]){min-height:0}
+.wx .wx-h{font-size:21px;line-height:1.4;margin:0;color:var(--ink);font-weight:700}
+.wx .wx-h:focus:not(:focus-visible){outline:0}
+.wx .wx-lead,.wx .wx-cap{font-size:15px;line-height:1.5;color:var(--sub);margin:0}
+.wx .wx-cap{margin:4px 2px 0}
+.wx .wx-ph{display:inline-block}
+.wx button{font:inherit;min-height:48px;min-width:48px;margin:0;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);padding:6px 12px;cursor:pointer;touch-action:manipulation;box-shadow:none}
+.wx button:focus-visible,.wx canvas:focus-visible,.wx .wx-h:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.wx button:disabled{opacity:.4;cursor:default}
+.wx button.wx-go{width:100%;background:var(--dark);border-color:var(--dark);color:var(--wx-btn);font-weight:700;margin-top:4px}
+.wx button.wx-sub{width:100%;margin-top:8px}
+.wx .wx-stage{position:relative;border-radius:14px;overflow:hidden;background:var(--paper)}
+.wx .wx-stage+.wx-stage{margin-top:8px}
+.wx canvas{display:block;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.wx canvas[tabindex="0"]{cursor:grab}
+.wx .wx-big{height:292px}.wx .wx-half{height:138px}.wx .wx-sky{height:172px}.wx .wx-rec0{height:132px}.wx .wx-rec{height:160px}
+.wx .wx-guess{position:absolute;left:33%;right:8px;top:10px;display:grid;gap:8px}
+.wx .wx-guess button{display:flex;align-items:center;gap:10px;font-weight:700;text-align:left}
+.wx .wx-guess svg{flex:none;width:28px;height:28px}
+.wx .wx-move{display:grid;grid-template-columns:1fr 1.6fr;gap:8px;margin-bottom:8px}
+.wx .wx-opts{display:grid;gap:8px;margin:4px 0 8px}
+.wx .wx-two{grid-template-columns:1fr 1fr}.wx .wx-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wx .wx-three button{padding:4px;font-size:15px;line-height:1.35}
+.wx .wx-say{background:var(--pale);border-radius:12px;padding:9px 13px}
+.wx .wx-why{border-left:4px solid var(--brand);padding-left:12px;margin:2px 0 10px}
+.wx .wx-why p{margin:0 0 5px}
+.wx .wx-hint{color:var(--bad);font-weight:700}
+.wx .wx-pair{display:grid;gap:4px}
+.wx .wx-lane{font-size:15px;line-height:1.75;padding:3px 2px;border-radius:8px}
+.wx .wx-lane.wx-no{box-shadow:inset 4px 0 var(--bad);padding-left:10px}
+.wx .wx-lane.wx-yes{box-shadow:inset 4px 0 var(--good);padding-left:10px}
+.wx .wx-slot{display:inline-block;min-width:4.6em;text-align:center;border-bottom:3px solid var(--brand);font-weight:700;line-height:1.5;padding:0 5px;margin:0 2px}
+.wx .wx-slot.wx-empty{border-bottom-style:dashed;color:var(--sub);font-weight:400}
+.wx .wx-slot.wx-now{background:var(--wx-mark);color:var(--ink);border-radius:6px 6px 0 0}
+.wx .wx-lines{position:relative;padding:96px 0 0;touch-action:pan-y;cursor:ew-resize;border-radius:14px;overflow:hidden;background:var(--paper);user-select:none;-webkit-user-select:none}
+.wx .wx-hd{position:absolute;width:108px;margin-left:-54px;height:48px;display:grid;place-items:center;border-radius:12px;color:#fff;font-weight:700;font-size:15px;white-space:nowrap;cursor:grab;touch-action:pan-y}
+.wx .wx-hd:focus-visible{outline:3px solid var(--ink);outline-offset:-4px}
+.wx .wx-hd i{position:absolute;left:calc(50% - 1.5px + var(--wx-dx,0px));width:3px;pointer-events:none}
+.wx .wx-hd i{top:100%;height:var(--wx-ln)}
+.wx .wx-hw{top:0;background:#b52d18}.wx .wx-hw i{background:repeating-linear-gradient(var(--wx-rise) 0 7px,transparent 7px 11px)}
+.wx .wx-hc{top:48px;background:#1f5f9e}.wx .wx-hc i{background:var(--wx-push)}
+.wx .wx-won{padding-top:52px;cursor:default}.wx .wx-won .wx-hd{height:26px;border-radius:8px;cursor:default}.wx .wx-won .wx-hc{top:26px}
+.wx .wx-data{position:relative;background:var(--paper);border-radius:14px;overflow:hidden}
+.wx .wx-data svg{display:block;width:100%;height:226px}
+.wx .wx-data text{fill:var(--ink);font-family:inherit}
+.wx .wx-data button{position:absolute;top:0;height:100%;min-width:0;border-radius:8px;border:2px solid transparent;background:none;padding:0}
+.wx .wx-data button:disabled{opacity:1}
+.wx .wx-data b{position:absolute;top:0;width:3px;margin-left:-1.5px;height:100%;background:var(--brand);pointer-events:none}
+.wx .wx-picks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.wx .wx-picks button{font-size:15px;padding:4px 12px}
+.wx table{border-collapse:collapse;width:100%;table-layout:fixed;background:var(--paper);border-radius:14px;margin:0 0 8px}
+.wx th,.wx td{border-bottom:1px solid var(--line);padding:5px 4px;text-align:center;line-height:1.35;font-size:16px;height:60px;font-weight:400}
+.wx thead th{font-weight:700}
+.wx tbody th{font-size:15px;color:var(--sub)}
+.wx th:first-child,.wx td:first-child{width:23%}
+.wx td button{width:100%}
+.wx th svg{display:block;width:84px;height:auto;margin:2px auto 0}
+.wx [hidden]{display:none!important}
+@container(min-width:700px){
+ .wx .wx-in{max-width:760px}.wx .wx-h{font-size:26px}
+ .wx .wx-rec{height:215px}
+ .wx .wx-big{height:430px}.wx .wx-half{height:290px}.wx .wx-sky{height:290px}.wx .wx-rec0{height:170px}
+ .wx .wx-pair{grid-template-columns:1fr 1fr;gap:16px}
+}
+@container(min-width:940px){
+ .wx .wx-in{max-width:1080px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:10px 24px}
+ .wx .wx-pic{grid-row:1/3}
+ .wx .wx-big{height:500px}
+ .wx .wx-wide{display:block}
+ .wx .wx-wide .wx-body{max-width:760px;margin:10px auto 0}
+}
+
+</style><meta name="science-sprint-release" content="science-sprint-release-4.3.0"><title>Science Sprint</title></head>
 <body><div id="launch" hidden aria-label="Science Sprint 起動中"><div class="launch-core"><div class="orbit"></div><div class="hex3d"><div class="hex face"></div><div class="hex back"></div><div class="hex edge"></div></div><div class="pulse"></div></div><h1>Science <em>Sprint.</em></h1><p>知る、その先へ。</p><div class="loadline"></div><button id="skip" class="plain">スキップ</button></div>
-<div class="shell"><aside id="sidebar"><div class="brand"><img src="./icon-192.png" alt=""><div>Science <em>Sprint.</em><small>理科・国語・算数</small></div></div><nav id="nav" aria-label="メインナビゲーション"></nav><div class="sidefoot"><span class="dot"></span> <span id="offlineDesktop">オフライン準備中</span><small>データはこの端末に保存</small></div></aside><div class="workspace"><header><div class="mobilebrand"><img src="./icon-192.png" alt="">Science <em>Sprint.</em></div><div id="topStats"></div></header><main id="main" tabindex="-1"><div class="panel stack"><h2>学習を準備しています</h2><p>画面が切り替わらない場合は再読み込みしてください。保存データは削除しないでください。</p><button class="primary" onclick="location.reload()">再読み込み</button><noscript>JavaScriptを有効にしてください。</noscript></div></main><footer>Science Sprint · Web v4.2.0</footer></div></div><div id="toast" role="status" aria-live="polite"></div><input type="file" id="file" hidden><script>
+<div class="shell"><aside id="sidebar"><div class="brand"><img src="./icon-192.png" alt=""><div>Science <em>Sprint.</em><small>理科・国語・算数</small></div></div><nav id="nav" aria-label="メインナビゲーション"></nav><div class="sidefoot"><span class="dot"></span> <span id="offlineDesktop">オフライン準備中</span><small>データはこの端末に保存</small></div></aside><div class="workspace"><header><div class="mobilebrand"><img src="./icon-192.png" alt="">Science <em>Sprint.</em></div><div id="topStats"></div></header><main id="main" tabindex="-1"><div class="panel stack"><h2>学習を準備しています</h2><p>画面が切り替わらない場合は再読み込みしてください。保存データは削除しないでください。</p><button class="primary" onclick="location.reload()">再読み込み</button><noscript>JavaScriptを有効にしてください。</noscript></div></main><footer>Science Sprint · Web v4.3.0</footer></div></div><div id="toast" role="status" aria-live="polite"></div><input type="file" id="file" hidden><script>
 (function(){const l=document.getElementById('launch'), b=document.getElementById('skip');let t;
  function hide(){clearTimeout(t);l.classList.remove('launch-active');l.classList.add('gone');l.hidden=true;}
  function show(){clearTimeout(t);l.hidden=false;l.classList.remove('gone','launch-active');void l.offsetHeight;l.classList.add('launch-active');t=setTimeout(hide,window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?80:900);}
@@ -122,7 +230,7 @@ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fresh=()=>({version:3,attempts:[],custom:[],session:null,exam:'',sound:false});
 let state=fresh(), base=[], cards=[], page='home', category='', cacheReady=false, storageOK=true, importMode='backup', noticeTimer, result=null, timer=null;
 let loadError='';
-const RELEASE='4.2.0', CACHE='science-sprint-v4.2.0';
+const RELEASE='4.3.0', CACHE='science-sprint-v4.3.0';
 let swRegistration=null;
 const subjects={science:'理科',japanese:'国語',math:'算数'};
 const groups={science:CATS,japanese:['漢字の読み','漢字の書き','語彙','同音異義語','対義語、類義語','四字熟語','慣用句','ことわざ'],math:['公式','公式の成立条件','単位換算','頻出数値','その他の短時間暗記事項']};
@@ -300,7 +408,7 @@ function blindList(){
 }
 // 理科の地図 (v4.2.0). Everything shown is derived from existing answers; only the chosen place (mapUnit) is stored.
 // Words sort cards on the device, so personal cards are never listed in this public file. First match wins.
-const MAP_FIELDS=['生物','地学','化学','物理'];
+const MAP_FIELDS=['生物','地学','化学','物理'], FIRST='先に';
 const UNITS=[
 {id:'b-act',f:'生物',name:'動物の行動と実験',re:/色識別|色紙|灰色|色覚|ミツバチ/,a:'変える条件',b:'そろえる条件',rows:[['どうする','1つだけ変える','ぜんぶ同じにする'],['例','紙の色','紙の大きさ・におい・置き方']],why:'2つ同時に変えると、どちらのせいで結果が変わったのか分からない。',ask:'実験で、変える条件を1つだけにするのはなぜ？',tell:'結果のちがいが、その条件のせいだと言えるようにするため。'},
 {id:'b-eco',f:'生物',name:'食べる・食べられる関係と数',re:/食物連鎖|個体数|標識|増殖グラフ|倍ずつ|イナゴ|分解|雑草/,a:'生産者',b:'消費者',rows:[['養分','光合成で自分で作る','ほかの生き物を食べる'],['例','植物','草食動物・肉食動物'],['数','ふつう多い','上の段階ほど少ない']],why:'食べた養分の多くは生きるために使われ、上の段階へは一部しか伝わらない。',ask:'草食動物が急に減ると、植物と肉食動物の数は、はじめどう変わる？',tell:'植物は食べられにくくなって増え、肉食動物はえさが足りずに減る。'},
@@ -340,7 +448,7 @@ function unitOf(c){
 // Cards of one unit; a concept's extra why/approach cards stay with the older deep mode.
 function inUnit(id){if(unitRef!==cards){unitRef=cards;unitCards=new Map();for(const c of cards)if(subject(c)==='science'&&!c.learningRole){const k=unitOf(c);if(!unitCards.has(k))unitCards.set(k,[]);unitCards.get(k).push(c)}}return unitCards.get(id)||[]}
 const unitInfo=id=>unitIndex.get(id)||(MAP_FIELDS.includes(String(id).slice(2))&&String(id).startsWith('x-')?{id,f:id.slice(2),name:'そのほかの'+id.slice(2)}:null);
-const fieldUnits=f=>[...UNITS.filter(u=>u.f===f),unitInfo('x-'+f)].filter(u=>inUnit(u.id).length);
+const fieldUnits=f=>f===FIRST?firstUnits().map(unitInfo):[...UNITS.filter(u=>u.f===f),unitInfo('x-'+f)].filter(u=>inUnit(u.id).length);
 // 0 not recalled yet / 1 recalled once / 2 recalled on another day / -1 missed and not yet recovered.
 function cardLevel(id){const a=attempts(id).at(-1);return !a?0:unresolved(id)?-1:a.stage>=2?2:a.stage===1?1:0}
 function unitStat(id){const xs=inUnit(id),n=v=>xs.filter(c=>cardLevel(c.id)===v).length;return {total:xs.length,far:n(2),near:n(1),miss:n(-1),none:n(0)}}
@@ -366,7 +474,8 @@ function troubled(id){const miss=inUnit(id).map(c=>cardLevel(c.id)===2?0:new Set
 function suggestUnit(){
  const all=MAP_FIELDS.flatMap(fieldUnits).map(u=>({u,t:troubled(u.id),n:unitNext(u.id)})).filter(v=>v.n.ids.length);
  const hard=all.filter(v=>v.t).sort((a,b)=>b.t-a.t)[0];if(hard)return {...hard,why:'つまずいたカードが '+hard.t+'枚'};
- const due=all.filter(v=>v.n.kind==='back').sort((a,b)=>b.n.ids.length-a.n.ids.length)[0];return due?{...due,why:'もう一度の日が来ています'}:null;
+ const due=all.filter(v=>v.n.kind==='back').sort((a,b)=>b.n.ids.length-a.n.ids.length)[0];if(due)return {...due,why:'もう一度の日が来ています'};
+ const first=firstUnits().map(id=>all.find(v=>v.u.id===id)).find(Boolean);return first?{...first,why:'先にやる単元です'}:null;
 }
 let mapField='',mapUnit='',mapRun=null,mapSay=false,mapBack=null;
 const hereUnit=()=>{const u=unitInfo(state.mapUnit);return u&&inUnit(u.id).length?u:null};
@@ -374,7 +483,7 @@ const mapSession=()=>state.session?.map?state.session:null;
 // The hexagon fills upward: pale for one recall, full colour once it held on another day.
 function hexMark(id,big=''){
  const s=unitStat(id),far=s.far/s.total,near=(s.far+s.near)/s.total,h=92;
- return '<svg class="hexmark '+big+'" viewBox="0 0 84 100" aria-hidden="true"><defs><clipPath id="hx-'+esc(id)+big+'"><path d="M42 4 80 26v48L42 96 4 74V26Z"/></clipPath></defs><path class="hx-bg" d="M42 4 80 26v48L42 96 4 74V26Z"/><g clip-path="url(#hx-'+esc(id)+big+')"><rect class="hx-near" x="0" width="84" y="'+(96-h*near)+'" height="'+(h*near)+'"/><rect class="hx-far" x="0" width="84" y="'+(96-h*far)+'" height="'+(h*far)+'"/></g><path class="hx-line" d="M42 4 80 26v48L42 96 4 74V26Z"/>'+(s.far===s.total?'<path class="hx-check" d="m27 51 11 11 21-23"/>':'')+'</svg>';
+ return '<svg class="hexmark '+big+'" viewBox="0 0 84 100" aria-hidden="true"><defs><clipPath id="hx-'+esc(id)+big+'"><path d="M42 4 80 26v48L42 96 4 74V26Z"/></clipPath></defs><path class="hx-bg" d="M42 4 80 26v48L42 96 4 74V26Z"/><g clip-path="url(#hx-'+esc(id)+big+')"><rect class="hx-near" x="0" width="84" y="'+(96-h*near)+'" height="'+(h*near)+'"/><rect class="hx-far" x="0" width="84" y="'+(96-h*far)+'" height="'+(h*far)+'"/></g><path class="hx-line" d="M42 4 80 26v48L42 96 4 74V26Z"/>'+(s.far===s.total&&sorted(id)?'<path class="hx-check" d="m27 51 11 11 21-23"/>':'')+'</svg>';
 }
 const statText=s=>s.far+s.near+s.miss===0?'これから（'+s.total+'枚）':'別の日もできた '+s.far+' / '+s.total;
 function herePanel(home=false){
@@ -389,22 +498,22 @@ function herePanel(home=false){
 }
 const mapHomePanel=()=>cards.some(c=>subject(c)==='science')?'<div class="heading"><h2>理科の地図</h2></div>'+herePanel(true)+'<small class="swap">地図をやる日は、「今日の5問」の代わりにします。</small>':'';
 function mapPage(){
- const here=hereUnit();if(!mapField)mapField=here?.f||suggestUnit()?.u.f||MAP_FIELDS[0];
+ const here=hereUnit();if(!mapField||mapField===FIRST&&!firstUnits().length)mapField=firstUnits().length?FIRST:here?.f||suggestUnit()?.u.f||MAP_FIELDS[0];
  const us=fieldUnits(mapField),x=[15,33,48,33],H=112,pts=us.map((_,i)=>x[i%4]+','+(i*H+50)).join(' ');
  return '<div class="mapbar">'+btn('← ホーム','nav:home','plain')+'<h1>理科の地図</h1></div>'+herePanel()+
- '<div class="mapfields" role="group" aria-label="分野">'+MAP_FIELDS.map(f=>'<button data-act="map:field:'+f+'" class="'+(f===mapField?'primary':'secondary')+'" aria-pressed="'+(f===mapField)+'">'+f+'</button>').join('')+'</div>'+
+ '<div class="mapfields" role="group" aria-label="分野">'+[...(firstUnits().length?[FIRST]:[]),...MAP_FIELDS].map(f=>'<button data-act="map:field:'+f+'" class="'+(f===mapField?'primary':'secondary')+'" aria-pressed="'+(f===mapField)+'">'+f+'</button>').join('')+'</div>'+
  '<p class="mapkey"><span><i class="k0"></i>これから</span><span><i class="k1"></i>思い出せた</span><span><i class="k2"></i>別の日もできた</span></p>'+
  '<div class="trail" style="height:'+(us.length*H)+'px"><svg viewBox="0 0 100 '+(us.length*H)+'" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+pts+'"/></svg>'+
- us.map((u,i)=>{const s=unitStat(u.id),n=unitNext(u.id),isHere=here?.id===u.id;return '<button class="stop'+(isHere?' is-here':'')+'" style="top:'+(i*H)+'px;left:calc('+x[i%4]+'% - 42px)" data-act="map:unit:'+u.id+'">'+hexMark(u.id)+'<span>'+(isHere?'<em>いまここ</em>':'')+'<b>'+esc(u.name)+'</b><small>'+esc(statText(s))+'</small>'+(n.kind==='back'?'<small class="ready">もう一度の日</small>':'')+'</span></button>'}).join('')+'</div>';
+ us.map((u,i)=>{const s=unitStat(u.id),n=unitNext(u.id),isHere=here?.id===u.id;return '<button class="stop'+(isHere?' is-here':'')+'" style="top:'+(i*H)+'px;left:calc('+x[i%4]+'% - 42px)" data-act="map:unit:'+u.id+'">'+hexMark(u.id)+'<span>'+(isHere?'<em>いまここ</em>':'')+'<b>'+esc(u.name)+'</b><small>'+esc(statText(s))+'</small>'+(n.kind==='back'?'<small class="ready">もう一度の日</small>':'')+'</span></button>'}).join('')+'</div>'+firstPanel();
 }
 function unitPage(){
  const u=unitInfo(mapUnit);if(!u||!inUnit(u.id).length){page='map';return mapPage()}
  const s=unitStat(u.id),n=unitNext(u.id),t=troubled(u.id),live=mapSession()?.map===u.id,ch=challengeCard(u.id),won=inUnit(u.id).filter(c=>blindLast(c.id,'transfer')?.rating===2).length;
- return '<div class="mapbar">'+btn('← 地図','nav:map','plain')+'<h1>'+esc(u.name)+'</h1></div><section class="panel unit-top">'+hexMark(u.id,'big')+'<div><h2>'+esc(statText(s))+'</h2><p>'+[s.near?'思い出せた '+s.near+'枚':'',s.miss?'もう一度 '+s.miss+'枚':'',s.none?'これから '+s.none+'枚':''].filter(Boolean).join('　')+'</p>'+(t?'<small>つまずいたカードが '+t+'枚。順番に越えよう。</small>':'')+'</div></section>'+
+ return '<div class="mapbar">'+btn('← 地図','nav:map','plain')+'<h1>'+esc(u.name)+'</h1></div><section class="panel unit-top">'+hexMark(u.id,'big')+'<div><h2>'+esc(statText(s))+'</h2><p>'+[s.near?'思い出せた '+s.near+'枚':'',s.miss?'もう一度 '+s.miss+'枚':'',s.none?'これから '+s.none+'枚':''].filter(Boolean).join('　')+'</p>'+(t?'<small>つまずいたカードが '+t+'枚。順番に越えよう。</small>':'')+'</div></section><div class="unit-grid'+(WHY[u.id]||LESSONS[u.id]?' has-why':'')+'"><div>'+
  '<section class="panel stack"><h2>越え方</h2><ol class="steps">'+STEPS.map((x,i)=>'<li class="'+(n.ids.length&&n.step===i+1?'now':'')+'"'+(n.ids.length&&n.step===i+1?' aria-current="step"':'')+'><i>'+(i+1)+'</i><span>'+x+(n.ids.length&&n.step===i+1?'<small>つぎの1つ</small>':'')+'</span></li>').join('')+'</ol>'+
- (live?btn('つづきから','resume'):n.ids.length?btn(nextLabel(n),'map:go:'+u.id):'<p class="rest"><b>'+esc(nextLabel(n))+'</b>'+(n.kind==='wait'?'<br>時間をあけて思い出すと、おぼえているか確かめられます。':'')+'</p>')+'</section>'+
+ (live?btn('つづきから','resume'):n.ids.length?btn(nextLabel(n),'map:go:'+u.id):'<p class="rest"><b>'+esc(nextLabel(n))+'</b>'+(n.kind==='wait'?'<br>時間をあけて思い出すと、おぼえているか確かめられます。':'')+'</p>')+(sortReady(u.id)&&!live?btn('ちがう聞き方で、たしかめる','map:sort:'+u.id,'secondary',!storageOK):'')+'</section>'+
  (ch?'<section class="panel stack"><h2>応用に挑戦</h2><p>やるかどうかは自分で決める。1問だけ、点数はつかない。'+(won?'<br>これまでに '+won+'問、自分でできたと記録。':'')+'</p>'+btn('1問やってみる','map:challenge:'+u.id,'secondary',!storageOK)+'</section>':'')+
- (u.rows?'<section class="panel"><details class="tellapart"><summary>「'+esc(u.a)+'」と「'+esc(u.b)+'」のちがいを見る</summary>'+compareTable(u)+'</details></section>':'');
+ (u.rows?'<section class="panel"><details class="tellapart"><summary>「'+esc(u.a)+'」と「'+esc(u.b)+'」のちがいを見る</summary>'+compareTable(u)+'</details></section>':'')+'</div>'+whyPanel(u.id)+'</div>';
 }
 const compareTable=u=>'<div class="versus"><table><thead><tr><td></td><th scope="col">'+esc(u.a)+'</th><th scope="col">'+esc(u.b)+'</th></tr></thead><tbody>'+u.rows.map(r=>'<tr><th scope="row">'+esc(r[0])+'</th><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>').join('')+'</tbody></table></div><p class="because"><b>なぜ</b>'+esc(u.why)+'</p>';
 function challengeCard(id){const last=c=>blindLast(c.id,'transfer');return inUnit(id).filter(c=>insightFor(c)&&attempts(c.id).length&&newDay(last(c))).sort((a,b)=>(last(a)?.rating===2)-(last(b)?.rating===2)||(last(a)?.at||0)-(last(b)?.at||0))[0]}
@@ -413,8 +522,8 @@ const stepHead=(n,label)=>'<div class="lesson-top">'+btn('← 地図','map:quit'
 function comparePage(){
  const r=mapRun,u=r&&unitInfo(r.unit);if(!u){page='map';return mapPage()}
  const miss=r.missed.map(lookup).filter(Boolean);
- return lessonFrame(stepHead(2,'2 ちがいとなぜ'),'<section class="question panel"><small>'+esc(u.name)+'</small><h2>'+(u.rows?esc(u.a)+' と '+esc(u.b):'つまずいた所を見る')+'</h2></section>'+(u.rows?'<section class="panel">'+compareTable(u)+'</section>':'')+
- miss.map(c=>'<section class="panel stack missed"><small>さっきの問題</small><b>'+esc(c.prompt)+'</b><p><b>'+esc(c.answer)+'</b><br>'+esc(c.explanation)+'</p>'+(insightFor(c)?'<p><b>最初に見ること：</b>'+esc(insightFor(c).cue)+'</p>'+diagramRelation(insightFor(c)):'')+'</section>').join(''),btn('かくして、言ってみる','map:say'));
+ return lessonFrame(stepHead(2,'2 ちがいとなぜ'),'<section class="question panel"><small>'+esc(u.name)+'</small><h2>'+(u.rows?esc(u.a)+' と '+esc(u.b):'つまずいた所を見る')+'</h2></section>'+(u.rows&&tableLater(u)===null?'<section class="panel">'+compareTable(u)+'</section>':'')+
+ miss.map(c=>'<section class="panel stack missed"><small>さっきの問題</small><b>'+esc(c.prompt)+'</b><p><b>'+esc(c.answer)+'</b><br>'+esc(c.explanation)+'</p>'+(insightFor(c)?'<p><b>最初に見ること：</b>'+esc(insightFor(c).cue)+'</p>'+diagramRelation(insightFor(c)):'')+'</section>').join('')+whyPanel(u.id)+(tableLater(u)||''),btn('かくして、言ってみる','map:say'),WHY[u.id]?'has-why':'');
 }
 function sayPage(){
  const r=mapRun,u=r&&unitInfo(r.unit);if(!u){page='map';return mapPage()}
@@ -435,6 +544,7 @@ function mapFinish(s,results){
  const recovered=results.filter(a=>a.rating===2&&a.independent&&attempts(a.cardId).some(v=>!v.retry&&v.rating<2&&day(v.at)!==day(a.at))&&s.mapMissed.includes(a.cardId)).map(a=>a.cardId);
  mapRun={unit:s.map,ids:s.queue.map(q=>q.id),missed,before:s.mapBefore,recovered};mapSay=false;
  page=missed.length||s.mapKind==='first'?'mapCompare':'mapDone';
+ if(page==='mapDone'&&sortReady(s.map))openSort(s.map,'run');
 }
 function mapAction(a){
  const [,what,id]=a.split(':');
@@ -442,6 +552,7 @@ function mapAction(a){
  if(what==='unit'){if(unitInfo(id)){mapUnit=id;page='unit';render();window.scrollTo(0,0)}return}
  if(what==='quit'){page='map';render();return}
  if(!storageOK)return toast(loadError);
+ if(what==='sort'){if(sortReady(id)){openSort(id,'unit');render()}return}
  if(what==='go'){
   const n=unitInfo(id)&&unitNext(id);if(!n?.ids.length)return;
   if(n.kind==='again'){if(!leaveSession())return;state.mapUnit=id;save();mapRun={unit:id,ids:n.ids,missed:n.ids,before:unitStat(id),recovered:[]};mapSay=false;page='mapCompare';render();return}
@@ -465,6 +576,902 @@ function mapRetry(){
  openSession({map:r.unit,mapPhase:'say',mapIds:r.ids,mapBefore:r.before,mapRecovered:r.recovered,mixed:true,recallIds,mode:methodFor(queue[0],recallIds),queue});
 }
 
+// Two devices, one record (v4.3.0). A file from the other device is added to this one; nothing already here is dropped.
+const UNDO=KEY+'-before-merge', byTime=(a,b)=>a.at-b.at||(a.id<b.id?-1:a.id>b.id?1:0), copy=x=>JSON.parse(JSON.stringify(x));
+const reviewFields=['stage','status','due','tomorrow','independent','priorReveal'];
+function mergeState(mine,other){
+ mine=copy(mine);other=copy(other);
+ const out={...mine,version:3};
+ // Cards: a newer pack version wins. The same card with another question or answer stops the merge.
+ const packs=new Map((mine.packs||[]).map(p=>[p.id,p])),newPacks=[];
+ for(const p of other.packs||[]){const m=packs.get(p.id);if(!m)newPacks.push(p);if(!m||p.version>m.version)packs.set(p.id,p)}
+ const custom=new Map(mine.custom.map(c=>[c.id,c]));
+ for(const c of other.custom){
+  const m=custom.get(c.id);
+  if(m&&['prompt','answer','options','acceptedAnswers','packId'].some(k=>JSON.stringify(m[k])!==JSON.stringify(c[k])))throw Error('同じ番号で中身のちがう教材があります。記録は変えていません');
+  if(!m||(c.packVersion||0)>(m.packVersion||0))custom.set(c.id,c);
+ }
+ out.custom=[...custom.values()];
+ if(packs.size)out.packs=[...packs.values()];
+ out.focus=unique([...(mine.focus||[]),...newPacks.flatMap(p=>p.pins||[])]);
+ // Answers: union by id. An answer still being given on the other device comes with a later file.
+ const A=new Map(mine.attempts.map(a=>[a.id,a])),B=new Map(other.attempts.filter(a=>!a.pending).map(a=>[a.id,a])),all=new Map(A);
+ for(const [id,b] of B)if(!A.has(id)||A.get(id).pending)all.set(id,b);
+ const seen=new Map();for(const x of [...(mine.exposures||[]),...(other.exposures||[])])seen.set(x.id+'|'+x.at,{id:x.id,at:x.at});
+ const open=other.session,shownNow=open?.revealed&&!open.committed&&open.queue?.[open.pos];
+ if(shownNow&&Number.isFinite(open.revealedAt))seen.set(shownNow.id+'|'+open.revealedAt,{id:shownNow.id,at:open.revealedAt});
+ const exposures=[...seen.values()].sort(byTime);
+ // One concept is reviewed together, so its history is settled together.
+ const known=new Map([...base,...out.custom].map(c=>[c.id,c])),root=id=>parentId(known.get(id))||id,groups=new Map();
+ for(const a of [...all.values()].sort(byTime)){const r=root(a.cardId);if(!groups.has(r))groups.set(r,[]);groups.get(r).push(a)}
+ for(const [r,rows] of groups){
+  const newHere=rows.some(a=>!A.has(a.id)),newThere=rows.some(a=>!B.has(a.id)&&!a.pending);
+  if(!newHere)continue;
+  if(!newThere){for(const a of rows)if(B.has(a.id))all.set(a.id,B.get(a.id));continue}
+  replay(rows,A,B,exposures.filter(x=>root(x.id)===r),mine.exam||other.exam||'',out.custom);
+ }
+ out.attempts=[...all.values()].sort(byTime);
+ if(exposures.length||mine.exposures)out.exposures=exposures;
+ // Diagnosis: an answer seen earlier that day on the other device makes the later check practice.
+ const P=new Map((mine.blindAttempts||[]).map(a=>[a.id,a])),Q=new Map((other.blindAttempts||[]).map(a=>[a.id,a]));
+ const events=(s,rows,skip)=>[...s.attempts.filter(a=>!a.pending).map(a=>({id:a.id,card:a.cardId,at:a.at})),...rows.map(a=>({id:a.id,card:a.cardId,at:a.at})),...(s.exposures||[]).map(x=>({id:x.id+'|'+x.at,card:x.id,at:x.at}))].filter(x=>!skip.has(x.id));
+ const ids=s=>new Set([...s.attempts.map(a=>a.id),...(s.blindAttempts||[]).map(a=>a.id),...(s.exposures||[]).map(x=>x.id+'|'+x.at)]);
+ const mineOnly=events(mine,[...P.values()],ids(other)),otherOnly=events(other,[...Q.values()],ids(mine));
+ const checks=[...new Set([...P.keys(),...Q.keys()])].map(id=>{
+  const p=P.get(id),q=Q.get(id),a={...(p||q)},against=p&&q?[]:p?otherOnly:mineOnly;
+  a.practice=Boolean(p?.practice||q?.practice||against.some(x=>x.at<a.at&&midnight(x.at)===midnight(a.at)&&root(x.card)===root(a.cardId)));return a;
+ }).sort(byTime);
+ if(checks.length||mine.blindAttempts)out.blindAttempts=checks;
+ out.shown={...mine.shown};for(const [id,t] of Object.entries(other.shown||{}))if(Number.isFinite(t))out.shown[id]=Math.max(out.shown[id]||0,t);
+ // One daily chest is one chest, even when both devices opened it.
+ const chests=new Map((mine.vault?.chests||[]).map(c=>[c.id,c]));
+ for(const c of other.vault?.chests||[]){const m=chests.get(c.id);if(!m||(c.reward??-1)>(m.reward??-1)||(c.reward===null&&m.reward===null&&c.rolls.length>m.rolls.length))chests.set(c.id,c)}
+ if(chests.size)out.vault={...mine.vault,chests:[...chests.values()].sort((a,b)=>a.earnedAt-b.earnedAt)};
+ if(!out.exam&&other.exam)out.exam=other.exam;
+ const latest=s=>Math.max(0,...s.attempts.map(a=>a.at));
+ if(other.mapUnit&&(!mine.mapUnit||latest(other)>latest(mine)))out.mapUnit=other.mapUnit;
+ if(Array.isArray(other.mapFirst)&&(other.mapFirstAt||0)>(mine.mapFirstAt||0)){out.mapFirst=other.mapFirst;out.mapFirstAt=other.mapFirstAt}
+ for(const [id,r] of Object.entries(other.mapSort||{}))if(r&&Number.isFinite(r.at)&&!(out.mapSort?.[id]?.at>=r.at))out.mapSort={...out.mapSort,[id]:r};
+ const added=out.attempts.length-mine.attempts.length;
+ return {data:out,summary:{mine:mine.attempts.length,other:B.size,total:out.attempts.length,added,cards:out.custom.length-mine.custom.length,checks:checks.length-P.size,
+  same:JSON.stringify(out)===JSON.stringify({...mine,version:3,focus:mine.focus||[],shown:mine.shown||{}})}};
+}
+// Runs the app's own review rule again, in time order, from the first answer the devices do not share.
+function replay(rows,A,B,exposures,exam,custom){
+ const same=a=>{const p=A.get(a.id),q=B.get(a.id);return p&&q&&reviewFields.every(k=>p[k]===q[k])};
+ const from=rows.findIndex(a=>!same(a)),keep=state,keepCards=cards;
+ try{
+  state={...fresh(),exam,custom,attempts:rows.slice(0,from),exposures:[]};rebuild();
+  for(const a of rows.slice(from)){
+   const was=Boolean(A.get(a.id)?.priorReveal||B.get(a.id)?.priorReveal);
+   state.attempts.push(a);
+   if(a.pending||!a.status)continue;
+   state.exposures=exposures.filter(x=>x.at<=a.at);
+   if(was)state.exposures.push({id:a.cardId,at:a.at});
+   schedule(a);
+  }
+ }finally{state=keep;rebuild()}
+}
+let mergePlan=null,mergeNote='';
+const mergeMark=()=>JSON.stringify([state.attempts.length,(state.blindAttempts||[]).length,state.custom.length,state.vault||null,state.focus||[],state.exam||'',state.goal||null,(state.session?.queue||[]).map(q=>q.id),state.session?.pos??null,state.blindSession?.pos??null]);
+function undoable(){try{const u=JSON.parse(localStorage.getItem(UNDO));return u&&u.mark===mergeMark()?u:null}catch{return null}}
+function readMerge(x){
+ if(!validState(x))throw Error('学習記録のファイルではありません');
+ const plan=mergeState(state,x);
+ if(plan.summary.same){mergePlan=null;mergeNote='もう合わせてあります。増えた記録はありません。'}
+ else{mergePlan=plan;mergeNote=''}
+ page='settings';render();document.querySelector('#mergePanel')?.scrollIntoView({block:'center'});
+}
+function applyMerge(){
+ const plan=mergePlan;if(!plan)return;
+ if(!storageOK)return toast(loadError);
+ const before=snapshot??JSON.stringify(state);
+ // Going back must be possible before anything changes.
+ try{localStorage.setItem(UNDO,JSON.stringify({mark:'',before}));if(JSON.parse(localStorage.getItem(UNDO)).before!==before)throw Error()}
+ catch{dropUndo();return toast('空きが足りないため、合わせませんでした。記録はそのままです')}
+ mergePlan=null;
+ try{
+  install(plan.data);
+  try{localStorage.setItem(UNDO,JSON.stringify({mark:mergeMark(),before}))}catch{}
+  mergeNote='合わせました。記録は '+plan.summary.total+'件です。';
+ }catch(e){
+  dropUndo();
+  // The old record is still stored unchanged: this device can go on.
+  try{if(localStorage.getItem(KEY)===snapshot){storageOK=true;loadError=''}}catch{}
+  mergeNote=storageOK?'合わせられませんでした。この端末の記録はそのままです。':'';
+  toast(mergeNote||e.message);
+ }
+ render();
+}
+const dropUndo=()=>{try{localStorage.removeItem(UNDO)}catch{}};
+function undoMerge(){
+ const u=undoable();if(!u)return render();
+ try{install({...fresh(),...JSON.parse(u.before),version:3});dropUndo();mergeNote='合わせる前にもどしました。'}
+ catch(e){toast(e.message)}
+ render();
+}
+const recordFile=()=>new File([JSON.stringify(state)],'ScienceSprint-'+today()+'.json',{type:'application/json'});
+async function sendRecord(){
+ const f=recordFile();
+ try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}
+ const u=URL.createObjectURL(f),d=document.createElement('a');d.href=u;d.download=f.name;d.click();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('記録のファイルを保存しました');
+}
+function mergePanel(){
+ const s=mergePlan?.summary,u=undoable();
+ return '<section class="panel stack" id="mergePanel"><h2>iPhoneとiPadの記録を合わせる</h2>'+
+ (s?'<div class="merge-sum"><span>この端末<b>'+s.mine+'件</b></span><span>もう1台<b>'+s.other+'件</b></span><span>合わせると<b>'+s.total+'件</b></span></div><p>'+(s.added?'新しく '+s.added+'件ふえます。':'答えた記録は増えません。')+(s.cards?'教材も '+s.cards+'問ふえます。':'')+'この端末の記録は消えません。</p>'+btn('合わせる','merge:apply')+btn('やめる','merge:cancel','secondary'):
+ '<ol class="merge-steps"><li>いま使った端末で「記録を送る」を押す。</li><li>これから使う端末で「記録を受け取る」を押し、そのファイルを選ぶ。</li></ol>'+btn('記録を送る','merge:send','primary',!storageOK)+btn('記録を受け取る','merge:read','secondary',!storageOK))+
+ (mergeNote?'<p class="receipt" role="status">'+esc(mergeNote)+'</p>':'')+(u&&!s?btn('合わせる前にもどす','merge:undo','plain'):'')+'</section>';
+}
+function mergeAction(a){
+ if(a==='merge:send')return sendRecord();
+ if(a==='merge:read'){importMode='merge';$('#file').value='';$('#file').click();return}
+ if(a==='merge:apply')return applyMerge();
+ if(a==='merge:undo')return undoMerge();
+ mergePlan=null;render();
+}
+/* 天気と前線の体験。WeatherLesson.mount(el,{start,only,onStep,onCheck,onEnd}) → 後始末の関数
+   onCheck(ok,n)：ok＝1回目で全部合った、n＝何回目で解けたか（見方を見た時は0） */
+const WeatherLesson=(()=>{
+'use strict';
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)},
+ ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[ri(0,a.length-1)],
+ shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a},
+ rng=s=>()=>{s=s*16807%2147483647;return s/2147483647},sig=x=>1/(1+Math.exp(-x)),
+ ph=t=>t.split('|').map(x=>'<span class="wx-ph">'+x+'</span>').join('');
+const FONT='system-ui,"Hiragino Sans","Noto Sans CJK JP",sans-serif';
+
+/* ---------- 1の夜と、その続きの記録（21時〜翌15時。24を足して数える） ---------- */
+const T0=21,T1=39,W0=26,C0=35,SP=.125; // 温暖2時、寒冷11時。前線は1時間に図の幅の1/8動く
+const temp=(t,W=W0,C=C0)=>8+7*sig((t-W)*5)+.4*clamp(t-31,0,4)-9*sig((t-C)*7);
+const wet=(t,W=W0,C=C0)=>t>C-.4&&t<C+.8?2:t>W-5.75&&t<W-.45?1:0; // 下の絵の雨の幅と同じ
+const hour=t=>Math.floor(t+.001)%24+'時';
+/* ---------- ちがう日の記録。答えは1つに決まる ---------- */
+function makeCase(kind){const cold=kind==='cold',n=7,k=ri(2,4),h0=ri(0,23),temp=[],wind=[],rain=[];let T=ri(10,16),dn=0;
+ for(let i=0;i<n;i++){const day=(h0+i)%24>7&&(h0+i)%24<15; // 朝から昼すぎは少し上がり、ほかは少し下がる。1時間に1℃まで
+  if(i===k+1)T+=cold?-ri(5,7):ri(5,7);else if(i&&i!==k+2&&dn<2&&ri(0,1)){dn++;T+=day&&!(cold&&i>k)?1:-1}
+  temp.push(T);wind.push(i<=k?(cold?(i?'南西':'南'):(i?'南東':'東')):(cold?(i===n-1?'北':'北西'):'南西'));
+  rain.push(cold?(i===k+1?ri(15,28):i===k+2?ri(0,1):0):(i>=1&&i<=k?ri(1,3):0))}
+ return{kind,k,h0,temp,wind,rain}}
+
+/* ---------- 指の動き → 進みぐあい p(0〜1) ---------- */
+class Drive{
+ constructor(env,p=0,gain=1.7){this.env=env;this.p=this.to=this.max=p;this.gain=gain;this.v=0;this.lock=false;this.drag=false;this.on=null}
+ step(dt){const q=this.p,d=this.to-q;this.p=this.env.calm()||Math.abs(d)<.0008?this.to:q+clamp(d*Math.min(1,dt*10),-dt*1.1,dt*1.1);
+  this.v=lerp(this.v,(this.p-q)/Math.max(dt,.001),.25);this.max=Math.max(this.max,this.p);if(this.on)this.on(this)}
+ put(p){this.p=this.to=p;this.max=Math.max(this.max,p)}
+ set(x){if(!this.lock)this.to=clamp(x)}
+ free(c){this.lock=false;c.tabIndex=0}
+ bind(c,label){let x=null;c.tabIndex=this.lock?-1:0;c.setAttribute('role','slider');c.setAttribute('aria-label',label);c.setAttribute('aria-valuemin',0);c.setAttribute('aria-valuemax',100);c.setAttribute('aria-valuenow',Math.round(this.p*100));
+  c.onpointerdown=e=>{if(this.lock)return;x=e.clientX;this.to=this.p;this.drag=true;try{c.setPointerCapture(e.pointerId)}catch{}};
+  c.onpointermove=e=>{if(x===null)return;this.set(this.to+(e.clientX-x)/c.clientWidth*this.gain);x=e.clientX};
+  c.onpointerup=c.onpointercancel=c.onlostpointercapture=()=>{x=null;this.drag=false;c.setAttribute('aria-valuenow',Math.round(this.to*100))};
+  c.onkeydown=e=>{const k={ArrowRight:.08,ArrowUp:.08,ArrowLeft:-.08,ArrowDown:-.08}[e.key];if(!k)return;e.preventDefault();this.set(this.to+k);c.setAttribute('aria-valuenow',Math.round(this.to*100))}}
+}
+
+/* ---------- 絵。長さは図の幅、高さは地面から上を1とする ---------- */
+const PEOPLE=8,H=.6;
+const nose=d=>d<=0?0:d>=.2?H:H*Math.sqrt(1-(1-d/.2)**2),ramp=d=>clamp(d*.66,0,H); // 寒冷前線の面、温暖前線の面
+class Scene{
+ constructor(env,c,d,o={}){this.env=env;this.c=c;this.g=c.getContext('2d');this.d=d;this.o=o;this.t=0}
+ begin(dt){const r=Math.max(1,devicePixelRatio||1),W=this.c.clientWidth,h=this.c.clientHeight;if(!W||!h)return false;
+  if(W!==this.W||h!==this.Hh||r!==this.r){this.W=W;this.Hh=h;this.r=r;this.c.width=W*r;this.c.height=h*r}
+  this.g.setTransform(r,0,0,r,0,0);this.g.clearRect(0,0,W,h);this.G=h-26;this.P=this.env.pal();this.small=h<160;if(!this.env.calm())this.t+=dt;return true}
+ X(x){return x*this.W}Y(h){return this.G-h*this.G}
+ text(s,x,y,n=16,col,al='center'){const g=this.g;g.font='700 '+n+'px '+FONT;g.textAlign=al;g.lineJoin='round';if(al==='center'){const w=g.measureText(s).width/2+4;x=clamp(x,w,this.W-w)}
+  if(!col){g.strokeStyle=this.P.halo;g.lineWidth=4;g.strokeText(s,x,y)}g.fillStyle=col||this.P.ink;g.fillText(s,x,y)}
+ dot(x,y,r,col,a=1){const g=this.g;g.globalAlpha=a;g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.globalAlpha=1}
+ arrow(p,col,w=4){const g=this.g,q=p.map(a=>[this.X(a[0]),this.Y(a[1])]),n=q.length,[x,y]=q[n-1],b=q[Math.max(0,n-4)],k=Math.atan2(y-b[1],x-b[0]);g.strokeStyle=col;g.lineWidth=w;g.lineCap=g.lineJoin='round';g.beginPath();q.forEach(a=>g.lineTo(...a));
+  for(const s of[.5,-.5]){g.moveTo(x-12*Math.cos(k+s),y-12*Math.sin(k+s));g.lineTo(x,y)}g.stroke()}
+ grad(a,b,top=0,bot=this.G){const f=this.g.createLinearGradient(0,top,0,bot);f.addColorStop(0,a);f.addColorStop(1,b);return f}
+ puffs(l,tall){const P=this.P;for(const p of l)this.dot(p[0],p[1],p[2]+2,P.edge,clamp(p[3]*1.5));const f=tall?this.grad(P.cl,P.cl2,this.Y(.62),this.Y(.3)):P.cl3;for(const p of l)this.dot(p[0],p[1],p[2],f,clamp(p[3]*1.5))}
+ fill(p,f){const g=this.g;g.beginPath();p.forEach(a=>g.lineTo(this.X(a[0]),this.Y(a[1])));g.closePath();g.fillStyle=f;g.fill()}
+ back(){this.fill([[0,0],[1,0],[1,1],[0,1]],this.grad(this.P.warm,this.P.warm2))}
+ cold(f){const p=[[-4,0],[f,0]];for(let d=0;d<=.2;d+=.005)p.push([f-d,nose(d)]);p.push([-4,H]);this.fill(p,this.grad(this.P.cold,this.P.cold2));
+  for(const c of this.env.C){const x=f-.02-c[0]*1.2;if(c[1]*.55<nose(f-x)-.02)this.dot(this.X(x),this.Y(c[1]*.55),3.6,this.P.dotc,.75)}}
+ wedge(w){this.fill([[w,0],[w+H/.66,H],[6,H],[6,0]],this.grad(this.P.cold,this.P.cold2));for(const c of this.env.C){const d=.06+c[0]*1.5;this.dot(this.X(w+d),this.Y(c[1]*ramp(d)*.9),3.6,this.P.dotc,.75)}}
+ rain(x1,x2,top,strong,a=1){const g=this.g,sp=strong?6:19,len=strong?17:10,gap=strong?26:34;g.strokeStyle=this.P.rain;g.lineWidth=strong?2.8:1.9;g.globalAlpha=a;g.lineCap='round';g.beginPath();
+  for(let k=Math.ceil(this.X(x1)/sp),x;(x=k*sp)<this.X(x2);k++){if(x<-5||x>this.W+5)continue;const T=this.Y(top(x/this.W)),off=(this.t*(strong?330:120)+(k+999)*(strong?17:37))%gap;
+   for(let y=T+off;y+len<=this.G;y+=gap){g.moveTo(x-(y-T)*.06,y);g.lineTo(x-(y+len-T)*.06,y+len)}}g.stroke();g.globalAlpha=1}
+ under(d){return Math.max(.17,ramp(d)+.03)} // 乱層雲の底。地面すぐ上には雲を作らない
+ riseCold(f,k=1){this.arrow([0,.25,.5,.75,1].map(u=>[f+.055-.03*u*u,.05+.5*k*u]),this.P.rise);this.arrow([0,.25,.5,.75,1].map(u=>[f+.105-.05*u*u,.05+.38*k*u]),this.P.rise);this.arrow([[Math.max(.02,f-.24),.07],[f-.03,.07]],this.P.push,5)}
+ riseWarm(w,a,b){const p=[];for(let k=0;k<=8;k++){const x=w+lerp(a,b,k/8);p.push([x,ramp(x-w)+.055])}this.arrow(p,this.P.rise)}
+ floor(){this.g.fillStyle=this.P.ground;this.g.fillRect(0,this.G,this.W,26)}
+ ew(f=.5){if(f>.22)this.text('西',13,this.Hh-7,15,this.P.ink);if(f<.78)this.text('東',this.W-13,this.Hh-7,15,this.P.ink)}
+ house(lit){const g=this.g,x=this.W/2,G=this.G;g.fillStyle=lit?'#c9d8e2':this.P.man;g.fillRect(x-13,G-22,26,22);g.beginPath();g.moveTo(x-19,G-22);g.lineTo(x,G-38);g.lineTo(x+19,G-22);g.fill();g.fillStyle=lit?'#ffd86b':this.P.um;g.fillRect(x-5,G-15,10,10)}
+ hand(x,y){const g=this.g,k=this.env.calm()?3:(Math.sin(this.t*3)+1)*4;x+=k;g.fillStyle='#fff';g.strokeStyle='#064e65';g.lineWidth=3;g.beginPath();g.arc(x,y,23,0,7);g.fill();g.stroke();g.lineWidth=4;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(x-10,y);g.lineTo(x+10,y);g.moveTo(x+3,y-8);g.lineTo(x+11,y);g.lineTo(x+3,y+8);g.stroke()}
+}
+/* 空気をおす図。上がった暖気の粒が、そのまま雲の粒になる */
+class Push extends Scene{
+ constructor(env,c,d,kind,o){super(env,c,d,o);this.k=kind;const r=rng(kind==='cold'?77:41);this.A=[];this.hi=[];this.wet=0;
+  if(kind==='cold'){for(let i=0;i<84;i++)this.A.push({x:.18+.9*(i+r()*.8)/84,y:.03+.44*r(),ox:-.085+.16*r(),s:r(),r:r()});for(let i=0;i<40;i++)this.hi.push({x:r()*1.05,y:.5+.46*r(),r:r()})}
+  else{for(let i=0;i<150;i++)this.A.push({x:-.92+1.12*(i+r()*.8)/150,y:.02+.42*r(),r:r()});for(let i=0;i<110;i++)this.hi.push({x:-.85+1.85*r(),y:.5+.46*r(),r:r()})}}
+ front(p){return this.k==='cold'?.16+.56*p:.18+.06*p}
+ at(a,p){const f=this.front(p);if(this.k==='cold'){const u=ss(0,.12,f-a.x),top=.42+.42*Math.min(1,p*1.1);return{x:lerp(a.x,f+a.ox*(1-.35*Math.abs(a.s*2-1)),u*u),y:lerp(a.y,.34+a.s*(top-.34),u),c:ss(.55,1,u)*ss(.05,.2,p)}}
+  const x=a.x+.82*p,h=ramp(x-f),y=h+a.y*(1-h)*.82;return{x,y,c:ss(.04,.1,h)*ss(.17,.25,y)}}
+ draw(dt){if(!this.begin(dt))return;const{W,G,P,g}=this,p=this.d.p,cold=this.k==='cold',f=this.front(p),wob=a=>this.env.calm()?0:Math.sin(this.t*1.3+a.r*40)*2;
+  this.back();for(const a of this.hi){const x=cold?a.x:a.x+.82*p,h=cold?nose(f-x):ramp(x-f);this.dot(this.X(x),this.Y(h+a.y*(1-h))+wob(a),3.6,P.dotw,.4)}
+  if(cold)this.cold(f);else this.wedge(f);
+  const R=cold?{a:ss(.3,.42,p),x1:f-.1,x2:f+.05}:{a:ss(.24,.36,p),x1:f+.1,x2:Math.min(1.02,.18+.82*p)};
+  if(R.a>0)this.rain(R.x1,R.x2,cold?()=>.36:x=>this.under(x-f),cold,R.a);
+  const m=Math.min(W,G*1.5),pf=[];for(const a of this.A){const q=this.at(a,p);if(q.x<-.1||q.x>1.12)continue;const x=this.X(q.x),y=this.Y(q.y)+wob(a);
+   if(q.c<.98){const o=this.at(a,p-clamp(this.d.v*.09,-.12,.12)),dx=this.X(q.x-o.x),dy=this.Y(q.y)-this.Y(o.y);if(Math.hypot(dx,dy)>3){g.strokeStyle=P.dotw;g.globalAlpha=.35*(1-q.c);g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(x-dx,y-dy);g.lineTo(x,y);g.stroke();g.globalAlpha=1}this.dot(x,y,4.6,P.dotw,.95*(1-q.c))}
+   if(q.c>.02)pf.push([x,y,(cold?.052+.03*a.r:.04+.022*a.r)*m*q.c,q.c])}
+  this.puffs(pf,cold);
+  if(p>.04){if(cold)this.riseCold(f,ss(0,.35,p));else{const e=Math.min(.94,.2+.8*p)-f;this.riseWarm(f,.05-f,Math.min(.17,e));if(e>.24)this.riseWarm(f,.21,Math.min(e,.42));if(e>.52)this.riseWarm(f,.46,e)}}
+  this.floor();this.wet=0;for(let i=0;i<PEOPLE;i++){const x=(i+.5)/PEOPLE,w=R.a>.6&&x>R.x1&&x<R.x2;this.wet+=w;this.person(this.X(x),w)}
+  const n=this.small?15:18;if(cold){this.text('寒気',this.X(Math.max(.09,f-.3)),this.Y(.3),n);if(!this.o.guess)this.text('暖気',this.X(lerp(.62,.9,p)),this.Y(.3),n)}else{this.text('暖気',this.X(.09),this.Y(.4),n);this.text('寒気',this.X(.88),this.Y(.24),n)}
+  if(this.o.names){this.text(cold?'積乱雲':'乱層雲',this.X(cold?f+.01:.68),this.Y(cold?.68:ramp(.68-f)+.2),n+1,'#17384a');this.text(cold?'寒冷前線':'温暖前線',this.X(f),this.Hh-7,15,P.ink)}
+  this.ew(this.o.names?f:.5);if(this.o.hand&&!this.d.drag&&!this.d.lock&&p<.9)this.hand(this.X(cold?f*.5+(p>.2?.05:0):.1),this.Y(.17))}
+ person(x,wet){const g=this.g,P=this.P,y=this.G,s=this.small?.85:1;this.dot(x,y-17*s,4*s,P.man);g.fillRect(x-3*s,y-13*s,6*s,13*s);
+  if(wet){g.fillStyle=P.um;g.strokeStyle=P.ink;g.lineWidth=1.5;g.beginPath();g.moveTo(x+6*s,y-6*s);g.lineTo(x+6*s,y-28*s);g.stroke();g.beginPath();g.arc(x+4*s,y-23*s,14*s,Math.PI,0);g.closePath();g.fill();g.stroke()}}
+}
+/* 家の上を前線が通る図。o.pos() が前線の位置 {w,c}（ない前線はnull）、o.label() が時こく */
+class Town extends Scene{
+ draw(dt){if(!this.begin(dt))return;const{W,G,P,env}=this,{w,c}=this.o.pos(),m=Math.min(W,G*1.5),hw=w!==null,hc=c!==null;
+  this.back();if(hw)this.wedge(w);if(hc)this.cold(c);
+  const a=hc?c+.16:w-1,b=hw?w+.75:c+1.3,mv=hw?w:c,L=1.6;for(const q of env.Q){const x=((q[0]*L+mv)%L+L)%L-.3;if(x<a||x>b)continue;const h=hw?ramp(x-w):0;this.dot(this.X(x),this.Y(h+(.03+.5*q[1])*(1-h)),4,P.dotw,.75*ss(a,a+.06,x)*(1-ss(b-.2,b,x)))}
+  if(hw){this.rain(w+.06,w+.72,x=>this.under(x-w),false);this.puffs(env.L.map(q=>[this.X(w+q[0]),this.Y(Math.max(.2+q[1]*.6,ramp(q[0])+.03+q[1])),(.042+.02*q[2])*m,1]),false);for(const[i,j]of[[-.14,.15],[.2,.4],[.45,.66]])this.riseWarm(w,i,j)}
+  if(hc){this.rain(c-.1,c+.05,()=>.36,true);this.puffs(env.T.map(q=>[this.X(c+q[0]*(1-.3*Math.abs(q[1]*2-1))),this.Y(.38+.46*q[1]),(.055+.03*q[2])*m,1]),true);this.riseCold(c)}
+  this.floor();this.house();const lab=(s,x,y,n,k)=>{if(x>.07&&x<.93)this.text(s,this.X(x),y,n,k)};
+  if(hw){lab('乱層雲',w+.44,this.Y(ramp(.44)+.16),16,'#17384a');lab('温暖前線',w,this.Hh-7,15,P.ink);if(w<.55)lab('寒気',Math.min(w+.62,.9),this.Y(.1),17)}
+  if(hc){lab('積乱雲',c,this.Y(.69),16,'#17384a');lab('寒冷前線',c,this.Hh-7,15,P.ink);lab('寒気',c-.33,this.Y(.32),17)}
+  lab('暖気',hw&&hc?(w+c)/2:hc?c+.45:w-.35,this.Y(.45),17);const on=[w,c].filter(x=>x!==null&&x>.05&&x<.95);if(!on.some(x=>x<.22))this.text('西',13,this.Hh-7,15,P.ink);if(!on.some(x=>x>.78))this.text('東',W-13,this.Hh-7,15,P.ink);
+  this.text(this.o.label(),10,24,17,null,'left')}
+}
+class Night extends Scene{
+ draw(dt){if(!this.begin(dt))return;const g=this.g,W=this.W,G=this.G,t=this.o.t();g.fillStyle='#13233a';g.fillRect(0,0,W,this.Hh);for(let i=0;i<7;i++)this.dot(W*i/6,-18+(i%2)*8,W*.12,'#26384f');
+  if(wet(t)){this.P={...this.P,rain:'#8cc4f5'};this.rain(0,1.05,()=>.86,false)}
+  g.fillStyle='#0b1626';g.fillRect(0,G,W,26);this.house(true);this.text(hour(t),18,G*.42,18,'#e6f0f4','left');this.text(Math.round(temp(t))+'℃',18,G*.42+38,33,'#fff','left')}
+}
+/* 記録。o:{to,full,mine,mineTo} */
+class Rec extends Scene{
+ x(t){return 50+(t-T0)*(this.W-66)/(T1-T0)}
+ draw(){if(!this.begin(0))return;const g=this.g,P=this.P,W=this.W,h=this.Hh,o=this.o,full=o.full,to=o.to(),base=full?h-47:h-24,X=t=>this.x(t),y=T=>lerp(base-(full?34:8),24,clamp((T-5)/12)),mine=o.mine&&o.mine();
+  g.fillStyle=P.night;g.fillRect(X(21),0,X(30.5)-X(21),h-22);this.text('夜',X(24.5),17,15,P.sub);if(full)this.text('昼',X(33),17,15,P.sub);
+  g.lineWidth=1;g.strokeStyle=P.line;for(const c of[5,10,15]){g.beginPath();g.moveTo(X(T0),y(c));g.lineTo(W-14,y(c));g.stroke();this.text(c+'℃',44,y(c)+5,14,P.ink,'right')}
+  for(let t=T0;t<=T1;t+=3)this.text(t%24+(t===T0||t===T1?'時':''),X(t),h-6,14,P.ink);
+  const line=(a,b,W1,C1,col,w)=>{g.strokeStyle=col;g.lineWidth=w;g.lineJoin=g.lineCap='round';g.beginPath();for(let t=a;t<b;t+=.06)g.lineTo(X(t),y(temp(t,W1,C1)));g.lineTo(X(b),y(temp(b,W1,C1)));g.stroke()},
+   bars=(b,W1,C1,col,d,k)=>{g.fillStyle=col;for(let t=T0;t<=b;t+=.25){const r=wet(t,W1,C1);if(r)g.fillRect(X(t),d>0?base+1:base-r*k,Math.max(2,W*.007),r*k)}};
+  if(full){g.strokeStyle=P.sub;g.beginPath();g.moveTo(X(T0),base);g.lineTo(W-14,base);g.stroke();this.text('雨',8,base+3,15,P.ink,'left');this.text('風',8,h-25,15,P.ink,'left');bars(to,W0,C0,P.rain,-1,12);[['南東',T0,W0],['南西',W0,C0],['北西',C0,T1]].forEach(([n,a,b])=>{this.text(n,(X(a)+X(b))/2,h-26,15,P.ink);if(a>T0){g.fillStyle=P.ink;g.fillRect(X(a)-1,h-42,2,21)}})}
+  line(T0,to,W0,C0,mine?P.real:P.temp,mine?8:4);if(mine){const e=o.mineTo();line(T0,e,...mine,P.temp,3);bars(e,...mine,P.temp,1,3);this.dot(X(o.now()),y(temp(o.now(),...mine)),6,P.temp)}else if(!full)this.dot(X(to),y(temp(to)),7,P.temp)}
+}
+
+/* ---------- 画面 ---------- */
+const ICON={u:-90,r:0},icon=k=>'<svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true">'+(k==='m'?'<g fill="#e2643a"><circle cx="8" cy="8" r="4"/><circle cx="21" cy="14" r="4"/><circle cx="9" cy="24" r="4"/></g><g fill="#4b8cc4"><circle cx="19" cy="4" r="4"/><circle cx="8" cy="16" r="4"/><circle cx="21" cy="25" r="4"/></g>':'<path transform="rotate('+ICON[k]+' 15 15)" d="M4 15H25M16 6L25 15L16 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>')+'</svg>';
+const FN={cold:'寒冷前線',warm:'温暖前線'},SKYNOTE='横から見た空。高さは、大げさ。';
+const PARTS=[['急に','ゆるやかに'],['縦に高い','横に広い'],['せまい所に|強い','広い所に|弱い']],KIND=['のぼり方','雲','雨'],LOOK=['赤い矢印のかたむきを見よう。','白い雲の、のびる向きを見よう。','雨の線のこさと、かさの数を見よう。'];
+
+function mount(el,{start=0,only=null,onStep=()=>{},onCheck=()=>{},onEnd=()=>{}}={}){
+ const root=document.createElement('div');root.className='wx';root.innerHTML='<div class="wx-in"><div class="wx-head"><h2 class="wx-h" tabindex="-1"></h2><p class="wx-lead"></p></div><div class="wx-pic"></div><div class="wx-body" aria-live="polite"></div></div>';el.append(root);
+ const $=s=>root.querySelector(s),box=$('.wx-in'),title=$('.wx-h'),lead=$('.wx-lead'),pic=$('.wx-pic'),body=$('.wx-body');
+ const calmQ=matchMedia('(prefers-reduced-motion:reduce)'),darkQ=matchMedia('(prefers-color-scheme:dark)'),r=rng(9);
+ let dead=false,raf=0,last=0,scenes=[],drives=[],tween=null,timers=new Set(),P=null,Pk=null,began=false,at=-1;
+ const env={calm:()=>calmQ.matches,C:Array.from({length:44},()=>[r(),r()]),Q:Array.from({length:60},()=>[r(),r()]),L:Array.from({length:72},(_,i)=>[.06+.7*(i+r())/72,.2*r(),r()]),T:Array.from({length:46},()=>[-.08+.15*r(),r(),r()]),
+  pal(){if(!P||Pk!==darkQ.matches){Pk=darkQ.matches;P={};const s=getComputedStyle(root);for(const n of['warm','warm2','cold','cold2','dotw','dotc','cl','cl2','cl3','edge','halo','rain','rise','push','ground','man','um','temp','real','night'])P[n]=s.getPropertyValue('--wx-'+n).trim();for(const n of['ink','sub','line'])P[n]=s.getPropertyValue('--'+n).trim()}return P}};
+ const frame=t=>{if(dead)return;const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;
+  if(tween){const w=tween;w.t+=dt*1000;const k=env.calm()?1:clamp(w.t/w.ms);w.f(lerp(w.a,w.b,k));if(k===1&&tween===w){tween=null;w.done()}}
+  for(const d of drives)d.step(dt);for(const s of scenes)s.draw(dt);raf=requestAnimationFrame(frame)};
+ const later=(f,ms)=>{const id=setTimeout(()=>{timers.delete(id);if(!dead)f()},ms);timers.add(id)};
+ const smooth=()=>env.calm()?'auto':'smooth';
+ const play=(a,b,ms,f,done)=>{tween={a,b,ms,f,done,t:0}};
+ const ask=(t,l)=>{title.innerHTML=ph(t);if(l!==undefined){lead.innerHTML=l;lead.hidden=!l}if(began&&(document.activeElement===document.body||!document.activeElement))title.focus({preventScroll:true})};
+ const msg=h=>{body.innerHTML=h};
+ const btn=(t,f,cls='wx-go',to=body)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.innerHTML=t;b.onclick=f;to.append(b);return b};
+ const opts=(list,f,cls='')=>{const e=document.createElement('div');e.className='wx-opts '+cls;list.forEach(o=>btn(o[1],ev=>f(o[0],ev.currentTarget),'',e));body.append(e);return e};
+ /* 下のボタンが見えるまで送る。ただし、見出しより先へは送らない */
+ const reveal=()=>later(()=>{let e=root.parentElement;while(e&&!(/auto|scroll/.test(getComputedStyle(e).overflowY)&&e.scrollHeight>e.clientHeight))e=e.parentElement;const win=!e||e===document.body||e===document.documentElement,y=Math.min(body.getBoundingClientRect().bottom-(win?innerHeight:e.getBoundingClientRect().bottom),title.getBoundingClientRect().top-(win?0:e.getBoundingClientRect().top)-parseFloat(getComputedStyle(root).scrollMarginTop));if(y>0)(win?window:e).scrollBy({top:y,behavior:smooth()})},350);
+ const top=()=>{if(root.getBoundingClientRect().top<0)root.scrollIntoView({block:'start',behavior:'auto'})};
+ const moves=(d,b)=>{const m=document.createElement('div');m.className='wx-move';btn('◀ もどす',()=>d.set(d.to-.2),'',m);btn(b+' ▶',()=>d.set(d.to+.2),'',m);body.prepend(m)};
+ const cv=(cls,label)=>'<div class="wx-stage"><canvas class="'+cls+'"'+(label?' role="img" aria-label="'+label+'"':'')+'></canvas></div>';
+ const cap=t=>'<p class="wx-cap">'+t+'</p>';
+ const clear=()=>{tween=null;scenes=[];drives=[];pic.innerHTML='';body.innerHTML='';box.classList.remove('wx-wide')};
+ const told=n=>{if(!only&&n!==at)onStep(at=n)}; // 3の終わりでは、先に4を知らせる
+ const go=n=>{clear();told(n);if(dead)return;STEPS[n]();top();if(began)title.focus({preventScroll:true});began=true};
+
+ /* 1 なぞ */
+ function riddle(){let t=24;pic.innerHTML=cv('wx-sky','雨の夜の町')+cv('wx-rec0','21時からの気温の記録');const c=pic.querySelectorAll('canvas');
+  scenes=[new Night(env,c[0],null,{t:()=>t}),new Rec(env,c[1],null,{to:()=>t})];ask('このあと、|気温はどうなる？','雨の夜。いま、0時。8℃。');
+  opts([['d','もっと|下がる'],['s','ほとんど|同じ'],['u','大きく|上がる']].map(o=>[o[0],ph(o[1])]),k=>{msg('');ask('朝まで、|見てみよう。','');play(24,30,3600,v=>t=v,()=>{
+   ask('太陽は出ていない。|なぜ上がった？',(k==='u'?'予想の通り。':'予想とちがった。')+'真夜中に、7℃上がった。');msg('<p class="wx-say">思いつくわけは、あるかな。<br>まだ、なぞのままでいい。</p>');btn('空気を動かして、調べる',()=>go(1));reveal()})},'wx-three')}
+
+ /* 2 おす */
+ function push(){let n1=1;cold();
+  function setup(kind,o){pic.innerHTML=cv('wx-big')+cap(SKYNOTE);const c=pic.querySelector('canvas'),d=new Drive(env),s=new Push(env,c,d,kind,o);d.lock=true;d.bind(c,(kind==='cold'?'寒気':'暖気')+'を右へおす');scenes=[s];drives=[d];
+   const run=(t,l,end)=>{o.guess=false;o.hand=true;d.free(c);msg('<p>図の上を、指で右へ。</p>');moves(d,'おす');ask(t,l);c.focus({preventScroll:true});let done=false;d.on=()=>{if(!done&&d.p>.96){done=true;body.lastElementChild.remove();end(s.wet);reveal()}}};return run}
+  function cold(){const run=setup('cold',{guess:true});ask('寒気でおすと、|暖気はどこへ行く？','青は冷たい空気、赤はあたたかい空気。');msg('<p>まず予想。1つさわろう。</p>');
+   const g=document.createElement('div');g.className='wx-guess';pic.firstChild.append(g);
+   for(const[k,t]of shuffle([['r','右へ、にげる'],['u','上へ、にげる'],['m','寒気と、まざる']]))btn(icon(k)+'<span>'+t+'</span>',()=>{g.remove();run('寒気を、|右へおしてみよう。','寒気は重い。暖気は軽い。',n=>{n1=n;
+     body.insertAdjacentHTML('beforeend','<p>'+{u:'予想の通り、<b>上へ行った</b>。',r:'右へにげきらず、<b>上へ行った</b>。',m:'すぐにはまざらず、<b>上へ行った</b>。'}[k]+'上がった暖気の中に、雲ができた。</p><p>今、かさをさす人は<b>'+n+'人</b>。</p>');btn('次は、暖気でおす',()=>{body.innerHTML='';warm();top()})})},'',g)}
+  function warm(){const run=setup('warm',{});ask('暖気でおすと、|かさの人数は？','8人いる。寒気でおした時は、'+n1+'人。');msg('<p>まず予想。</p>');
+   opts([[0,'0人'],[1,'1人か2人'],[2,'3人以上']],k=>run('暖気を、|右へおしてみよう。','赤いつぶの通り道も見よう。',n=>{body.insertAdjacentHTML('beforeend','<p>'+['0人ではなく、','もっと多く、','予想の通り、3人以上。'][k]+'<b>'+n+'人</b>。寒気でおした時は、'+n1+'人だった。</p><p>おす空気をかえただけ。何がちがった？</p>');btn('2つをならべて、くらべる',()=>go(2))}),'wx-three')}
+ }
+
+ /* 3 なぜ */
+ function why(){box.classList.add('wx-wide');const L=['cold','warm'],nm=['寒気がおす','暖気がおす'],o={};pic.innerHTML='<div class="wx-pair">'+nm.map(t=>'<div>'+cv('wx-half')+'<div class="wx-lane">'+t+'</div></div>').join('')+'</div>';
+  const c=pic.querySelectorAll('canvas'),lanes=pic.querySelectorAll('.wx-lane'),d=new Drive(env,1);L.forEach((k,i)=>{d.bind(c[i],nm[i]+'図');scenes.push(new Push(env,c[i],d,k,o))});drives=[d];
+  ask('なぜ、|雨のふり方がちがう？','図を指で動かすと、2つがいっしょに動く。');msg('<p class="wx-say">「暖気が……のぼるから、雲が……。だから雨が……」<br>わけを、声に出してみよう。</p>');btn('言ってみた。文を作る',build);
+  let slot=[[null,null,null],[null,null,null]],ok=[false,false],cur=[0,0],miss=0,pool;
+  function build(){pool=shuffle(PARTS.flatMap((p,k)=>p.map((t,i)=>({t,k,i}))));cur=[0,0];show();table()}
+  const nextFree=()=>{for(let i=0;i<2;i++)for(let k=0;k<3;k++)if(!ok[i]&&!slot[i][k])return[i,k];return null};
+  function show(mark){lanes.forEach((e,i)=>{const s=k=>'<span class="wx-slot'+(slot[i][k]?'':' wx-empty')+(cur&&cur[0]===i&&cur[1]===k?' wx-now':'')+'">'+(slot[i][k]?slot[i][k].t.replace('|',''):KIND[k])+'</span>';e.className='wx-lane'+(ok[i]?' wx-yes':mark?' wx-no':'');e.innerHTML='<span class="wx-ph">暖気が'+s(0)+'のぼる→</span> <span class="wx-ph">雲は'+s(1)+'→</span> <span class="wx-ph">雨は'+s(2)+'</span>'})}
+  function table(){const used=slot.flat();cur=nextFree();show();
+   if(!cur){msg('<p>2つの文は、図と合うかな。</p>');btn('たしかめる',check);btn('1つもどす',back,'wx-sub');return reveal()}
+   ask('光っている所に、|入る言葉は？',nm[cur[0]]+'図の「'+KIND[cur[1]]+'」');msg('');const e=document.createElement('div');e.className='wx-opts wx-three';body.append(e);
+   pool.forEach(p=>{const b=btn(ph(p.t),()=>{slot[cur[0]][cur[1]]=p;table();(body.querySelectorAll('.wx-opts button:not(:disabled)')[0]||body.querySelector('button')).focus({preventScroll:true})},'',e);b.disabled=used.includes(p)});
+   if(slot.some((s,i)=>!ok[i]&&s.some(Boolean)))btn('1つもどす',back,'wx-sub')}
+  function back(){for(let i=1;i>=0;i--)for(let k=2;k>=0;k--)if(!ok[i]&&slot[i][k]){slot[i][k]=null;return table()}}
+  /* 1組だけ逆なら言葉を残し、どの組かは自分で見つける。ほかは、合わない文を作り直す */
+  function check(){ok=slot.map((s,i)=>s.every((p,k)=>p.k===k&&p.i===i));cur=null;show(true);if(ok[0]&&ok[1])return name();miss++;
+   const order=slot.some(s=>s.some((p,k)=>p.k!==k)),bad=[0,1,2].filter(k=>slot.some((s,i)=>s[k].k!==k||s[k].i!==i)),look=miss>1?LOOK[bad[0]]:'';
+   if(!order&&bad.length===1){ask('1組だけ、逆になっている。|どれかな？','');msg('<p class="wx-hint">'+(look||'図とくらべて、入れかえる組を選ぼう。')+'</p>');opts(KIND.map((t,k)=>[k,t]),k=>{const a=slot[0][k];slot[0][k]=slot[1][k];slot[1][k]=a;ok=[false,false];table()},'wx-three');return reveal()}
+   ask('図と合わない文がある。|もう一度くらべよう。','');msg('<p class="wx-hint">'+(order?'「のぼり方 → 雲 → 雨」の順に入れよう。':look||'矢印のかたむき、雲の向き、かさの数。2つの図で、何がちがう？')+'</p>');btn('文を作り直す',()=>{slot=slot.map((s,i)=>ok[i]?s:[null,null,null]);table()});reveal()}
+  function name(){lanes.forEach((e,i)=>e.textContent=slot[i].map(p=>p.t.replace('|','')).join(' → '));ask('背の高い雲の名前は、|どちら？','文は、図と合っている。');
+   msg('<div class="wx-why"><p><b>寒気は重い。</b>下から急におし上げる。</p><p><b>暖気は軽い。</b>上へゆるやかにはい上がる。</p><p>のぼると冷えて、水蒸気が水や氷のつぶになる。これが雲。</p></div><p><b>積</b>＝つみ重なる　<b>層</b>＝横に広い重なり</p>');
+   opts(shuffle([[1,'<b>積乱雲</b><br>せきらんうん'],[0,'<b>乱層雲</b><br>らんそううん']]),k=>{o.names=true;lanes.forEach((e,i)=>{e.className='wx-lane';e.innerHTML=nm[i]+' → <b>'+FN[L[i]]+'</b>、<b>'+['積乱雲','乱層雲'][i]+'</b>'});ask('雲と前線に、|名前がついた。','');
+    msg('<div class="wx-why"><p>'+(k?'':'こちらは積乱雲。')+'縦に<b>積</b>み上がるから積乱雲。横に広い<b>層</b>だから乱層雲。「乱」は、雨をふらせる雲の字。</p><p>進んでおす空気の名前が、<b>前線の名前</b>。前線は、2つの空気の境目が地面と交わる所。</p></div>');body.insertAdjacentHTML('beforeend','<p class="wx-cap">ここで一区切り。続きは、後でもいい。</p>');told(3);btn('はじめの夜の、なぞへ',()=>go(3));top();reveal()},'wx-two');reveal()}
+ }
+
+ /* 4 つきとめる */
+ function solve(){let m=[33,23],moved=[0,0],ran=null,t=T1,busy=false,won=false,miss=0;const nm=['温暖','寒冷'];
+  pic.innerHTML='<div class="wx-stage" hidden><canvas class="wx-sky"></canvas></div><div class="wx-stage wx-lines">'+['w','c'].map((k,i)=>'<div class="wx-hd wx-h'+k+'" role="slider" tabindex="0" aria-label="'+nm[i]+'前線の時こく" aria-valuemin="0" aria-valuemax="18"><i></i><span></span></div>').join('')+'<canvas class="wx-rec" role="img" aria-label="町の記録。気温は21時から8度、2時ごろ上がって15度、11時ごろ下がって約8度。雨は21時から1時半まで弱く、11時ごろ強い。風は南東、南西、北西とかわる。"></canvas></div>';
+  const sky=pic.firstChild,sc=sky.firstChild,box2=pic.lastChild,rc=box2.lastChild,hd=[...box2.querySelectorAll('.wx-hd')],d=new Drive(env,0,8/18);d.lock=true;d.bind(sc,'空を動かす');
+  const time=()=>T0+d.p*18,rec=new Rec(env,rc,null,{full:true,to:()=>T1,mine:()=>ran,mineTo:()=>T0+d.max*18,now:time});
+  const place={draw(){if(!rec.W)return;hd.forEach((h,i)=>{const x=rec.x(m[i]),l=clamp(x,56,rec.W-56);h.style.left=l+'px';h.style.setProperty('--wx-dx',x-l+'px');h.style.setProperty('--wx-ln',rec.Hh-47+(won?(1-i)*26:(1-i)*48)+'px')})}};
+  scenes=[new Town(env,sc,d,{pos:()=>ran?{w:.5+(time()-ran[0])*SP,c:.5+(time()-ran[1])*SP}:{w:null,c:-1},label:()=>hour(time())}),rec,place];drives=[d];
+  const put=(i,v)=>{if(busy||won)return;m[i]=clamp(v,T0,T1);moved[i]=1;label();if(run)run.disabled=!(moved[0]&&moved[1])};
+  const label=()=>hd.forEach((h,i)=>{h.lastChild.textContent='◂ '+nm[i]+' '+hour(m[i])+' ▸';h.setAttribute('aria-valuenow',m[i]-T0);h.setAttribute('aria-valuetext',hour(m[i]))});
+  let hold=-1,run=null;const tick=e=>Math.round(T0+(e.clientX-box2.getBoundingClientRect().left-50)*18/(rec.W-66));
+  box2.onpointerdown=e=>{if(busy||won)return;const h=e.target.closest('.wx-hd'),p=tick(e);hold=h?hd.indexOf(h):Math.abs(p-m[0])<=Math.abs(p-m[1])?0:1;try{box2.setPointerCapture(e.pointerId)}catch{}if(!h)put(hold,p)};box2.onpointermove=e=>{if(hold>=0)put(hold,tick(e))};box2.onpointerup=box2.onpointercancel=()=>hold=-1;
+  hd.forEach((h,i)=>h.onkeydown=e=>{const k={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(k){e.preventDefault();put(i,m[i]+k)}});
+  const Q='前線が通ったのは、|それぞれ何時ごろ？';ask(Q,'はじめの夜の、続きの記録。');label();panel('');
+  function panel(h){msg((h?'<p class="wx-say">'+h+'</p>':'<p>2つの線を、左右に動かして決めよう。</p>'));run=btn('この時こくで、空を動かす',start);run.disabled=!(moved[0]&&moved[1]);if(miss>2)btn('合う線を見る',()=>{m=[W0,C0];label();start()},'wx-sub')}
+  function start(){if(m[0]>=m[1]){miss++;panel('この順だと、気温は先に下がって、あとで上がる。記録では、先に上がる？ 下がる？');return reveal()}
+   const hit=Math.abs(m[0]-W0)<=1&&Math.abs(m[1]-C0)<=1;if(hit){m=[W0,C0];label()}ran=[...m];busy=true;d.lock=true;d.max=0;d.put(0);sky.hidden=false;msg('<p class="wx-say">オレンジが、きみの空の記録。</p>');ask('記録と、|重なるかな？','');top();
+   play(0,1,6500,v=>d.put(v),()=>{busy=false;d.free(sc);if(hit){won=true;box2.classList.add('wx-won');hd.forEach((h,i)=>{h.tabIndex=-1;h.lastChild.textContent=nm[i]+' '+hour(m[i])});d.to=(W0+1-T0)/18;ask('重なった。では、真夜中に|7℃上がったのは、なぜ？','');msg('<p class="wx-say">「……前線が通って、町が……」と、声に出してみよう。</p>');btn('言ってみた。たしかめる',tell);return reveal()}
+    miss++;ask('ずれているのは、|どこ？','');const[w,c]=ran,i=Math.abs(w-W0)>1?0:1;panel('この空だと、気温は<b>'+hour([w,c][i])+'ごろ</b>'+['上がる','下がる'][i]+'。記録で'+['上がる','下がる'][i]+'のは、もっと前？ もっと後？');reveal()})}
+  function tell(){ask('空気が、|入れかわった。','');msg('<div class="wx-why"><p><b>2時ごろ、温暖前線。</b>町は暖気の中に入り、真夜中でも上がった。</p><p><b>11時ごろ、寒冷前線。</b>町は寒気の中に入り、昼でも下がった。</p><p>風は<b>南東 → 南西 → 北西</b>。風向きは、ふいて<b>くる</b>方角。</p><p>弱い雨は広いから長く続く。強い雨はせまいから、すぐ終わる。</p></div>');btn('ちがう日の記録で、1問',()=>go(4));reveal()}
+ }
+
+ /* 5 ちがう日の1問 */
+ function quiz(){clear();const kind=pick(['cold','warm']),q=makeCase(kind),n=7,k=q.k,cold=kind==='cold';let a={t:null,f:null,w:null},miss=0,on='t',end=false,W=0,x0=0,cw=0;
+  pic.innerHTML='<div class="wx-stage" hidden><canvas class="wx-sky"></canvas></div><div class="wx-data wx-stage"></div>'+cap('雨は、その時こくまでの1時間の量（mm）。');const sky=pic.firstChild,data=pic.children[1],d=new Drive(env,0,8/6);d.lock=true;
+  const hh=i=>(q.h0+i)%24,span=i=>hh(i)+'時と'+hh(i+1)+'時の間',lo=Math.min(...q.temp),hi=Math.max(...q.temp),y=t=>104-(t-lo)/(hi-lo)*66;
+  function board(){W=data.clientWidth;x0=48;cw=(W-x0-20)/(n-1);const x=i=>x0+cw*i,t=(s,X,Y,w='')=>'<text x="'+X+'" y="'+Y+'" font-size="15" text-anchor="middle" '+w+'>'+s+'</text>';
+   let h='<svg height="226" viewBox="0 0 '+W+' 226" role="img" aria-label="'+q.temp.map((v,i)=>hh(i)+'時 '+v+'度 '+q.wind[i]+'の風 雨'+q.rain[i]+'ミリ').join('、')+'">';if(a.t!==null)h+='<rect x="'+x(a.t)+'" width="'+cw+'" height="226" fill="var(--wx-mark)"/>';
+   h+=t('気温',20,62)+t('(℃)',20,80)+t('風',20,150)+t('雨',20,180)+t('時',20,214)+'<path d="M8 194H'+(W-8)+q.temp.map((_,i)=>'M'+x(i)+' 14V128').join('')+'" stroke="var(--line)" stroke-width="1.5"/><path d="M'+q.temp.map((v,i)=>x(i)+' '+y(v)).join('L')+'" fill="none" stroke="var(--wx-temp)" stroke-width="4" stroke-linejoin="round"/>';
+   q.temp.forEach((v,i)=>h+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="5" fill="var(--wx-temp)"/>'+t(v,x(i),y(v)-12,'font-weight="700"')+t(q.wind[i],x(i),150)+t(q.rain[i],x(i),180,q.rain[i]?'font-weight="700"':'')+t(hh(i),x(i),214));data.innerHTML=h+'</svg>'+(end?'<b></b>':'');
+   if(!end)for(let i=0;i<n-1;i++){const b=btn('',()=>{a.t=i;on=a.f===null?'f':a.w===null?'w':'c';board();step()},'',data);b.style.cssText='left:'+x(i)+'px;width:'+cw+'px';b.setAttribute('aria-label',span(i));b.setAttribute('aria-pressed',a.t===i)}}
+  scenes=[new Town(env,sky.firstChild,d,{pos:()=>{const p=.5+(d.p*6-k-.5)*SP;return{w:cold?null:p,c:cold?p:null}},label:()=>hour(q.h0+d.p*6)}),{draw(){if(data.clientWidth!==W)board();const l=data.querySelector('b');if(l)l.style.left=x0+cw*d.p*6+'px'}}];drives=[d];
+  const WD=['南東 → 南西','南西 → 北西'],r=(up,w)=>'気温が'+(up?'上がり':'下がり')+'、風が '+WD[w],WHY=shuffle([['ok',r(!cold,+cold)],['wind',r(!cold,+!cold)],['temp',r(cold,+cold)],['rain','雨がふれば、その時に前線が通ったと言えるから']]);
+  const TT={t:'前線が通ったのは、|何時と何時の間？',f:'通ったのは、|どちらの前線？',w:'そう言えるのは、|なぜ？',c:'わけを声に出してから、|答え合わせ。'};
+  function step(hint){msg(hint?'<p class="wx-hint">'+hint+'</p>':'');ask(TT[on],'ちがう日の、海ぞいの町。前線は1つだけ通った。');const p=document.createElement('div');p.className='wx-picks';body.append(p);const chip=(s,z)=>btn(s+' ✎',()=>{on=z;step()},'',p).setAttribute('aria-label',s+'。選び直す');
+   if(a.t!==null&&on!=='t')chip(span(a.t),'t');if(a.f&&on!=='f')chip(FN[a.f],'f');if(a.w&&on==='c')chip(WHY.find(w=>w[0]===a.w)[1],'w');
+   if(on==='t')body.insertAdjacentHTML('beforeend','<p>記録の、線と線の間をさわろう。</p>');
+   if(on==='f')opts([['warm',FN.warm],['cold',FN.cold]],v=>{a.f=v;on=a.w?'c':'w';step()},'wx-two');
+   if(on==='w')opts(WHY,v=>{a.w=v;on='c';step()});
+   if(on==='c')btn('答え合わせをする',check);if(on!=='t'||hint)reveal()}
+  function check(){const bt=a.t!==k,bf=a.f!==kind,bw=a.w!=='ok';if(!bt&&!bf&&!bw)return finish(miss+1);if(++miss>1)return finish(0);let h;
+   if(bt){h=(!cold&&a.t===0?'そこは、雨のふり始め。前線が来る前から、ふる雨もある。':'')+'気温が大きく変わり、風向きも変わる所をさがそう。';a={t:null,f:null,w:null};on='t'}
+   else if(bf){h='時こくは合っている。そのあと、町は冷たくなった？ あたたかくなった？';a.f=a.w=null;on='f'}
+   else{h='時こくと前線は合っている。'+(a.w==='rain'?'雨は、前線が来る前からふることもある。ほかの手がかりは？':'その時こくの前とあとで、気温と風を1つずつ読もう。');a.w=null;on='w'}
+   board();step(h)}
+  function finish(ok){/* 1か2＝その回で解けた、0＝見方を見た */end=true;a.t=k;board();pic.lastChild.hidden=true;sky.hidden=false;d.lock=false;d.bind(sky.firstChild,'空を動かす');onCheck(ok===1,ok);if(dead)return;
+   ask((ok?'解けた。':'見方は、こう。')+'|'+span(k)+'に、|'+FN[kind]+'。','その時の空。指で左右に動かせる。');
+   msg('<div class="wx-why"><p>気温は'+q.temp[k]+'℃ → '+q.temp[k+1]+'℃、風は'+q.wind[k]+' → '+q.wind[k+1]+'。町は'+(cold?'暖気から、寒気':'寒気から、暖気')+'の中に入った。</p><p>'+(cold?'雨は、前線が通るころに短く強い。':'雨は、前線が来る前から弱く続く。')+'</p></div>');
+   const out=()=>only?finishAll():go(5),lab=only?'おわり':'2つの前線を、表でくらべる';if(ok)btn(lab,out);else{btn('ちがう記録で、もう1問',()=>{quiz();top()});btn(lab,out,'wx-sub')}
+   top();if(env.calm())d.put((k+1)/6);else play(0,1,5000,v=>{if(!d.drag)d.put(v);else tween=null},()=>{})}
+  board();step()}
+
+ /* 6 表 */
+ function table(){ask('思い出してから、|めくろう。','全部めくらなくてもいい。');const S=k=>'<svg viewBox="0 0 84 22" aria-hidden="true"><path d="M2 17H82'+[18,42,66].map(x=>k?'M'+(x-8)+' 17A8 8 0 0 1 '+(x+8)+' 17Z':'M'+(x-8)+' 17L'+x+' 4L'+(x+8)+' 17Z').join('')+'" fill="var(--wx-'+(k?'rise':'push')+')" stroke="var(--wx-'+(k?'rise':'push')+')" stroke-width="2.5"/></svg>';
+  const R=[['暖気の<br>のぼり方','ゆるやかに<br>はい上がる','急に<br>おし上げられる'],['雲','乱層雲<br>横に広い','積乱雲<br>縦に高い'],['雨','広い所に<br>弱く、長く','せまい所に<br>強く、短く'],['通った後<br>の気温','上がる','下がる'],['風向き','南東→南西','南西→北西']];
+  pic.innerHTML='<table><thead><tr><td></td><th scope="col">温暖前線'+S(1)+'</th><th scope="col">寒冷前線'+S(0)+'</th></tr></thead><tbody>'+R.map(r=>'<tr><th scope="row">'+r[0]+'</th><td></td><td></td></tr>').join('')+'</tbody></table>'+cap('日本付近の低気圧の、南側の代表的な例。人数や気温は、説明用の数字。');
+  pic.querySelectorAll('tbody tr').forEach((tr,i)=>[1,2].forEach(j=>{const td=tr.children[j];btn('めくる',()=>{td.innerHTML=R[i][j];const b=pic.querySelector('button');(b||body.querySelector('button')).focus({preventScroll:true})},'',td).setAttribute('aria-label',['','温暖','寒冷'][j]+'前線の、'+R[i][0].replace('<br>','')+'をめくる')}));
+  msg('<p>「寒冷前線が通過」と聞いたら、<b>家の中から</b>、窓の外と気温を見てみよう。</p>');btn('おわり',finishAll)}
+ const finishAll=()=>onEnd();
+ const STEPS=[riddle,push,why,solve,quiz,table];
+ raf=requestAnimationFrame(frame);
+ go(only==='check'?4:clamp(Math.floor(+start)||0,0,5));
+ return()=>{if(dead)return;dead=true;cancelAnimationFrame(raf);timers.forEach(clearTimeout);timers.clear();scenes=[];drives=[];tween=null;root.remove()}
+}
+return{mount};
+})();
+
+// "Why" pictures (v4.3.0): guess, move the picture, say the reason, then check it. Notes under a picture say only what is seen;
+// the reason and the terms (done=true) appear after the learner has put it in words. Nothing here is graded or stored.
+const T=(x,y,s,n=17,o='')=>'<text x="'+x+'" y="'+y+'" font-size="'+Math.round(n*1.3)+'" text-anchor="middle" '+o+'>'+esc(s)+'</text>',
+ L=(x1,y1,x2,y2,c='w-line',o='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="'+c+'" '+o+'/>',
+ R=(x,y,w,h,c,o='')=>'<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+Math.max(0,h)+'" class="'+c+'" '+o+'/>',
+ C=(x,y,r,c,o='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" class="'+c+'" '+o+'/>',
+ P=(d,c,o='')=>'<path d="'+d+'" class="'+c+'" '+o+'/>',
+ arrow=(x,y1,y2,c)=>L(x,y1,x,y2,c)+P('M'+(x-8)+' '+(y2+(y2<y1?12:-12))+'L'+x+' '+y2+'L'+(x+8)+' '+(y2+(y2<y1?12:-12)),c);
+// Straight arrow in any direction.
+const A=(x1,y1,x2,y2,c)=>{const q=Math.atan2(y2-y1,x2-x1),h=a=>(x2-13*Math.cos(q+a))+' '+(y2-13*Math.sin(q+a));return L(x1,y1,x2,y2,c)+P('M'+h(.5)+'L'+x2+' '+y2+'L'+h(-.5),c)};
+const mix=(xs,v)=>{const i=Math.min(xs.length-2,Math.floor(v)),t=v-i;return xs[i]+(xs[i+1]-xs[i])*t};
+// Point on a polyline; legs[i] leads from stop i to stop i+1.
+const along=(start,legs,v)=>{const i=Math.min(legs.length-1,Math.floor(v)),pts=[i?legs[i-1].at(-1):start,...legs[i]],len=pts.slice(1).map((p,k)=>Math.hypot(p[0]-pts[k][0],p[1]-pts[k][1]));let d=(v-i)*len.reduce((a,b)=>a+b,0);for(let k=0;k<len.length;k++){if(d<=len[k]||k===len.length-1){const t=len[k]?Math.min(1,d/len[k]):0;return [pts[k][0]+(pts[k+1][0]-pts[k][0])*t,pts[k][1]+(pts[k+1][1]-pts[k][1])*t]}d-=len[k]}};
+const CASES={};
+const WHY={
+'e-moon':{q:'夕方の6時ごろ、南の空に見える月は？',opts:['上弦の月','満月','下弦の月'],ans:0,cont:true,see:[2,4],steps:['新月','三日月のころ','上弦','満月の前','満月','満月の後','下弦','新月の前'],
+ draw(v,done){const a=Math.PI-(-v*Math.PI/4),mx=230+Math.cos(a)*112,my=140-Math.sin(a)*112,f=v/8,r=46,k=Math.cos(2*Math.PI*f),X=520,Y=130,right=f<=.5;
+  const lit=v<.03?'':Math.abs(v-4)<.03?C(X,Y,r,'w-moonlit'):P('M'+X+' '+(Y-r)+'A'+r+' '+r+' 0 0 '+(right?1:0)+' '+X+' '+(Y+r)+'A'+Math.abs(k)*r+' '+r+' 0 0 '+((right?k>0:k<0)?0:1)+' '+X+' '+(Y-r)+'Z','w-moonlit');
+  return [40,90,140,190,240].map(y=>L(44,y,76,y,'w-sunray')+P('M68 '+(y-7)+'L78 '+y+'L68 '+(y+7),'w-sunray')).join('')+T(60,24,'太陽の光',15)+C(230,140,112,'w-orbit')+C(230,140,24,'w-earth')+P('M230 116A24 24 0 0 1 230 164Z','w-night')+T(230,146,'地球',13,'class="w-on"')+T(180,146,'昼',13)+T(286,146,'真夜中',13)+T(230,105,'明け方',13)+T(230,188,'夕方',13,'font-weight="700"')+C(230,164,5,'w-man')+(done?A(230,196,230,234,'w-rise'):'')+
+  C(mx,my,15,'w-moonlit')+P('M'+mx+' '+(my-15)+'A15 15 0 0 1 '+mx+' '+(my+15)+'Z','w-night')+R(X-64,Y-64,128,128,'w-sky','rx="14"')+C(X,Y,r,'w-moondark')+lit+T(X,Y+88,'南の空での見え方',14)+T(230,292,'北極の上のほうから見た図',14)},x:20,w:575,h:302,
+ note:v=>{const h=(12+v*3)%24,t=x=>{x=(x+24)%24;return x===0?'真夜中0時':x+'時'};return (v?'':'太陽と同じ向き。見えない。')+'のぼるのは'+t(h-6)+'ごろ、南に来るのは'+t(h)+'ごろ、しずむのは'+t(h+6)+'ごろ。'},
+ say:'夕方に南の空に見えるのが上弦の月なのは、なぜ？ 赤い点の「夕方の人」がいる所と、月のある所をくらべて言おう。',
+ why:'夕方の人は、太陽のほうから90度回った所にいて、図では下の向きが南の空になる。上弦の月は、ちょうどその向きにある。月は、太陽からはなれた角度の分だけ、太陽よりおくれて南に来る（15度で約1時間、90度で約6時間）。',tip:'時刻は、だいたいの目安（季節や場所で変わる）。大きさときょりは、実際の比ではない。'},
+'p-lever':{q:'左は、支点から30cmの所に40g。右に60gをつるしてつり合わせるには、支点から何cm？',opts:['20cm','30cm','45cm'],ans:0,cont:true,see:[0,2,4],steps:['10cm','15cm','20cm','25cm','30cm'],
+ draw(v){const d=Math.round(10+5*v),m=60*d,t=Math.max(-10,Math.min(10,(m-1200)/60)),x=c=>320+c*7,g=(c,w,s)=>{const q=t*Math.PI/180,X=320+c*7*Math.cos(q),Y=90+c*7*Math.sin(q);return L(X,Y,X,Y+38)+R(X-w/2,Y+38,w,34,'w-clay','rx="5"')+T(X,Y+61,s,15,'class="w-on"')};
+  return '<g transform="rotate('+t+' 320 90)">'+R(80,86,480,8,'w-bar2')+[-30,-20,-10,10,20,30].map(c=>L(x(c),82,x(c),98)).join('')+'</g>'+P('M320 94L298 210H342Z','w-stand')+g(-30,50,'40g')+g(d,62,'60g')+T(150,250,'左 40×30＝1200',17)+T(490,250,'右 60×'+d+'＝'+m,17)},x:60,w:525,h:264,
+ note:v=>'右は60×'+(10+5*v)+'＝'+60*(10+5*v)+'、左は40×30＝1200。'+(v<2?'左が下がった。':v===2?'つり合った。':'右が下がった。'),
+ say:'重い60gのほうを、支点の近くにつるすとつり合った。それは、なぜ？',
+ why:'かたむけるはたらきは「重さ×支点からのきょり」。60gは40gの1.5倍の重さなので、きょりを1.5でわった20cmにすると、左右のはたらきが同じ1200になる。',tip:'棒の重さは考えない。図のかたむきは、左右の差を見やすくした目安。実際は、つり合わないと、ふつうは止まらずにかたむき続ける。'},
+'p-elec':{q:'電池1個に、豆電球2個を並列につなぐ。1個を外すと、もう1個は？',opts:['消える','ついたまま'],ans:1,steps:['1個だけ','2個を直列','直列で1個外す','2個を並列','並列で1個外す'],
+ draw(v){const bulb=(x,y,b,out)=>C(x,y,22,out?'w-none':'w-bulb'+b)+(out?T(x,y+6,'外す',13):P('M'+(x-9)+' '+(y+8)+'L'+(x-4)+' '+(y-8)+'L'+(x+4)+' '+(y-8)+'L'+(x+9)+' '+(y+8),'w-line','style="stroke:#17384a"'));
+  const cell=L(300,232,300,268)+L(316,240,316,260,'w-bar'),off=v===2,wire=off?'w-line':'w-live';let s=P(v===4?'M316 250H480V150M300 250H140V150':'M316 250H480V60M300 250H140V60',wire)+cell;
+  if(v===0)s+=P('M140 60H480',wire)+bulb(310,60,2);if(v===1)s+=P('M140 60H480',wire)+bulb(240,60,1)+bulb(380,60,1);if(v===2)s+=P('M140 60H218M262 60H480',wire)+bulb(240,60,0,true)+bulb(380,60,0);
+  if(v===3)s+=P('M140 60H480M140 150H480',wire)+bulb(310,60,2)+bulb(310,150,2);if(v===4)s+=P('M140 60H288M332 60H480',"w-line")+P('M140 150H480',wire)+P('M140 150V60M480 150V60','w-line')+bulb(310,60,0,true)+bulb(310,150,2);
+  return s+T(560,140,'電池の電流',14)+T(560,166,['1','1/2','0','2','1'][v],20,'font-weight="700"')},x:125,w:512,h:280,
+ note:['1個だけ。この明るさと電流を「1」とする。','2個とも、1個のときより暗い。','もう1個も消えた。','2個とも、1個のときと同じくらい明るい。電池の電流は2。','もう1個は、ついたまま。明るさも変わらない。'],see:[2,4],
+ say:'1個外すと、直列では消えたのに、並列ではついたままだったのは、なぜ？ 電流の道を指でたどって言おう。',
+ why:'直列は1本道なので、1か所で切れると、電流がまったく流れない。並列は豆電球ごとに道が分かれているので、片方が切れても、もう片方の道はつながったまま。直列で暗くなるのは、1本道に2個あって電流が流れにくいから。並列では2本分の電流が出るので、電池は早くなくなる。',tip:'同じ豆電球・新しい電池1個でくらべる。オレンジの線が、電流の流れている道。電流の数は、入試でふつうに使う値（実際の豆電球では少しずれる）。'}};
+
+// Stages: guess → move (until the key steps have been seen) → say → done.
+const whyNow={id:'',pick:null,v:0,seen:new Set(),stage:'guess'};
+const whyReset=id=>Object.assign(whyNow,{id,pick:null,v:0,seen:new Set([0]),stage:'guess'});
+const whyAt=()=>Math.round(whyNow.v), whyReady=()=>(WHY[whyNow.id].see||[]).every(i=>whyNow.seen.has(i));
+const whyText=w=>{const v=whyAt();return typeof w.note==='function'?w.note(v):w.note[v]};
+const whyArt=w=>w.html?w.html(whyAt()):w.draw(w.cont?whyNow.v:whyAt(),whyNow.stage==='done');
+function whyBody(id){
+ const w=WHY[id],v=whyAt();
+ return '<div class="why-look"><div class="why-pic">'+(w.html?whyArt(w):'<svg viewBox="'+w.x+' 0 '+w.w+' '+w.h+'" role="img" aria-label="'+esc(w.steps[v]+'。'+whyText(w))+'">'+whyArt(w)+'</svg>')+'</div>'+
+ '<div class="why-move">'+btn('◀','why:step:-1','secondary',v===0)+'<input type="range" id="whyStep" min="0" max="'+(w.steps.length-1)+'" step="'+(w.cont?.02:1)+'" value="'+whyNow.v+'" aria-label="図を動かす" aria-valuetext="'+esc(w.steps[v])+'">'+btn('▶','why:step:1','secondary',v===w.steps.length-1)+'</div>'+
+ '<p class="why-note"><b>'+esc((w.unit?w.unit+' ':'')+w.steps[v])+'</b><span>'+esc(whyText(w))+'</span></p></div>';
+}
+function whyActs(){
+ const s=whyNow.stage;
+ return s==='guess'?btn('予想を1つ選ぼう','why:say','primary',true):s==='move'?btn(whyReady()?'「なぜ」を、言ってみる':'図を最後まで動かしてみよう','why:say','primary',!whyReady()):s==='say'?btn('言ってみた。答え合わせ','why:done'):'';
+}
+function whyPanel(id,inline=true){
+ if(LESSONS[id])return lessonCard(id);
+ const w=WHY[id];if(!w)return '';
+ if(whyNow.id!==id)whyReset(id);
+ const p=whyNow.pick,s=whyNow.stage;
+ return '<section class="panel why'+(s==='guess'?'':' is-open')+'" id="whyPanel"><div class="why-ask"><small>'+(s==='guess'?'まず予想':'予想')+'</small><h2>'+esc(w.q)+'</h2><div class="why-opts" role="group" aria-label="予想">'+w.opts.map((o,i)=>'<button data-act="why:pick:'+i+'" class="secondary'+(p===i?' chosen':'')+(s==='done'&&i===w.ans?' right':'')+'" aria-pressed="'+(p===i)+'"'+(s==='say'||s==='done'?' disabled':'')+'>'+esc(o)+'</button>').join('')+'</div></div>'+
+ (s==='guess'?'':whyBody(id))+
+ (s==='say'?'<div class="why-say" role="status"><small>声に出して、言ってみよう</small><p>'+esc(w.say)+'</p></div>':'')+
+ (s==='done'?'<div class="why-say" role="status"><small>'+(p===w.ans?'予想どおり':'予想とちがった。ここが覚えどころ')+'</small><p class="because"><b>なぜ</b>'+esc(w.why)+'</p><small>'+esc(w.tip)+'</small></div>':'')+
+ (inline?'<div class="why-acts">'+whyActs()+'</div>':'')+'</section>';
+}
+let whyFrame=0;
+function whyPaint(){
+ const w=WHY[whyNow.id],pic=$('#whyPanel .why-pic');if(!w||!pic)return;
+ const v=whyAt(),svg=pic.querySelector('svg'),range=$('#whyStep'),ready=whyReady();
+ if(svg){svg.innerHTML=whyArt(w);svg.setAttribute('aria-label',w.steps[v]+'。'+whyText(w))}else pic.innerHTML=whyArt(w);
+ $('.why-note b').textContent=(w.unit?w.unit+' ':'')+w.steps[v];$('.why-note span').textContent=whyText(w);
+ range.value=whyNow.v;range.setAttribute('aria-valuetext',w.steps[v]);
+ const back=document.querySelector('[data-act="why:step:-1"]'),next=document.querySelector('[data-act="why:step:1"]');back.disabled=v===0;next.disabled=v===w.steps.length-1;
+ whyNow.seen.add(v);
+ if(!ready&&whyReady()&&whyNow.stage==='move'){const b=document.querySelector('[data-act="why:say"]');if(b){b.disabled=false;b.textContent='「なぜ」を、言ってみる'}}
+}
+// The arrows move the picture smoothly to the next named moment; the slider can stop anywhere.
+function whyGo(to){
+ const w=WHY[whyNow.id];if(!w)return;
+ cancelAnimationFrame(whyFrame);to=Math.max(0,Math.min(w.steps.length-1,to));
+ const from=whyNow.v,t0=performance.now();
+ if(!w.cont||matchMedia('(prefers-reduced-motion: reduce)').matches){whyNow.v=to;return whyPaint()}
+ const tick=t=>{const k=Math.min(1,Math.max(0,(t-t0)/1100));whyNow.v=k===1?to:from+(to-from)*(k<.5?2*k*k:1-2*(1-k)*(1-k));whyPaint();if(k<1&&$('#whyPanel'))whyFrame=requestAnimationFrame(tick)};
+ whyFrame=requestAnimationFrame(tick);
+}
+function whyAction(a){
+ const [,what,n]=a.split(':');
+ if(what==='lesson'){openLesson(n);render();window.scrollTo(0,0);return}
+ if(what==='close')return lessonClose();
+ if(what==='step')return whyGo(Math.round(whyNow.v)+Number(n));
+ cancelAnimationFrame(whyFrame);whyNow.v=whyAt();
+ if(what==='pick'){whyNow.pick=Number(n);whyNow.stage='move'}
+ if(what==='say'&&whyReady())whyNow.stage='say';
+ if(what==='done'&&whyNow.stage==='say')whyNow.stage='done';
+ const box=$('.lesson-body'),y=box?.scrollTop||0,wy=window.scrollY;render();
+ if($('.lesson-body'))$('.lesson-body').scrollTop=y;else window.scrollTo(0,wy);
+ if(what==='pick')document.querySelector('[data-act="'+a+'"]')?.focus({preventScroll:true});
+ else $('.why-say')?.scrollIntoView({block:'nearest'});
+}
+
+// A whole lesson in place of the picture (weather). The lesson file knows nothing of the record; this side keeps the step.
+const LESSONS={'e-weather':{mount:(...a)=>WeatherLesson.mount(...a),ask:'雨の真夜中。このあと、気温はどうなる？',lead:'空気をおして、町の記録から空のなぞをとく。とちゅうで、いつでもやめられる。'}};
+let lessonRun=null,lessonOff=null;
+const lessonStep=id=>state.mapLesson?.[id];
+const keepLesson=(id,step)=>{const old=state.mapLesson;state.mapLesson={...old,[id]:step};if(!save())state.mapLesson=old};
+function lessonCard(id){
+ const l=LESSONS[id],at=lessonStep(id);
+ if(at===undefined&&lastDays())return '';
+ return '<section class="panel why lesson-card" id="whyPanel"><div class="why-ask"><small>'+(at>0?'つづきがある':'なぞ')+'</small><h2>'+esc(l.ask)+'</h2></div><p>'+esc(l.lead)+'</p>'+btn(at>0?'つづきから':'やってみる','why:lesson:'+id)+'</section>';
+}
+const openLesson=(id,only,after)=>{lessonRun={id,only,after,back:page==='mapCompare'?'mapCompare':page==='home'?'home':'unit'};page='mapLesson'};
+function lessonPage(){
+ return lessonFrame('<div class="lesson-top">'+btn('← とじる','why:close','plain')+'<span class="lesson-count">'+esc(unitInfo(lessonRun.id).name)+'</span></div>','<div id="lessonHost"></div>','','has-lesson');
+}
+function lessonMount(){
+ lessonOff?.();lessonOff=null;const host=$('#lessonHost'),r=lessonRun;if(!host||!r)return;
+ lessonOff=LESSONS[r.id].mount(host,{start:r.only?0:lessonStep(r.id)||0,only:r.only,
+  onStep:n=>{if(!r.only)keepLesson(r.id,n)},
+  onCheck:(ok,n)=>{if(!r.only||r.noted)return;r.noted=true;const old=state.mapSort;state.mapSort={...old,[r.id]:{at:Date.now(),ok}};if(!save())state.mapSort=old},
+  onEnd:()=>{if(!r.only)keepLesson(r.id,0);lessonClose()}});
+}
+function lessonClose(){const r=lessonRun;lessonOff?.();lessonOff=null;lessonRun=null;page=r?.after==='run'&&mapRun?'mapDone':r?.back==='mapCompare'&&mapRun?'mapCompare':r?.back==='home'?'home':'unit';if(r)mapUnit=r.id;render();window.scrollTo(0,0)}
+
+// A question from another situation (v4.3.0). Two linked parts, so a lucky guess rarely passes; only the first try counts.
+let caseRun=null;
+function casePage(){
+ const r=caseRun,u=unitInfo(r.unit),c=r.c,all=r.picks.every(p=>p!==null);
+ return lessonFrame('<div class="lesson-top">'+btn('← 地図','map:quit','plain')+'<span class="lesson-count">ちがう場面で</span></div>',
+ '<section class="question panel"><small>'+esc(u.name)+'</small><h2>'+esc(c.story)+'</h2>'+(c.table?'<div class="case-table"><table>'+c.table.map((row,i)=>'<tr>'+row.map((x,j)=>i&&j?'<td>'+esc(x)+'</td>':'<th>'+esc(x)+'</th>').join('')+'</tr>').join('')+'</table></div>':'')+(c.pic?'<div class="why-pic case-pic">'+c.pic+'</div>':'')+'</section>'+
+ c.parts.map((x,i)=>'<section class="panel sort-item"><b>'+(i+1)+'　'+esc(x.q)+'</b><div class="case-pick" role="group" aria-label="'+esc(x.q)+'">'+x.opts.map((o,j)=>'<button data-act="case:'+i+':'+j+'" class="secondary'+(r.picks[i]===j?' chosen':'')+(r.done&&j===x.ans?' right':'')+'" aria-pressed="'+(r.picks[i]===j)+'"'+(r.done?' disabled':'')+'>'+esc(o)+'</button>').join('')+'</div></section>').join('')+
+ (r.done?'<section class="panel why-say" role="status"><small>'+(r.tries===1?'自分で、つきとめた':'ここが見る所')+'</small><p class="because"><b>なぜ</b>'+esc(c.why)+'</p></section>':r.tries?'<section class="panel why-say" role="status"><small>まだ合わない所がある</small><p>'+esc(c.look)+'</p></section>':''),
+ r.done?btn('つぎへ','case:next'):btn('たしかめる','case:check','primary',!all)+(r.tries>1?btn('答えと理由を見る','case:show','secondary'):''));
+}
+function caseAction(a){
+ const [,i,j]=a.split(':'),r=caseRun;if(!r)return;
+ if(i==='next'){page=r.after==='run'&&mapRun?'mapDone':'unit';mapUnit=r.unit;caseRun=null;render();window.scrollTo(0,0);return}
+ if(i==='check'){
+  if(r.done||r.picks.includes(null))return;
+  const ok=r.c.parts.every((x,n)=>x.ans===r.picks[n]);
+  if(!r.tries){const old=state.mapSort;state.mapSort={...old,[r.unit]:{at:Date.now(),ok}};if(!save()){state.mapSort=old;return render()}}
+  r.tries++;r.done=ok;
+ }else if(i==='show')r.done=true;
+ else if(!r.done&&r.c.parts[i])r.picks[i]=Number(j);
+ const y=$('.lesson-body')?.scrollTop||0;render();if($('.lesson-body'))$('.lesson-body').scrollTop=y;
+ if(i==='check'||i==='show')$('.why-say')?.scrollIntoView({block:'nearest'});else document.querySelector('[data-act="'+a+'"]')?.focus({preventScroll:true});
+}
+
+// Another way of asking (v4.3.0): the unit's own comparison, shuffled. Graded by the app, not by self-rating.
+let sortRun=null;
+const sortOf=id=>{const r=state.mapSort?.[id];return r&&Number.isFinite(r.at)?r:null};
+const sorted=id=>!unitInfo(id)?.rows||sortOf(id)?.ok===true;
+const sortReady=id=>Boolean(unitInfo(id)?.rows)&&unitStat(id).far>0&&!sorted(id)&&(!sortOf(id)||sortOf(id).at<midnight(Date.now()));
+function openSort(id,after){
+ if(LESSONS[id])return openLesson(id,'check',after);
+ if(CASES[id]){caseRun={unit:id,after,c:CASES[id](),picks:[],tries:0,done:false};caseRun.picks=caseRun.c.parts.map(()=>null);page='mapCase';return}
+ const u=unitInfo(id),rows=shuffle(u.rows.filter(r=>r[1]!==r[2])).slice(0,3);
+ let sides=rows.map(()=>1+Math.floor(Math.random()*2));if(sides.length>1&&sides.every(s=>s===sides[0]))sides[Math.floor(Math.random()*sides.length)]=3-sides[0];
+ sortRun={unit:id,after,items:rows.map((r,i)=>({label:r[0],text:r[sides[i]],side:sides[i]})),picks:rows.map(()=>0),done:false};page='mapSort';
+}
+function sortPage(){
+ const r=sortRun,u=r&&unitInfo(r.unit);if(!u){page='map';return mapPage()}
+ const good=r.items.filter((x,i)=>r.picks[i]===x.side).length;
+ return lessonFrame('<div class="lesson-top">'+btn('← 地図','map:quit','plain')+'<span class="lesson-count">ちがう聞き方で</span></div>','<section class="question panel"><small>'+esc(u.name)+'</small><h2>どちらのこと？</h2></section>'+
+ r.items.map((x,i)=>{const p=r.picks[i],ok=p===x.side;return '<section class="panel sort-item"><p><small>'+esc(x.label)+'</small><b>'+esc(x.text)+'</b></p><div class="sort-pick" role="group" aria-label="'+esc(x.label+'　'+x.text)+'">'+[1,2].map(s=>'<button data-act="sort:'+i+':'+s+'" class="secondary'+(p===s?' chosen':'')+(r.done&&s===x.side?' right':'')+'" aria-pressed="'+(p===s)+'"'+(r.done?' disabled':'')+'>'+esc(s===1?u.a:u.b)+'</button>').join('')+'</div>'+(r.done?'<p role="status">'+(ok?'○ 合っている':'答えは「'+esc(x.side===1?u.a:u.b)+'」')+'</p>':'')+'</section>'}).join('')+
+ (r.done&&good<r.items.length?'<section class="panel">'+compareTable(u)+'</section>':''),
+ r.done?btn(good===r.items.length?'つぎへ':'わかった。つぎへ','sort:next'):btn('たしかめる','sort:check','primary',r.picks.includes(0)));
+}
+function sortAction(a){
+ const [,i,s]=a.split(':'),r=sortRun;if(!r)return;
+ if(i==='next'){page=r.after==='run'&&mapRun?'mapDone':'unit';mapUnit=r.unit;sortRun=null;render();window.scrollTo(0,0);return}
+ if(i==='check'){
+  if(r.done||r.picks.includes(0))return;
+  const old=state.mapSort;state.mapSort={...old,[r.unit]:{at:Date.now(),ok:r.items.every((x,n)=>r.picks[n]===x.side)}};
+  if(!save()){state.mapSort=old;return render()}
+  r.done=true;render();return;
+ }
+ if(!r.done&&r.items[i]){r.picks[i]=Number(s);const y=$('.lesson-body')?.scrollTop||0;render();if($('.lesson-body'))$('.lesson-body').scrollTop=y;document.querySelector('[data-act="'+a+'"]')?.focus({preventScroll:true})}
+}
+
+// Units to do first (v4.3.0): chosen on the device, at most eight. The public file names no one's weak spots.
+const firstUnits=()=>(Array.isArray(state.mapFirst)?state.mapFirst:[]).filter(id=>unitInfo(id)&&inUnit(id).length).slice(0,8);
+function firstPanel(){
+ const on=firstUnits();
+ return '<details class="panel first-pick" id="firstPick"'+(firstOpen?' open':'')+'><summary>先にやる単元を選ぶ（'+on.length+' / 8）</summary>'+MAP_FIELDS.map(f=>'<h3>'+f+'</h3><div>'+fieldUnits(f).map(u=>'<label><input type="checkbox" data-first="'+u.id+'"'+(on.includes(u.id)?' checked':'')+(!on.includes(u.id)&&on.length>=8?' disabled':'')+'>'+esc(u.name)+'</label>').join('')+'</div>').join('')+'</details>';
+}
+let firstOpen=false;
+document.addEventListener('change',e=>{
+ const id=e.target.dataset?.first;if(!id)return;
+ const on=firstUnits(),old=[state.mapFirst,state.mapFirstAt];
+ state.mapFirst=e.target.checked?unique([...on,id]).slice(0,8):on.filter(x=>x!==id);state.mapFirstAt=Date.now();firstOpen=true;
+ if(!save())[state.mapFirst,state.mapFirstAt]=old;
+ const y=window.scrollY;render();window.scrollTo(0,y);document.querySelector('[data-first="'+id+'"]')?.focus({preventScroll:true});
+});
+document.addEventListener('input',e=>{if(e.target.id==='whyStep'){cancelAnimationFrame(whyFrame);whyNow.v=Number(e.target.value);whyPaint()}});
+
+// On the comparing step the table comes after the learner has said why.
+const tableLater=u=>LESSONS[u.id]?'<section class="panel"><details class="tellapart"><summary>くらべる表を見る</summary>'+compareTable(u)+'</details></section>':!WHY[u.id]?null:whyNow.id===u.id&&whyNow.stage==='done'?'<section class="panel">'+compareTable(u)+'</section>':'';
+const lessonHome=()=>firstUnits().filter(id=>LESSONS[id]&&lessonStep(id)!==0).slice(0,1).map(lessonCard).join('');
+// 図は WHY、ちがう場面の1問は CASES。形は README.md を見る。
+Object.assign(WHY,(()=>{
+const S=12,B='font-weight="700"',left='style="text-anchor:start"',cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const coil=(x,y,h)=>{let d='M'+x+' '+y;for(let i=0;i<8;i++)d+='L'+(x+(i%2?-13:13))+' '+(y+h*(i+.5)/8);return P(d+'L'+x+' '+(y+h),'w-coil')};
+const coilX=(x,y,w)=>{let d='M'+x+' '+y;for(let i=0;i<8;i++)d+='L'+(x+w*(i+.5)/8)+' '+(y+(i%2?-13:13));return P(d+'L'+(x+w)+' '+y,'w-coil')};
+const mass=(x,y)=>R(x-29,y,58,30,'w-clay','rx="5"')+T(x,y+21,'おもり',S,'class="w-on"');
+return {
+'p-buoy':{q:'しずんでいる120gのねん土を、中が空どうの箱の形にして、どんどん大きく広げる。浮力はどうなる？',opts:['ずっと大きくなる','とちゅうから変わらない','はじめから変わらない'],ans:1,cont:true,see:[0,2,4],steps:['かたまり','少し広げる','もう少し','広げる','大きく広げる'],
+ draw(v,done){const V=mix([60,90,120,180,240],v),w=mix([56,76,94,132,164],v),h=V/w*52,rise=cl((v-2)/.35),low=226-h,high=80-h*(1-120/Math.max(120,V)),top=low+(high-low)*rise,x=126-w/2,push=rise<1?Math.min(V,120+(V-120)*(1-rise)):120,sub=Math.max(top,80),bh=.58;
+  return R(10,80,232,146,'w-water')+R(x,top,w,h,'w-clay','rx="7"')+(v>.05?R(x+7,top+7,w-14,h-14,'w-air'):'')+(done?R(x,sub,w,top+h-sub,'w-sub'):'')+L(10,80,242,80,'w-surface')+P('M10 44V226H242V44','w-line')+
+  A(116,top+h/2,116,top+h/2+54,'w-down')+A(136,top+h/2,136,top+h/2-push*.45,'w-up')+
+  T(302,22,'おしのけた水',S)+R(266,140-push*bh,72,push*bh,'w-water')+P('M265 36V140H339V36','w-line')+T(302,132,Math.round(push)+'g',13,'class="w-ink" '+B)+
+  T(300,176,'↑浮力 '+Math.round(push)+'g',13,B)+T(300,206,'↓重さ 120g',13)},x:0,w:360,h:264,
+ note:['体積60cm³が、全部水の中。浮力は60g。しずんでいる。','体積90cm³が、全部水の中。浮力は90g。しずんでいる。','体積120cm³が、全部水の中。浮力は120g。うくか、しずむかの境目。','体積180cm³。水の中に120cm³、水の上に60cm³。浮力は120g。','体積240cm³。水の中に120cm³、水の上に120cm³。浮力は120g。'],
+ say:'うくまでは、広げるほど浮力が大きくなった。うくと、いくら広げても変わらない。なぜ？ 「おしのけた水」を使って言おう。',
+ why:'浮力は、おしのけた水の重さと同じ。しずんでいる間は全体が水の中なので、広げた分だけ多くの水をおしのける。重さと同じ120g分の水をおしのけると、つり合ってうく。もっと広げても、その分は水の上に出るだけなので、浮力は重さと同じ120gのまま。',tip:'水は1cm³が1g。箱の中に水は入らないとする。しずんでいる時は、浮力でたりない分を底がささえている。'},
+'p-spring':{q:'おもり1個をつるすと、2cmのびるばね。横にして、両はしの糸をかっ車にかけ、おもりを1個ずつつるすと、何cmのびる？',opts:['1cm','2cm','4cm'],ans:1,cont:true,see:[1,2,3],steps:['1本に、おもり1個','両はしに、おもり1個ずつ','2本をたてに（直列）','2本を横に（並列）'],
+ draw(v,done){const k=Math.round(v),f=1-2*Math.abs(v-k),e=f*f*(3-2*f),on=f>.85,lab=(x,y,s)=>done&&on?T(x,y,s,S,B):'',ar=(x1,y1,x2,y2)=>e>.3?A(x1,y1,x1+(x2-x1)*e,y1+(y2-y1)*e,'w-down'):'',ceil=L(90,16,250,16,'w-bar'),base=y=>L(110,y,276,y,'w-guide','stroke-dasharray="5 5"'),
+   ext=(y,d,s)=>(d>2?L(268,y,268,y+d,'w-up'):'')+(on?T(276,y+d/2+6,s,13,left+' '+B):'');
+  if(k===0){const d=32*e;return ceil+coil(170,16,70+d)+base(86)+ext(86,d,'2cm')+mass(170,86+d)+ar(214,88+d,214,122+d)+lab(278,146,'おもり1個分')+(done&&on?A(214,58,214,24,'w-down')+T(222,46,'天井も',S,left)+T(222,64,'1個分で引く',S,left):'')}
+  if(k===1){const d=32*e,a=145-d/2,b=215+d/2,y=70;return L(20,y+16,96,y+16,'w-bar')+L(264,y+16,340,y+16,'w-bar')+L(a,y,60,y)+L(b,y,300,y)+P('M60 '+y+'Q46 '+y+' 46 '+(y+14)+'V'+(150+d/2)+'M300 '+y+'Q314 '+y+' 314 '+(y+14)+'V'+(150+d/2),'w-line')+C(60,y+12,12,'w-stand')+C(300,y+12,12,'w-stand')+coilX(a,y,b-a)+mass(46,150+d/2)+mass(314,150+d/2)+
+    ar(a-4,y-26,a-38,y-26)+ar(b+4,y-26,b+38,y-26)+lab(70,y-46,'おもり1個分')+lab(290,y-46,'おもり1個分')+
+    L(145,y+44,215,y+44,'w-guide')+L(145,y+38,145,y+50,'w-guide')+L(215,y+38,215,y+50,'w-guide')+T(180,y+68,'もとの長さ',S)+(on?T(180,y+100,'のびは 2cm',13,B):'')}
+  if(k===2){const d=32*e;return ceil+coil(170,16,60+d)+C(170,76+d,4,'w-dot')+coil(170,76+d,60+d)+base(136)+ext(136,2*d,'2＋2')+(on?T(276,136+d+26,'＝4cm',13,left+' '+B):'')+(on?T(112,56,'2cm',13)+T(112,156,'2cm',13):'')+mass(170,136+2*d)+ar(214,66+d,214,100+d)+ar(214,140+2*d,214,174+2*d)+lab(284,96+d,'おもり1個分')+lab(284,176+2*d,'おもり1個分')}
+  const d=16*e;return ceil+coil(130,16,70+d)+coil(210,16,70+d)+base(86)+ext(86,d,'1cm')+R(120,86+d,100,6,'w-bar2')+mass(170,92+d)+ar(98,82+d,98,99+d)+ar(242,82+d,242,99+d)+lab(66,132+d,'半個分')+lab(256,132+d,'半個分')},x:0,w:360,h:244,
+ note:['天井につるしたばねに、おもりを1個。のびは2cm。','両はしに1個ずつ、合わせて2個。のびは2cm。','上のばねも、下のばねも、2cmのびた。全体ののびは4cm。','左のばねも、右のばねも、1cmのびた。全体ののびは1cm。'],
+ say:'おもり2個で2cm、1個で4cm、1個で1cm。おもりの数だけでは決まらない。何で決まる？ 赤い矢印（ばねのはしを引く力）を見て言おう。',
+ why:'のびは、ばね1本のはしを引く力で決まる。両はしにつるすと、片方のおもりが天井の代わりをするだけで、引く力は1個分。たてにつなぐと、上も下も1個分で引かれ、2cmずつのびる。横につなぐと、2本で分けてささえるので、1本に半個分。のびも半分になる。',tip:'ばね、糸、棒の重さは考えない。横につなぐときは、おもりを真ん中につるす。'},
+'c-neutral':{q:'塩酸に、水酸化ナトリウム水溶液を少しずつ加える。その液の水を全部蒸発させると、残る固体の量は？',opts:['ずっと同じ調子でふえる','とちゅうから変わらない','とちゅうから、ゆるやかにふえる'],ans:2,cont:true,steps:['0','1','2','3','4','5','6'],unit:'加えた量',
+ draw(v,done){const n=Math.floor(v+1e-6),t=v-n,H=[[38,92],[78,112],[118,90],[58,134]],X=[[118,130],[88,84]],g0=n+(t>.8?(t-.8)/.2:0),col=v<3.8?'w-acid':v<4.35?'w-neutral':'w-base',pair=(x,y)=>C(x,y,15,'w-salt')+C(x-5,y,6,'w-hcl')+C(x+5,y,6,'w-naoh');
+  let s=P('M21 66H149V146Q149 158 137 158H33Q21 158 21 146Z',col)+P('M20 36V146Q20 160 34 160H136Q150 160 150 146V36','w-line');
+  for(let i=0;i<4;i++)s+=i<n?pair(...H[i]):C(H[i][0]-5,H[i][1],6,'w-hcl');
+  for(let i=4;i<n;i++)s+=C(...X[i-4],6,'w-naoh');
+  if(n<6&&(t>0||n===0)||n<6&&v<6){const to=n<4?[H[n][0]+5,H[n][1]]:X[n-4],k=t*t*(3-2*t);s+=C(85+(to[0]-85)*cl((k-.35)/.65),20+(to[1]-20)*k,6,'w-naoh')}
+  s+=P('M79 0H91V10L85 16L79 10Z','w-bar2')+T(85,182,'BTB溶液：'+(v<3.8?'黄色':v<4.35?'緑色':'青色'),S);
+  // 蒸発させた後の皿
+  s+=T(262,24,'水を蒸発させると',S)+L(166,96,190,96)+P('M182 88L191 96L182 104','w-line')+P('M200 74Q206 128 262 128T324 74','w-line');
+  const D=[[232,104],[266,110],[297,96],[249,78]],E=[[284,76],[218,84]];for(let i=0;i<Math.min(4,n);i++)s+=pair(...D[i]);for(let i=4;i<n;i++)s+=C(...E[i-4],6,'w-naoh');
+  s+=T(262,152,v<.8?'何も残らない':'残った固体',S)+C(194,177,6,'w-hcl')+T(206,183,'塩酸',S,left)+C(266,177,6,'w-naoh')+C(12,207,0,'w-naoh')+T(278,183,'水酸化Na',S,left);
+  // 固体の量のグラフ（食塩1個分＝12、水酸化ナトリウム1個分＝8。実際の重さの比に近い）
+  const gx=q=>40+q*44,gy=q=>312-(Math.min(4,q)*15+Math.max(0,q-4)*10),q=n+cl((t-.5)/.5)*(t>0?1:0);
+  s+=T(20,218,'残る固体の量',S,left)+P('M40 226V312H318','w-line')+T(300,332,'加えた量',S)+P('M40 312L'+gx(Math.min(4,q))+' '+gy(Math.min(4,q))+(q>4?'L'+gx(q)+' '+gy(q):''),'w-temp')+C(gx(q),gy(q),6,'w-now-dot');
+  if(done&&v>=4)s+=L(gx(4),312,gx(4),gy(4),'w-guide','stroke-dasharray="4 4"')+T(gx(4)-6,300,'食塩だけ',S,'style="text-anchor:end"')+(v>4.9?P('M'+gx(4)+' '+gy(4)+'H'+gx(q),'w-guide','fill="none" stroke-dasharray="4 4"')+T(gx(6)+4,gy(4)+22,'食塩は同じ',S,'style="text-anchor:end"'):'');
+  return s},x:0,w:360,h:340,
+ note:v=>v===0?'液の中は塩酸だけ。蒸発させると、何も残らない。':v<4?'2つが合わさった物が'+v+'個。黄色いつぶは'+(4-v)+'個。固体は、同じ調子でふえている。':v===4?'2つが合わさった物が4個。黄色いつぶは、もうない。':'合わさった物は4個のまま。青いつぶが'+(v-4)+'個。固体のふえ方が、ゆるやかになった。',see:[2,4,6],
+ say:'4をこえると、固体のふえ方がゆるやかになったのは、なぜ？ 合わさった物（食塩）は、どうなった？ つぶを見て言おう。',
+ why:'食塩は、塩酸と水酸化ナトリウムが合わさってできる。塩酸を使い切ると、食塩はもうふえず、余った水酸化ナトリウムの分だけがふえる。だから、ふえ方がゆるやかになる。折れ曲がる所が、ちょうど中和した所。塩酸が余った時は、気体の塩化水素になって出ていくので、固体に残らない。',tip:'つぶの数は、量の関係を見るための例。中和では水もできる。水酸化Naは、水酸化ナトリウムのこと。'}
+}})());
+Object.assign(CASES,(()=>{
+const one=a=>a[Math.random()*a.length|0],mix4=(q,right,...wrong)=>{const o=shuffle([right,...wrong]);return{q,opts:o,ans:o.indexOf(right)}},n1=x=>String(Math.round(x*10)/10),S=13,B='font-weight="700"';
+const svg=(h,s,l)=>'<svg viewBox="0 0 360 '+h+'" role="img" aria-label="'+l+'">'+s+'</svg>';
+const coil=(x,y,h)=>{let d='M'+x+' '+y;for(let i=0;i<8;i++)d+='L'+(x+(i%2?-12:12))+' '+(y+h*(i+.5)/8);return P(d+'L'+x+' '+(y+h),'w-coil')};
+const buoy=[
+()=>{ // 角柱を少しずつ水に入れる表
+ const a=one([5,10,15]),w=a*8+one([60,70,90]),r=d=>w-a*Math.min(8,d);
+ return{story:'高さ8cmの角柱を、ばねばかりにつるし、まっすぐ水に入れていく。底にはつかない。水は1cm³が1g。',table:[['底の面の深さ','目もり'],...[0,2,4,6].map(d=>[d+'cm',r(d)+'g'])],
+ parts:[mix4('底の面の深さが10cmの時、目もりは？',(w-8*a)+'g',(w-10*a)+'g',(w-6*a)+'g','0g'),mix4('この角柱の体積は？ また、そう言えるわけは？',8*a+'cm³。全部入れた時にへった目もりの分が、おしのけた水の重さだから',w+'cm³。水の外での重さと、同じ数になるから',(w-8*a)+'cm³。全部入れた時の目もりと、同じ数になるから',10*a+'cm³。深さ10cmまでにへる目もりと、同じ数になるから')],
+ look:'目もりは、2cmごとに何gずつへる？ 角柱の高さは8cm。上の面まで水に入った後も、おしのける水はふえるかな。',
+ why:'2cm入るごとに'+2*a+'gへる。8cmで全部入り、'+8*a+'gへって'+(w-8*a)+'g。その後は、深くしても、おしのける水がふえないので変わらない。へった'+8*a+'gが浮力で、おしのけた水の重さと同じ。水は1cm³が1gなので、体積は'+8*a+'cm³。'}},
+()=>{ // 4つの物の浮力をくらべる
+ let I,big,top;for(;;){const f=()=>{const w=ri(8,24)*10;return[w,w+ri(5,16)*10]},k=()=>{const v=ri(8,22)*10;return[v+ri(3,12)*10,v]};I=shuffle([f(),f(),k(),k()]);const b=I.map(x=>Math.min(...x)),s=[...b].sort((x,y)=>y-x),vs=I.map(x=>x[1]),ws=I.map(x=>x[0]);top=b.indexOf(s[0]);big=vs.indexOf(Math.max(...vs));
+  const set=new Set([I[big][0],I[big][1],I[big][1]-I[big][0]]);if(s[0]-s[1]>=20&&big!==top&&I[big][0]<I[big][1]&&vs.filter(x=>x===vs[big]).length===1&&set.size===3&&ws.indexOf(Math.max(...ws))!==top)break}
+ const N=['ア','イ','ウ','エ'],[w,v]=I[big];
+ return{story:'中に空どうがあったり、なかったりする4つの物を、水に入れて手をはなす。体積は、空どうもふくめた大きさ。空どうに水は入らない。水は1cm³が1g。',table:[['','ア','イ','ウ','エ'],['重さ(g)',...I.map(x=>x[0])],['体積(cm³)',...I.map(x=>x[1])]],
+ parts:[{q:'浮力がいちばん大きいのは？',opts:N,ans:top},mix4(N[big]+'にはたらく浮力は？ また、そのわけは？',w+'g。ういて止まり、重さとつり合うから',v+'g。体積と同じだけ、水をおしのけるから',(v-w)+'g。体積の数と、重さの数の差だから','0g。ういている物には、浮力がはたらかないから')],
+ look:'まず、それぞれが「うく」か「しずむ」かを決めよう。うく物は、全体が水の中に入っているかな。',
+ why:'しずむ物は全体が水の中なので、浮力は体積の分。うく物は、重さと同じ浮力で止まる。'+I.map((x,i)=>N[i]+'は'+(x[0]<x[1]?'ういて':'しずんで')+Math.min(...x)+'g').join('、')+'。いちばん大きいのは'+N[top]+'。'}},
+()=>{ // 食塩水
+ const [w,v]=one([[108,100],[96,90],[132,120],[84,80],[120,110],[144,130]]),s=v*1.2;
+ return{story:v+'cm³で'+w+'gの物は、水に入れるとしずんだ。同じ物を、1cm³が1.2gのこい食塩水に入れて手をはなすと、ういて止まった。',
+ parts:[mix4('ういて止まった時、食塩水からの浮力は？',w+'g',n1(s)+'g',v+'g',n1(s-w)+'g'),mix4('水ではしずむのに、食塩水ではうくのは、なぜ？','全部しずめた時の浮力が、水では'+v+'g、食塩水では'+n1(s)+'gになるから','全部しずめた時の浮力が、水では'+n1(s)+'g、食塩水では'+v+'gになるから','全部しずめた時の浮力が、水では0g、食塩水では'+w+'gになるから','食塩水の中では、物の重さが'+w+'gから'+v+'gにへるから')],
+ look:'ういて止まっている物は、上向きの力と下向きの力がどうなっている？ 全部しずめた時は、水や食塩水を何cm³おしのける？ それは何g？',
+ why:'ういて止まる物の浮力は、重さと同じ'+w+'g。全部しずめると、食塩水を'+v+'cm³おしのけ、浮力は'+n1(s)+'gになる。これは重さより大きいので、うく。水では、全部しずめても'+v+'gで、重さにたりない。'}}
+];
+const spring=[
+()=>{ // ばね・おもり・ばね・おもり
+ const e=one([.5,1,2]),[p,q]=one([[20,40],[40,20],[30,10],[20,60],[60,20],[10,30]]),c=g=>n1(g/10*e)+'cm',mass=(y,g)=>R(144,y,72,30,'w-clay','rx="5"')+T(180,y+21,g+'g',S,'class="w-on" '+B);
+ return{story:'10gで'+n1(e)+'cmのびる、同じばねが2本ある。図のように、おもりを2個つるした。ばねの重さは考えない。',
+ pic:svg(236,L(110,12,250,12,'w-bar')+coil(180,12,76)+mass(88,p)+coil(180,118,66)+mass(184,q)+T(236,58,'上のばね',S,'style="text-anchor:start"')+T(236,158,'下のばね',S,'style="text-anchor:start"'),'天井から、上のばね、'+p+'gのおもり、下のばね、'+q+'gのおもりの順につながる'),
+ parts:[mix4('上のばねは、何cmのびている？',c(p+q),c(p),c(q),c((p+q)/2)),mix4('下の'+q+'gのおもりだけをはずす。上のばねののびは？',c(p)+'。上のばねを引くのが、'+p+'gだけになるから',c(p+q)+'。下のおもりは、下のばねだけを引いていたから',c(q)+'。のびは、はずしたおもりの重さで決まるから','0cm。おもりをはずすと、もとの長さにもどるから')],
+ look:'上のばねの、すぐ下のはしに注目。そこから下に、何がぶら下がっている？',
+ why:'上のばねには、下にある物が全部ぶら下がっている。'+p+'＋'+q+'＝'+(p+q)+'gで引かれ、'+c(p+q)+'のびる。下のおもりをはずすと、'+p+'gだけになり、のびは'+c(p)+'。下のばねを引いていたのは、'+q+'gだけ。'}},
+()=>{ // 表からもとの長さ → たてに2本
+ const e=one([2,4]),l=one([9,11,13,14,15]),g=one([10,20]);
+ return{story:'ばねにおもりをつるして、ばね全体の長さをはかった。ばねの重さは考えない。',table:[['おもり',g+'g',2*g+'g',3*g+'g'],['ばねの長さ',(l+e)+'cm',(l+2*e)+'cm',(l+3*e)+'cm']],
+ parts:[mix4('おもりをつるさない時の長さは？',l+'cm',(l+e)+'cm',n1((l+e)/2)+'cm',e+'cm'),mix4('同じばね2本をたてにつなぎ、下に'+g+'gを1個つるす。ばね2本分の長さは？',(2*l+2*e)+'cm。どちらのばねも、'+g+'gで引かれるから',(2*l+e)+'cm。のびるのは、おもりにつながる下のばねだけだから',n1(2*l+e/2)+'cm。2本で、おもりを半分ずつささえるから',(2*l+4*e)+'cm。2本になると、引く力も2倍になるから')],
+ look:'おもりが'+g+'gふえるごとに、何cmのびる？ たてにつないだ時は、上のばねと下のばねを、別々に考えよう。',
+ why:g+'gごとに'+e+'cmのびるので、もとの長さは'+(l+e)+'−'+e+'＝'+l+'cm。たてにつなぐと、上にも下にも'+g+'gの力がかかり、1本が'+(l+e)+'cm。2本で'+(2*l+2*e)+'cm。'}},
+()=>{ // ばねと浮力と台はかり
+ const e=one([.5,1]),v=one([30,40,50]),w=v+one([60,70,80]),b=one([400,500,600]),c=g=>n1(g/10*e)+'cm';
+ return{story:'10gで'+n1(e)+'cmのびるばねに、'+w+'gの物をつるす。台ばかりの上の、水を入れたビーカーに、物を全部しずめると、ばねののびは'+c(w-v)+'になった。底にはつかず、水もこぼれない。ばねと糸の重さ、糸の体積は考えない。',
+ pic:svg(214,L(120,12,240,12,'w-bar')+coil(180,12,64)+L(180,76,180,104)+R(125,92,110,74,'w-water')+R(162,104,36,32,'w-clay','rx="4"')+P('M124 78V166H236V78','w-line')+R(104,167,152,10,'w-stand')+P('M116 178H244L256 208H104Z','w-line')+T(180,201,'台ばかり',S),'ばねにつるした物が、台ばかりの上のビーカーの水に、全部しずんでいる'),
+ parts:[mix4('この物の体積は？ 水は1cm³が1g。',v+'cm³',(w-v)+'cm³',w+'cm³',(w+v)+'cm³'),mix4('物を入れる前、台ばかりは'+b+'gだった。入れた後は？',(b+v)+'g。物が受ける浮力と同じ大きさで、水が下へおされるから',b+'g。物はばねがささえていて、底についていないから',(b+w)+'g。物の重さが全部、ビーカーにかかるから',(b-v)+'g。水が物をおし上げる分だけ、軽くなるから')],
+ look:'ばねののびから、ばねが引く力を出そう。物の重さとの差は、何がささえている？ ささえた側は、どちらへおし返される？',
+ why:'ばねが引く力は'+(w-v)+'g。物は'+w+'gなので、差の'+v+'gが浮力。おしのけた水も'+v+'gで、体積は'+v+'cm³。水は物を'+v+'gで上へおし、物は同じ大きさで水を下へおす。だから台ばかりは'+v+'gふえて'+(b+v)+'g。'}},
+()=>{ // グラフ
+ const [x,y,d]=one([[1,.5,4],[2,1,8],[2,.5,12],[1,.5,6],[2,1,10]]),l=one([8,10]),t=d/(x-y)*10,sw=Math.random()<.5,N=sw?['イ','ア']:['ア','イ'],X=g=>44+g*4,a6=l+6*x,b6=l+d+6*y,max=b6+2,k=190/max,Y=c=>206-c*k,m=(Y(a6)+Y(b6))/2,gap=Math.max(11,(Y(a6)-Y(b6))/2),st='style="text-anchor:start"';let s='';
+ for(let c=0;c<=max;c+=2)s+=L(44,Y(c),284,Y(c),'w-guide','opacity=".35"')+(c%4?'':T(38,Y(c)+6,c,S,'style="text-anchor:end"'));for(let g=0;g<=60;g+=10)s+=L(X(g),206,X(g),Y(max),'w-guide','opacity=".35"')+(g%20?'':T(X(g),226,g,S));
+ s+=P('M44 '+Y(max)+'V206H288','w-line')+P('M'+X(0)+' '+Y(l)+'L'+X(60)+' '+Y(a6),'w-temp')+P('M'+X(0)+' '+Y(l+d)+'L'+X(60)+' '+Y(b6),'w-push')+[[0,l],[60,a6],[0,l+d],[60,b6]].map(z=>C(X(z[0]),Y(z[1]),4.5,'w-dot')).join('')+
+  T(54,Y(l)+22,l+'cm',S,st)+T(54,Y(l+d)-20,l+d+'cm',S,'style="text-anchor:start;paint-order:stroke;stroke:var(--bg);stroke-width:5px"')+T(292,m+gap+6,N[0]+' '+a6+'cm',S,st+' '+B)+T(292,m-gap+6,N[1]+' '+b6+'cm',S,st+' '+B)+T(164,248,'おもりの重さ（g）',S)+T(6,-6,'ばねの長さ（cm）',S,st);
+ return{story:'2本のばねア、イにおもりをつるし、ばね全体の長さを調べた。どちらも、もっと重くしても同じ調子でのびる。',pic:'<svg viewBox="0 -26 360 282" role="img" aria-label="'+N[0]+'は0gで'+l+'cm、60gで'+(l+6*x)+'cm。'+N[1]+'は0gで'+(l+d)+'cm、60gで'+(l+d+6*y)+'cm">'+s+'</svg>',
+ parts:[mix4('アとイの長さが同じになるのは、何gの時？',n1(t)+'g',n1(d/x*10)+'g',n1(2*t)+'g',n1(t+20)+'g'),mix4('のびにくいのは、どちら？ また、そのわけは？',N[1]+'。同じ重さをふやした時の、のびが小さいから',N[1]+'。おもりをつるさない時の長さが長いから',N[0]+'。0gから60gまで、ずっと短いから',N[0]+'。グラフのかたむきが急だから')],
+ look:'0gの時の長さの差は何cm？ 10gふえるごとに、その差は何cmちぢまる？ 「長さ」と「のび」は分けて考えよう。',
+ why:'0gの時の差は'+d+'cm。10gごとに、'+N[0]+'は'+n1(x)+'cm、'+N[1]+'は'+n1(y)+'cmのびるので、差は'+n1(x-y)+'cmずつちぢまる。'+d+'÷'+n1(x-y)+'＝'+n1(t/10)+'で、'+n1(t)+'g。のびにくさは、もとの長さではなく、同じ重さをふやした時ののびでくらべる。'}}
+];
+const neutral=[
+()=>{ // 残った固体の表
+ const [s,t]=one([[.3,.2],[.6,.4],[1.5,1]]),n=one([2,3]),m=i=>s*Math.min(i,n)+t*Math.max(0,i-n),g=x=>x.toFixed(1)+'g',i=5,a=s*n,b=t*(i-n);
+ return{story:'同じ量の塩酸に、水酸化ナトリウム水溶液を量を変えて加えた。水を全部蒸発させ、残った固体の重さをはかった。',table:[['加えた量','残った固体'],...[1,2,3,4,5].map(x=>[x*10+'cm³',g(m(x))])],
+ parts:[mix4('ちょうど中和したのは、何cm³加えた時？',n*10+'cm³',...[1,2,3,4,5].filter(x=>x!==n).sort((x,y)=>Math.abs(x-n)-Math.abs(y-n)||x-y).slice(0,3).map(x=>x*10+'cm³')),mix4('50cm³加えた時、残った固体の中身は？','食塩'+g(a)+'と、水酸化ナトリウム'+g(b),'食塩だけ'+g(a+b),'水酸化ナトリウムだけ'+g(a+b),'食塩'+g(a)+'と、固まった塩酸'+g(b))],
+ look:'10cm³ごとに、固体は何gずつふえている？ ふえ方が変わる所をさがそう。その後にふえた物は何？',
+ why:n*10+'cm³までは10cm³ごとに'+g(s)+'、その後は'+g(t)+'ずつふえる。ふえ方が変わる'+n*10+'cm³が、ちょうど中和した所。食塩はそこで'+g(a)+'になり、もうふえない。残りの'+g(b)+'は、余った水酸化ナトリウム。'}},
+()=>{ // 濃さをくらべる
+ const [r,va,vb]=one([[2,20,60],[2,10,40],[3,10,60],[2,20,80]]),c=one([5,10]),na=va/10*r*c,nb=vb/10*c,sw=Math.random()<.5,[A1,B1]=sw?['B','A']:['A','B'],row=[[A1,va,na],[B1,vb,nb]].sort((x,y)=>x[0]<y[0]?-1:1);
+ return{story:'こさのちがう塩酸A、Bを、同じ水酸化ナトリウム水溶液で、ちょうど中和した。',table:[['','塩酸の量','加えた量'],...row.map(x=>['塩酸'+x[0],x[1]+'cm³',x[2]+'cm³'])],
+ parts:[mix4('塩酸のこさをくらべると？',A1+'は、'+B1+'の'+r+'倍こい',B1+'は、'+A1+'の'+n1(nb/na)+'倍こい',B1+'は、'+A1+'の'+vb/va+'倍こい','AとBは、同じこさ'),mix4('中和する前の塩酸'+A1+va+'cm³に、水'+va+'cm³をまぜる。全部をちょうど中和するには、何cm³加える？',na+'cm³。とけている塩化水素の量は、変わらないから',n1(na/2)+'cm³。塩酸のこさが、半分になるから',2*na+'cm³。液の体積が、2倍になるから','0cm³。水をまぜると、中性になるから')],
+ look:'塩酸の量がちがうままでは、こさはくらべられない。同じ10cm³にそろえると、加える量は何cm³ずつ？',
+ why:'塩酸10cm³あたりにそろえると、'+A1+'は'+r*c+'cm³、'+B1+'は'+c+'cm³。'+A1+'のほうが'+r+'倍こい。水をまぜると、こさは半分になるが、体積は2倍。とけている塩化水素の量は同じなので、必要な量も'+na+'cm³のまま。'}},
+()=>{ // どの液が青い、どの液から食塩だけ
+ const [a,b]=one([[20,30],[30,20],[20,10],[10,20],[30,40]]),N=['ア','イ','ウ','エ'],I=shuffle([[2*a,2*b,0],[a,b+10,1],[3*a,2*b,-1],[2*a,b,-1]]),at=k=>I.map((x,i)=>x[2]===k?N[i]:'').join(''),list=k=>I.map((x,i)=>k(x[2])?N[i]:'').filter(Boolean).join('、');
+ return{story:'ある塩酸'+a+'cm³は、ある水酸化ナトリウム水溶液'+b+'cm³でちょうど中和する。この2つを、次の量でまぜた。',table:[['','塩酸(cm³)','水酸化ナトリウム水溶液(cm³)'],...I.map((x,i)=>[N[i],x[0],x[1]])],
+ parts:[{q:'BTB溶液を入れると、青色になるのは？',opts:N,ans:N.indexOf(at(1))},mix4('塩酸が余った液を、全部蒸発させる。残る固体は？ そのわけは？','食塩だけ。余った塩化水素は、気体になって出ていくから','食塩と、固まった塩酸。余った塩酸も、固体になるから','何も残らない。塩酸が余ると、全部蒸発するから','食塩と、水酸化ナトリウム。どちらも、もとは固体だから')],
+ look:'それぞれの塩酸を、ちょうど中和する量は何cm³？ それとくらべよう。余った塩酸は、蒸発させるとどうなる？',
+ why:'ちょうど中和する量は、'+I.map((x,i)=>N[i]+'が'+x[0]/a*b+'cm³').join('、')+'。それより多く加えた'+at(1)+'だけが、水酸化ナトリウムが余って青色。'+at(0)+'は中性。'+list(k=>k<0)+'は塩酸が余る。加えた水酸化ナトリウムは全部食塩になり、余った塩化水素は気体になって出ていくので、残る固体は食塩だけ。'}}
+];
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>k=>(a[k]||one(a))();// k は試す時だけ（出方の番号）
+return{'p-buoy':pick(buoy),'p-spring':pick(spring),'c-neutral':pick(neutral)}})());
+// 図は WHY、ちがう場面の1問は CASES。形は README.md を見る。
+{
+const b01=(x,a=0,b=1)=>Math.max(0,Math.min(1,(x-a)/(b-a))),rnd=n=>{const x=Math.sin(n*127.1+3.7)*43758.5453;return x-Math.floor(x)},box='font-weight="700"',ink='class="w-ink"';
+Object.assign(WHY,{
+/* 4つの皿を同時に熱する。つぶが出ていくか、残るかを見る */
+'c-liquid':{q:'うすい塩酸を加熱して、水を全部蒸発させる。あとに残るのは？',opts:['白い固体','黄色い液','何も残らない'],ans:2,cont:true,see:[2,4],steps:['熱する前','熱し始め','水が半分','もう少し','水がなくなった'],x:0,w:400,h:372,
+ draw(v,done){const k=v/4,D=[['塩酸','黄','w-acid',1,0],['食塩水','緑','w-neutral',0,1],['アンモニア水','青','w-base',1,0],['水酸化ナトリウム水溶液','青','w-base',0,1]];
+  return D.map(([n,c,cl,gas],i)=>{const X=i%2*200,Y=(i>>1)*186,g=74*(1-k),top=Y+134-g/2,N=9;let s=n.length>8?T(X+100,Y+20,n.slice(0,8),14,box)+T(X+100,Y+40,n.slice(8),14,box):T(X+100,Y+20,n,14,box);
+   if(k<.99)s+=P('M'+(X+30+(1-g/74)*26)+' '+top+'H'+(X+170-(1-g/74)*26)+'Q'+(X+150)+' '+(Y+136)+' '+(X+100)+' '+(Y+138)+'Q'+(X+50)+' '+(Y+136)+' '+(X+30+(1-g/74)*26)+' '+top+'Z',cl);
+   s+=P('M'+(X+26)+' '+(Y+94)+'Q'+(X+46)+' '+(Y+140)+' '+(X+100)+' '+(Y+140)+'Q'+(X+154)+' '+(Y+140)+' '+(X+174)+' '+(Y+94),'w-line');
+   for(let j=0;j<7;j++){const p=(k*4+rnd(j+i*9))%1;if(k>.03&&k<.97)s+=C(X+45+j*18+Math.sin(p*6+j)*4,Y+100-p*56,3,'w-water2','opacity="'+(.9-p*.8).toFixed(2)+'"')}
+   for(let j=0;j<N;j++){const x0=X+58+(j%5)*20+(j>4?10:0),y0=Y+(j>4?126:114),st=(i===2?.05:.28)+.5*j/N,p=b01(k,st,st+.22),y=y0+(k>0?(Y+133-(j>4?0:5)-y0)*k:0);
+    if(gas){if(p<1)s+=C(x0+Math.sin(p*7+j)*6*p,Math.min(y,Y+134)-p*82,6.5,'w-hcl','stroke="#17384a" stroke-width="1.5" opacity="'+(1-p*.75).toFixed(2)+'"')}else s+=R(x0-6,y-6,12,12,'w-salt')}
+   return s+T(X+100,Y+170,'BTB：'+c+(done?'　'+(gas?'気体':'固体'):''),14,done?box:'')}).join('')+L(200,6,200,366,'w-guide','stroke-dasharray="4 6"')+L(6,184,394,184,'w-guide','stroke-dasharray="4 6"')},
+ note:['水の中の、丸と四角が、とけている物。▶で熱してみよう。','水のつぶが、空気中へ出ていく。アンモニア水の丸も、出始めた。','左の2皿は、丸がへってきた。右の2皿の四角は、へらない。','左の2皿の丸は、あと少し。右の2皿の四角は、まだ全部ある。','左の2皿は、何も残らない。右の2皿は、白い固体が残った。'],
+ say:'下の2皿は、BTBの色が同じ青。なのに、あとに残る物がちがうのは、なぜ？ とけている物の動きで言おう。',
+ why:'とけている物が気体なら、熱すると空気中へ出ていき、何も残らない。固体なら、水が出ていったあとに残る。残るかどうかは、酸性・中性・アルカリ性では決まらない。',tip:'塩酸は塩化水素、炭酸水は二酸化炭素、アンモニア水はアンモニアという気体がとけた液。石灰水には固体がとけている。砂糖水は、熱し続けると黒くこげる。BTBの色は、別に取った液で調べた色。実際のつぶは目に見えない。'},
+/* 血の1滴を追う。黄色い丸が酸素 */
+'b-body':{q:'「肺動脈」を流れる血液は、酸素が多い？ 少ない？',opts:['多い','少ない'],ans:1,cont:true,see:[3,5,8],steps:['全身を出る','大静脈','右心房→右心室','肺動脈','肺','肺静脈','左心房→左心室','大動脈','全身へ'],x:0,w:400,h:392,
+ draw(x,done){const v=Math.round(x),p=along([165,360],[[[40,360],[40,270]],[[40,180],[163,180],[163,209]],[[163,238],[84,238],[84,130]],[[84,34],[200,34]],[[360,34],[360,110]],[[360,180],[237,180],[237,209]],[[237,238],[316,238],[316,300]],[[316,360],[235,360]]],x),
+   full=x<3.75?0:x<4?b01(x,3.75,4):x<7.75?1:1-b01(x,7.75,8),n=1+Math.round(full*3),on=(i,c)=>c+(i===v?' w-now':''),O=(X,Y)=>C(X,Y,5,'w-bulb2');
+  const spots=[[0,-7],[-7,4],[7,4],[0,8]];
+  return P('M140 360H40V180H126',on(1,'w-pipe w-blue'))+P('M84 160V200','w-gap')+P('M126 238H84V34H140',on(3,'w-pipe w-blue'))+P('M260 34H360V180H274',on(5,'w-pipe w-red'))+P('M274 238H316V360H260',on(7,'w-pipe w-red'))+
+   R(140,8,120,52,on(4,'w-organ'),'rx="16"')+R(140,334,120,52,v===0||v===8?'w-organ w-now':'w-organ','rx="16"')+T(200,v===4?82:40,'肺',16)+T(200,v===0||v===8?326:366,'全身',16)+
+   R(126,150,74,120,on(2,'w-blue2'),'rx="10"')+R(200,150,74,120,on(6,'w-red2'),'rx="10"')+L(126,209,274,209)+[[163,'右心房',168],[237,'左心房',168],[163,'右心室',264],[237,'左心室',264]].map(a=>T(a[0],a[2],a[1],13.5,ink)).join('')+
+   T(134,112,'肺動脈',14)+T(90,308,'大静脈',14)+T(310,112,'肺静脈',14)+T(365,306,'大動脈',14)+
+   (x<4?[0,1,2].map(i=>O(153+i*13,21)).join(''):'')+
+   C(p[0],p[1],19,full<.3?'w-bead-b':full>.7?'w-bead-r':'w-bead-m')+spots.slice(0,n).map(s=>O(p[0]+s[0],p[1]+s[1])).join('')+(done?T(134,134,'酸素 少',13.5,box)+T(310,134,'酸素 多',13.5,box):'')},
+ note:['丸い血の1てきを追いかけよう。黄色いつぶは酸素。今は1つ。','大静脈を上へ。酸素のつぶは1つ。','心臓に入って、出ていく。酸素のつぶは1つのまま。','肺動脈を通っている。酸素のつぶは1つ。','肺に着いた。酸素のつぶが、4つにふえた。','肺静脈を通っている。酸素のつぶは4つ。','また心臓に入って、出ていく。酸素のつぶは4つのまま。','大動脈を下へ。酸素のつぶは4つ。','全身に着いた。酸素のつぶが、1つにへった。'],
+ say:'「動脈」なのに、肺動脈の血に酸素が少ないのは、なぜ？ 血がどこから来て、どこへ行くとちゅうか、で言おう。',
+ why:'全身に酸素をわたしてもどった血を、肺へ送るとちゅうだから。酸素をもらうのは、このあと。動脈は「心臓から出る血管」、静脈は「心臓へもどる血管」の名前で、酸素の多い少ないで付けた名前ではない。',tip:'肺動脈には静脈血（酸素の少ない血）、肺静脈には動脈血（酸素の多い血）が流れる。向かい合った人の心臓なので、図の左がわが「右」心房・右心室。つぶの数は、多い少ないのたとえ。'},
+/* 本人の希望で、動物の単元に動物や卵の形はかかない（S-TP-20261216-003）。水の量を、棒と数字で見せる */
+'b-animal':{q:'ヤモリとイモリは、すがたがにている。2つの卵を、かわいた所に同じ時間だけ置く。水が先にへるのは？',opts:['どちらも同じくらい','イモリの卵','ヤモリの卵'],ans:1,cont:true,see:[1,3],steps:['置いた時','少しあと','しばらくあと','もっとあと'],x:0,w:400,get h(){return whyNow.stage==='done'?500:300},
+ draw(v,done){const k=v/3,left=100-60*k,right=100-k,H=180;let s=L(200,6,200,290,'w-guide','stroke-dasharray="4 6"');
+  [[100,left,'イモリの卵','からなし'],[300,right,'ヤモリの卵','からあり']].forEach(([x,n,t,shell],i)=>{const y=240-H*n/100;
+   s+=T(x,22,t,16,box)+R(x-45,240-H,90,H,'w-none')+R(x-45,y,90,240-y,'w-water')+T(x,232,Math.round(n),20,ink+' '+box)+T(x,264,'卵の水の量',14);
+   if(v>.05&&!i)s+=A(x+66,y+30,x+66,y-16,'w-push')+T(x+66,y+50,'水',14);
+   if(done)s+=T(x,286,shell,15,box)});
+  if(done)[['','体の表面','呼吸','卵・子'],['魚類','うろこ','えら','からなし'],['両生類','しめった皮ふ','えら→肺・皮ふ','からなし'],['は虫類','うろこ','肺','からあり'],['鳥類','羽毛','肺','からあり'],['哺乳類','毛','肺','子を産む']].forEach((r,i)=>{const y=328+i*31;r.forEach((t,j)=>s+=T([30,118,247,357][j],y,t,13.5,i&&j?'':box));s+=L(4,y+9,396,y+9,'w-guide','opacity=".5"')});
+  return s},
+ note:['2つの卵を、かわいた所に置いた。はじめの水の量を100とする。','左の卵は、水が出ていき、80にへった。右の卵は、ほとんどへっていない。','左の卵は60。右の卵は、ほとんどへっていない。','左の卵は40。右の卵は99。'],
+ say:'では、イモリとヤモリは、それぞれどこに卵を産む？ 水のへり方のちがいから、わけも言おう。',
+ why:'イモリの卵にはからがなく、かわくと育たないので、水の中に産む。ヤモリの卵には、水をにがしにくいからがあるので、陸に産める。すがたがにていても、イモリは両生類、ヤモリは、は虫類。',tip:'水の量は、説明用の数字。表は、おもな特ちょう。両生類は、子がえら、親が肺と皮ふで呼吸する。ふだん体温がほぼ一定なのは、鳥類と哺乳類。例外もいる（マムシは子を産む、カモノハシは卵を産む）。からのある卵からも、水は少しずつ出ていく。は虫類には、からがやわらかく、しめった土に産むものも多い。'},
+/* 3つの温度で、同じ日数だけ育てる */
+'b-insect':{q:'ある昆虫は、毎日16℃だと、10日で成虫になる。毎日20℃だと、何日？',opts:['8日','5日','9日'],ans:1,cont:true,see:[5,10],unit:'育てた日数',steps:Array.from({length:11},(_,i)=>i+'日'),x:0,w:400,h:352,
+ draw(v,done){const Y=t=>318-t*9.2,F=40;let s='';
+  [[10,0],[16,4],[20,8]].forEach(([t,e],i)=>{const X=14+i*132,sum=Math.min(F,e*v),n=e?Math.min(F/e,v):0,u=200/F,gx=X+66;
+   s+=T(X+60,22,'毎日'+t+'℃',14,box)+R(X+24,Y(Math.min(t,12)),26,Math.min(t,12)*9.2,'w-low')+(e?R(X+24,Y(t),26,e*9.2,'w-gain'):'')+R(gx,118,44,200,'w-none');
+   for(let j=0;j<Math.ceil(n-1e-6);j++){const h=Math.min(1,n-j)*e*u;s+=R(gx,318-j*e*u-h,44,Math.max(0,h-1.5),'w-gain')}
+   s+=(sum>=F-.01?T(X+82,108,'成虫',14,box):'')+(done?T(X+60,48,'1日に＋'+e,13.5):'')});
+  return s+L(8,Y(12),76,Y(12),'w-guide','stroke-dasharray="6 5"')+L(140,Y(12),208,Y(12),'w-guide','stroke-dasharray="6 5"')+L(272,Y(12),340,Y(12),'w-guide','stroke-dasharray="6 5"')+T(24,Y(12)-9,'12℃',13.5)+L(8,318,392,318)+T(51,343,'気温',13.5)+T(112,343,'育ち',13.5)+T(183,343,'気温',13.5)+T(244,343,'育ち',13.5)+T(315,343,'気温',13.5)+T(376,343,'育ち',13.5)},
+ note:v=>v===0?'3つの箱で、同じ昆虫を育てる。日数を進めよう。':v<5?'20℃は、16℃より速く育っていく。10℃は、変わらない。':v===5?'20℃は、もう成虫になった。16℃は、ちょうど半分。10℃は、変わらない。':v<10?'16℃が、少しずつ育っていく。10℃は、変わらない。':'16℃も、成虫になった。10℃は、10日たっても変わらない。',
+ say:'16℃と20℃は、4℃しかちがわない。なのに、日数が半分になったのは、なぜ？ 点線の12℃を使って言おう。',
+ why:'この昆虫は、12℃をこえた分だけ育つ。16℃は1日に4、20℃は1日に8。こえた分が2倍なので、日数は半分になる。4×10日も、8×5日も、同じ40。12℃より低いと、たまる分は0。',tip:'寒い日があっても、それまでに育った分は、へらない。毎日の気温がちがう時は、こえた分を1日ずつ足す。育ち方には、さなぎになるもの（チョウ、カブトムシ）と、ならないもの（バッタ、トンボ）がある。12や40は、考え方をつかむための数字（昆虫によってちがう）。'}
+});
+
+/* ---------- ちがう場面の1問 ---------- */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[ri(0,a.length-1)],mixUp=a=>shuffle([...a]);
+const part=(q,right,wrong)=>{const opts=mixUp([right,...mixUp(wrong).slice(0,3)]);return{q,opts,ans:opts.indexOf(right)}}; // 正しい1つと、誤り3つ
+const letters=(q,n,ans)=>({q,opts:n,ans});
+const ABCD=['A','B','C','D'];
+
+const liquid=[
+ ()=>{ // 4本のびんを見分ける
+  const acid=pick(['塩酸','炭酸水']),base=pick(['石灰水','水酸化ナトリウム水溶液']),L4=mixUp([[acid,'黄','残らない',1],['アンモニア水','青','残らない',1],[base,'青','白い固体',0],['食塩水','緑','白い固体',0]]),i=ri(0,3),x=L4[i];
+  return{story:'びんA〜Dは、'+[acid,'アンモニア水',base,'食塩水'].join('・')+'のどれか。BTB溶液の色と、水を蒸発させた後のようすを調べた。',table:[['',...ABCD],['BTB',...L4.map(a=>a[1])],['蒸発後',...L4.map(a=>a[2])]],
+   parts:[part(ABCD[i]+'は、どれ？',x[0],L4.filter(a=>a!==x).map(a=>a[0])),
+    part(ABCD[i]+'の「蒸発後」が、そうなったのは、なぜ？',x[3]?'とけていた物が、空気中へ出ていったから':'とけていた物が、水が出ていったあとに残ったから',x[3]?['とけていた物が、熱で水に変わったから','とけていた物が、皿の底にしみこんだから','BTB溶液の色が変わる液だったから']:['水の一部が、熱で固体に変わったから','空気中のごみが、皿に集まったから','アルカリ性の液だけが、固体を残すから'])],
+   look:'BTBの色でまず分け、同じ色どうしは「蒸発後」で分けよう。',why:ABCD[i]+'は、BTBが'+x[1]+'で、蒸発後は「'+x[2]+'」。両方に合うのは'+x[0]+'。とけている物が'+(x[3]?'気体なので、空気中へ出ていく。':'固体なので、水が出ていったあとに残る。')}},
+ ()=>{ // にた2つの液を見分ける方法
+  const c=pick([
+   {a:'塩酸',b:'炭酸水',same:'どちらも酸性',m:'石灰水を加える',w:['BTB溶液を加える','青色リトマス紙につける','水を蒸発させる'],r:'炭酸水だけが、白くにごるから',x:['塩酸だけが、BTB溶液を黄色にするから','塩酸だけが、青色リトマス紙を赤くするから','炭酸水だけが、蒸発後に固体を残すから'],y:'BTB溶液やリトマス紙、蒸発では、どちらも同じ結果になる。炭酸水にとけている二酸化炭素が、石灰水を白くにごらせる。'},
+   {a:'食塩水',b:'砂糖水',same:'どちらも中性',m:'水がなくなった後も、熱し続ける',w:['BTB溶液を加える','赤色リトマス紙につける','石灰水を加える'],r:'砂糖水だけが、黒くこげるから',x:['食塩水だけが、BTB溶液を青くするから','砂糖水だけが、赤色リトマス紙を青くするから','食塩水だけが、石灰水を白くにごらせるから'],y:'BTB溶液やリトマス紙では、どちらも中性の結果になる。石灰水も変化しない。熱し続けると、砂糖は黒くこげ、食塩は白いまま残る。'},
+   {a:'石灰水',b:'水酸化ナトリウム水溶液',same:'どちらもアルカリ性',m:'二酸化炭素をふきこむ',w:['BTB溶液を加える','赤色リトマス紙につける','水を蒸発させる'],r:'石灰水だけが、白くにごるから',x:['石灰水だけが、BTB溶液を青くするから','水酸化ナトリウム水溶液だけが、赤色リトマス紙を青くするから','石灰水だけが、蒸発後に固体を残すから'],y:'BTB溶液やリトマス紙、蒸発では、どちらも同じ結果になる。二酸化炭素で白くにごるのは、石灰水。'},
+   {a:'アンモニア水',b:'石灰水',same:'どちらもアルカリ性',m:'水を蒸発させる',w:['BTB溶液を加える','赤色リトマス紙につける','青色リトマス紙につける'],r:'石灰水だけが、固体を残すから',x:['石灰水だけが、BTB溶液を青くするから','アンモニア水だけが、赤色リトマス紙を青くするから','アンモニア水だけが、青色リトマス紙を赤くするから'],y:'BTB溶液やリトマス紙では、どちらもアルカリ性の結果になる。アンモニアは気体なので出ていき、石灰水は、とけていた固体が残る。'}]);
+  return{story:'名前の札が取れた2本のびん。'+c.a+'と'+c.b+'で、'+c.same+'。1つの方法だけで見分けたい。',parts:[part('どの方法を選ぶ？',c.m,c.w),part('見分けられるのは、なぜ？',c.r,c.x)],look:'方法を1つずつ、2つの液に当てはめよう。結果が同じになる方法では、見分けられない。',why:c.y}},
+ ()=>{ // 初めて見る液
+  const acid=pick([true,false]),gas=pick([true,false]),s=acid?'酸性':'アルカリ性',o=acid?'アルカリ性':'酸性',G='、蒸発して出ていく物がとけている',K='、固体がとけている';
+  return{story:'初めて見る、とうめいな液がある。BTB溶液を加えると'+(acid?'黄色':'青色')+'になった。別に取った液を熱すると、水がなくなった後、'+(gas?'何も残らなかった。':'白い固体が残った。'),
+   parts:[part('この液は、どんな液？',s+'で'+(gas?G:K),[s+'で'+(gas?K:G),o+'で'+(gas?G:K),o+'で'+(gas?K:G)]),
+    part('この結果から、たしかに言えることは？',gas?s+'の液には、蒸発後に何も残らない物がある':s+'の液には、蒸発後に固体が残る物がある',[gas?s+'の液は、どれも蒸発後に何も残らない':s+'の液は、どれも蒸発後に固体が残る',gas?'何も残らないので、はじめから水だけだった':'残った固体は、水が変化してできた物だ','蒸発後のようすだけで、酸性かアルカリ性かが分かる'])],
+   look:'BTBの色から分かる事と、蒸発後から分かる事を、別々に考えよう。1つの液の結果で「どれも」と言えるかな。',why:'BTBが'+(acid?'黄色なので酸性':'青色なのでアルカリ性')+'。'+(gas?'何も残らないので、とけていた物は、水といっしょに出ていった。':'固体が残ったので、固体がとけていた。')+'同じ'+s+'でも、'+(acid?'塩酸は何も残らず、クエン酸の水溶液は固体が残る。':'アンモニア水は何も残らず、石灰水は固体が残る。')}}
+];
+
+const body=[
+ ()=>{ // 向きと酸素の量から血管を決める
+  const V=mixUp([['肺動脈','出る',15,'肺'],['肺静脈','もどる',20,'肺'],['大動脈','出る',20,'全身'],['大静脈','もどる',15,'全身']]),d=ri(0,1),i=ri(0,3),x=V[i],out=x[1]==='出る';
+  return{story:'心臓につながる4本の太い血管A〜D。血の向き（心臓から出る・心臓へもどる）と、血100mLにふくまれる酸素の体積を調べた。',table:[['',...ABCD],['向き',...V.map(a=>a[1])],['酸素(mL)',...V.map(a=>a[2]-d)]],
+   parts:[part(ABCD[i]+'は、どの血管？',x[0],V.filter(a=>a!==x).map(a=>a[0])),
+    part(ABCD[i]+'の血に、酸素が'+(x[2]>15?'多い':'少ない')+'のは、なぜ？',x[2]>15?'肺で酸素を受け取った後だから':'全身に酸素をわたした後だから',x[2]>15?['心臓で酸素が作られた後だから','全身で酸素を受け取った後だから',out?'動脈には、必ず酸素の多い血が流れるから':'静脈には、必ず酸素の多い血が流れるから']:['肺に酸素をわたした後だから','心臓で酸素を使いきった後だから',out?'動脈には、必ず酸素の少ない血が流れるから':'静脈には、必ず酸素の少ない血が流れるから'])],
+   look:'「出る・もどる」で動脈か静脈かが決まる。酸素の量で、肺を通る前か後かを考えよう。',why:ABCD[i]+'は、心臓'+(out?'から出るので動脈':'へもどるので静脈')+'。酸素が'+(x[2]>15?'多いので、肺を通った後の血':'少ないので、全身を回った後で、肺へ行く前の血')+'。両方に合うのは'+x[0]+'。'}},
+ ()=>{ // 臓器をめぐる図
+  const N=mixUp(['ア','イ','ウ','エ']),Q=pick([
+   [1,'酸素がいちばん多い血','肺で酸素を受け取った直後だから',['心臓で酸素が作られた直後だから','全身で酸素を受け取った直後だから','動脈という名前の血管だから'],'肺から心臓へもどる血管'],
+   [0,'二酸化炭素がいちばん多い血','全身から集まった血で、肺で二酸化炭素を出す前だから',['肺で二酸化炭素を受け取った直後だから','心臓で二酸化炭素が作られた直後だから','動脈には、必ず二酸化炭素の多い血が流れるから'],'心臓から肺へ向かう血管'],
+   [2,'食後に、養分（ブドウ糖など）がいちばん多い血','小腸で養分を取り入れた直後だから',['肝臓で養分が作られ、小腸へ送られる前だから','胃で養分を全部取り入れた直後だから','心臓が、養分の多い血を選んで送るから'],'小腸から肝臓へ向かう血管'],
+   [3,'尿素がいちばん少ない血','じん臓で、尿素がこし取られた直後だから',['肝臓で、尿素が全部こし取られた直後だから','じん臓で、尿素が作られる直前だから','肺で、尿素が息といっしょに全部出たから'],'じん臓から心臓へもどる血管']]),
+   lab=(x,y,i)=>C(x,y,15,'w-bulb1')+T(x,y+7,N[i],15,ink+' '+box),bx=(y,t)=>R(130,y,140,38,'w-organ','rx="12"')+T(200,y+26,t,15);
+  const pic='<svg viewBox="0 0 400 332" role="img" aria-label="'+['心臓から肺へ','肺から心臓へ','小腸から肝臓へ','じん臓から心臓へ'].map((t,i)=>t+'向かう血管が'+N[i]).join('、')+'">'+
+   A(130,90,130,46,'w-line')+A(270,46,270,90,'w-line')+bx(6,'肺')+R(110,92,180,40,'w-organ','rx="12"')+T(200,119,'心臓',15)+
+   P('M290 112H372V301H270M372 175H270M372 238H270','w-line')+P('M282 294L270 301L282 308M282 168L270 175L282 182M282 231L270 238L282 245','w-line')+
+   P('M130 175H34M130 301H34V112H106','w-line')+P('M96 105L108 112L96 119','w-line')+A(200,218,200,196,'w-line')+bx(156,'肝臓')+bx(220,'小腸')+bx(282,'じん臓')+lab(108,68,0)+lab(292,68,1)+lab(226,207,2)+lab(80,301,3)+'</svg>';
+  return{story:'図は、血の通り道をかんたんにした物。ア〜エの血管のうち、'+Q[1]+'が流れるのは、どれ？',pic,parts:[letters('どの血管？',['ア','イ','ウ','エ'],['ア','イ','ウ','エ'].indexOf(N[Q[0]])),part('そう言えるのは、なぜ？',Q[2],Q[3])],
+   look:'矢印の向きに血を追いかけよう。その物が、どこでふえ、どこでへるかを考える。',why:N[Q[0]]+'は、'+Q[4]+'。'+Q[2].replace('だから','')+'なので、'+Q[1]+'が流れる。'}},
+ ()=>{ // 脈拍と血の量
+  const a=pick([60,70,80]),up=pick([30,40,50]),m=pick([60,70]),b=a+up;
+  return{story:'ある人の心臓は、1回の拍動で'+m+'mLの血を全身へ送り出す。運動の前と直後で、1回の量は同じとする。',table:[['','運動前','運動直後'],['1分間の拍動',a+'回',b+'回']],
+   parts:[part('運動直後に1分間で送り出す血は、運動前より何mL多い？',up*m+'mL',[b*m+'mL',a*m+'mL',up+m+'mL']),
+    part('運動すると、拍動がふえるのは、なぜ？','筋肉が、酸素と養分を多く使うから',['心臓が、血を新しく作るから','筋肉が、酸素を多く作って送り返すから','血が、体の中で足りなくなるから'])],
+   look:'まず、ふえた拍動の数を求めよう。運動中の筋肉が使う物は何かな。',why:'ふえた拍動は'+b+'−'+a+'＝'+up+'回。1回'+m+'mLなので、'+up+'×'+m+'＝'+up*m+'mL多い。筋肉が多く使う酸素や養分を血で運び、できた二酸化炭素を運び出すため、拍動がふえる。'}}
+];
+
+const animal=[
+ ()=>{ // すがたにまどわされず、なかまを決める
+  const c=pick([
+   ['哺乳類',['魚類','は虫類','両生類'],'魚のような形で、ひれがある','一生、海の中','肺','親の体の中で育ってから生まれ、乳を飲む','子が、親の乳を飲んで育つ',['ひれを使って、海の中でくらす','魚のような形の体をしている','一生、水から外へ出ない']],
+   ['哺乳類',['鳥類','は虫類','両生類'],'つばさがあり、体に毛がある','夜に空を飛ぶ','肺','親の体の中で育ってから生まれ、乳を飲む','子が、親の乳を飲んで育つ',['つばさを使って、空を飛ぶ','親も子も、肺で呼吸する','夜に、えさをさがして活動する']],
+   ['鳥類',['哺乳類','魚類','は虫類'],'つばさはひれのような形で、体に羽毛がある','海で泳ぎ、空は飛べない','肺','からのある卵を陸に産み、親が温める','体が、羽毛でおおわれている',['つばさがあるのに、空を飛べない','海で泳いで、魚をとって食べる','肺で呼吸する']],
+   ['は虫類',['魚類','両生類','哺乳類'],'こうらとうろこがあり、あしはひれのような形','ほとんど海の中','肺','からのある卵を、すなはまに産む','うろこがあり、卵を陸に産む',['あしが、ひれのような形をしている','ほとんど海の中でくらす','肺で呼吸する']],
+   ['両生類',['は虫類','魚類','哺乳類'],'トカゲのような形で、皮ふはしめっている','谷川の近く','子はえら、親は皮ふや肺','からのない卵を、水の中に産む','子はえら、親は皮ふや肺で呼吸',['トカゲのような形の体をしている','谷川の近くの、水辺でくらす','体に、あしが4本ついている']],
+   ['魚類',['は虫類','両生類','哺乳類'],'ヘビのように細長く、小さなひれがある','川や海の中','一生、おもにえら','からのない卵を、水の中に産む','一生、おもにえらで呼吸する',['ヘビのように、細長い体をしている','体に、あしが1本もない','体の中に、背骨がある']]]);
+  return{story:'初めて見る、背骨のある動物を調べた。なかまを決めよう。',table:[['調べた事','結果'],['すがた',c[2]],['くらす所',c[3]],['呼吸',c[4]],['子のふやし方',c[5]]],
+   parts:[part('この動物は、何のなかま？',c[0],c[1]),part('なかまを決める手がかりは、どれ？',c[6],c[7])],look:'形や、くらす所がにていても、同じなかまとはかぎらない。体の表面・呼吸・子のふやし方を見よう。',why:'「'+c[6]+'」は、'+c[0]+'の特ちょう。形やくらす所は、ちがうなかまでも、にることがある。'}},
+ ()=>{ // かわいた所に置いた卵の重さ
+  const lo=String(ri(30,55)),hi=String(ri(98,99)),sw=pick([true,false]),r=sw?'B':'A',o=sw?'A':'B',sec=pick([true,false]);
+  return{story:'カエルの卵と、ニワトリの卵を、同じ重さになるように集めた。かわいた空気の中にしばらく置き、はじめの重さを100として表した（数字は説明用）。どちらがどちらかは、ふせてある。',table:[['','卵A','卵B'],['はじめ','100','100'],['しばらく後',sw?hi:lo,sw?lo:hi]],
+   parts:[part(sec?'水の中に産まれる卵は、どちら？':'陸に産まれる卵は、どちら？',(sec?r:o)+'だけ',[(sec?o:r)+'だけ','AもBも','AでもBでもない']),
+    part('重さのへり方が、ちがったのは、なぜ？','からの有無で、水の出やすさがちがうから',['からが水を作り出して、中の水を足すから','からの中では、子が水を全部飲んでしまうから','陸に産まれる卵には、もともと水がないから'])],
+   look:'重さがへった分は、おもに出ていった水。水が出ていきやすい卵は、かわいた陸でも育つかな。',why:r+'は重さが大きくへった。からがなく、水が出ていきやすいので、水の中に産まれるカエルの卵。'+o+'は、固いからが水をにがしにくいので、陸に産まれるニワトリの卵。'}},
+ ()=>{ // まわりの温度と体温
+  const d=ri(0,2),j=pick([true,false]),warm=['10℃','20℃','30℃'],s=pick([true,false]),c1=(38+d)+'℃',one=[c1,c1,c1],two=['11℃','20℃','30℃'],a=s?one:two,b=s?two:one,X=(j===s)?'A':'B';
+  const W=mixUp([['ウサギ','ハト'],['イルカ','ペンギン'],['ネズミ','スズメ']]),K=mixUp([['トカゲ','フナ'],['カエル','ヤモリ'],['イモリ','カメ']]),mix2=[W[1][0]+'と'+K[1][0],K[2][1]+'と'+W[2][1]],good=(j?W:K)[0].join('と'),bad=(j?K:W)[0].join('と');
+  return{story:'動物Aと動物Bで、まわりの温度を変えて、体温をはかった。',table:[['まわりの温度',...warm],['A',...a],['B',...b]],
+   parts:[part(X+'と同じ体温の変わり方をする組は？',good,[bad,...mix2]),
+    j?part(X+'が、寒い所でも体温を保てるのは、なぜ？','食べた物の養分を使って、熱を出しているから',['寒くなると、まわりの空気から熱を集められるから','寒くなると、体の中の水がこおって熱を守るから','えさを食べず、動かないようにしているから'])
+     :part(X+'のように体温が変わる動物の多くが、冬に活動しなくなるのは、なぜ？','まわりが冷えると体温も下がり、動きにくくなるから',['体温を高く保つために、養分を全部使いきるから','体温が、まわりの温度よりずっと高くなってしまうから','えらで呼吸するので、水がこおると息ができないから'])],
+   look:'まわりが10℃から30℃へ変わった時、体温も変わったかな。2つの動物の両方に当てはまる組をさがそう。',why:X+'の体温は、'+(j?'まわりの温度が変わっても、ほぼ一定。鳥類と哺乳類の多くがこのなかまで、養分を使って熱を出し、体温を保つ（冬眠中に体温が下がるものもいる）。':'まわりの温度とほぼ同じように変わる。魚類・両生類・は虫類がこのなかまで、寒いと体温が下がり、動きにくくなる。')+'「'+good+'」は、2つとも当てはまる。'}}
+];
+
+const insect=[
+ ()=>{ // 毎日ちがう気温
+  for(;;){const b=pick([10,12,14]),n=5,cold=ri(1,3),t=Array.from({length:n},(_,i)=>i===cold?b-ri(2,4):b+ri(2,9)),sum=t.reduce((s,x)=>s+Math.max(0,x-b),0),all=t.reduce((s,x)=>s+x,0),neg=t.reduce((s,x)=>s+x-b,0),abs=t.reduce((s,x)=>s+Math.abs(x-b),0);if(new Set([sum,all,neg,abs]).size<4)continue;
+   return{story:'ある昆虫は、1日の平均気温が'+b+'℃をこえた分だけ育つ。5日間の平均気温は、表の通り。',table:[['日','1','2','3','4','5'],['気温(℃)',...t.map(String)]],
+    parts:[part('5日間で、育つのに使えた温度は、合わせて何℃分？',sum+'℃分',[all+'℃分',neg+'℃分',abs+'℃分']),part('もし、'+(cold+1)+'日目が'+b+'℃ちょうどだったら、5日間の合計は？','変わらない。'+b+'℃をこえた分は、どちらも0だから',['ふえる。'+b+'℃を下回った分が、引かれなくなるから','ふえる。'+b+'℃の日は、'+b+'℃分だけ育つから','へる。'+b+'℃をこえる日が、1日少なくなるから'])],
+    look:'1日ずつ、'+b+'℃をこえた分を書き出そう。こえない日は、いくつになる？',why:'こえた分は、'+t.map(x=>Math.max(0,x-b)).join('＋')+'＝'+sum+'℃分。'+(cold+1)+'日目は'+t[cold]+'℃で、'+b+'℃より低いので0。'+b+'℃ちょうどの日も、こえた分は0。だから合計は同じ。それまでに育った分も、へらない。'}}},
+ ()=>{ // 一定の気温で育てた日数
+  const b=pick([8,10,12]),S=pick([60,120,180]),e=pick([15,20]),d1=S/5,d2=S/10,ok=S/e,T1=b+5,T2=b+10,T3=b+e,no=[...(d2/2%1||e===20?[]:[d2/2]),Math.round(d2*T2/T3),Math.round(d1*T1/T3),d2-1,ok-1,ok+1,ok+2].filter((x,i,a)=>x>0&&x!==ok&&x!==d2&&a.indexOf(x)===i).slice(0,3);
+  return{story:'ある昆虫は、'+b+'℃をこえた分の温度が、決まった量だけたまると成虫になる。毎日同じ気温で育て、成虫までの日数を調べた。どの気温でも、この決まりで育つとする。',table:[['気温',T1+'℃',T2+'℃',T3+'℃'],['日数',d1+'日',d2+'日','？']],
+   parts:[part('？に入る日数は？',ok+'日',no.map(x=>x+'日')),part(T1+'℃から'+T2+'℃にすると、日数が半分になったのは、なぜ？',b+'℃をこえた分が、2倍になったから',['気温が、2倍になったから','気温が5℃上がるごとに、必ず日数が半分になるから','成虫までに必要な温度の量が、半分になったから'])],
+   look:'それぞれの気温が、'+b+'℃を何℃こえているかを書こう。「こえた分×日数」は、どれも同じになる。',why:T1+'℃では5×'+d1+'＝'+S+'、'+T2+'℃では10×'+d2+'＝'+S+'。必要な量は'+S+'℃分。'+T3+'℃では1日に'+e+'たまるので、'+S+'÷'+e+'＝'+ok+'日。'}},
+ ()=>{ // 育ち方の観察
+  const pupa=pick([true,false]),c=pick(pupa?[['葉を食べて、皮をぬぎながら大きくなった','えさを食べず、ほとんど動かなくなった','羽があり、花のみつをすう','幼虫の時に、葉を食べて育ったから'],['土の中で、くさった落ち葉を食べて大きくなった','土の中で、えさを食べず、動かなくなった','かたい前羽があり、木のしるをなめる','幼虫の時に、土の中でくらしていたから']]:[['水の中で、小さな生き物を食べ、皮をぬいで大きくなった','水から出て、皮をぬいだ','大きな羽があり、飛びながら虫をとる','幼虫の時に、水の中でくらしていたから'],['親ににた形で、草を食べ、皮をぬいで大きくなった','最後の皮をぬいだ','長い羽がのびて、草を食べる','幼虫の時に、葉を食べて育ったから'],['土の中で、木の根のしるをすい、皮をぬいで大きくなった','地上に出て、皮をぬいだ','とうめいな羽があり、木のしるをすう','幼虫の時に、土の中でくらしていたから']]);
+  const yes=['チョウ','カブトムシ','ハチ','ハエ','テントウムシ'],no=['バッタ','セミ','トンボ','カマキリ','コオロギ'],[g,w]=pupa?[yes,no]:[no,yes];
+  return{story:'ある昆虫を、卵からかって観察した。',table:[['時期','ようす'],['幼虫',c[0]],['その次',c[1]],['成虫',c[2]]],
+   parts:[part('この昆虫と、育ち方の順が同じ組は？',(p=>p[0]+'と'+p[1])(mixUp(g)),(()=>{const a=mixUp(g),z=mixUp(w);return[a[0]+'と'+z[0],z[1]+'と'+a[1],z[2]+'と'+z[3]]})()),
+    part('そう言える手がかりは？',pupa?'幼虫と成虫の間に、さなぎの時期があるから':'幼虫から、さなぎにならずに成虫になったから',[c[3],'幼虫の時に、皮を何度もぬいで大きくなったから','成虫になった時に、羽が体についていたから'])],
+   look:'「その次」のようすを見よう。えさを食べず、動かない時期はあるかな。',why:(pupa?'えさを食べず、動かない「さなぎ」の時期がある（完全変態）。':'さなぎの時期がなく、皮をぬいで成虫になった（不完全変態）。')+'食べ物やくらす所は、育ち方の順とは別のこと。'}},
+ ()=>{ // 昆虫かどうか
+  const L4=mixUp([['頭・胸・腹の3つ','6本','ない',1],['2つ','8本','ない',0],['頭・胸・腹の3つ','14本','ない',0],['頭と、節の多い胴','30本','ない',0]]),i=L4.findIndex(a=>a[3]);
+  return{story:'庭の花のまわりで見つけた、小さな動物A〜D。体がいくつに分かれているか、あしと羽はどうかを調べた。',table:[['','体','あし','羽'],...L4.map((a,j)=>[ABCD[j],a[0],a[1],a[2]])],
+   parts:[letters('昆虫は、どれ？',ABCD,i),part('羽がなくても昆虫だと言えるのは、なぜ？','頭・胸・腹に分かれ、胸に6本のあしがあるから',['あしが何本でも、体が頭・胸・腹に分かれているから','体に節があり、あしが8本以上ついているから','昆虫には、もともと羽のある物はいないから'])],
+   look:'体の分かれ方だけで、決めていないかな。あしの数も合わせて見よう。',why:'昆虫の体は、頭・胸・腹の3つに分かれ、あしは6本で、胸についている。合うのは'+ABCD[i]+'。'+ABCD[L4.findIndex(a=>a[1]==='14本')]+'も体は3つに分かれるが、あしが14本なので昆虫ではない（ダンゴムシのなかま）。働きアリのように、羽のない昆虫もいる。'}}
+];
+/* 同じ単元で続けて出る時は、前とちがう場面にする */
+const turn=(list)=>{let last=-1;return()=>{let i;do i=ri(0,list.length-1);while(i===last&&list.length>1);last=i;return list[i]()}};
+Object.assign(CASES,{'c-liquid':turn(liquid),'b-body':turn(body),'b-animal':turn(animal),'b-insect':turn(insect)});
+}
 // Fixed lesson frame. Only lesson-body scrolls during normal use.
 function lessonFrame(head,body,actions,extra=''){
  return '<section class="quiz lesson-frame '+extra+'"><div class="lesson-head">'+head+'</div><div class="lesson-body" tabindex="0" aria-label="問題と解説">'+body+'</div><div class="lesson-actions" aria-label="回答・次の操作">'+actions+'</div></section>';
@@ -856,7 +1863,8 @@ function readData(raw,mode){
   install(plan.data);
   receipt='教材を登録しました。合計 '+cards.length+'問';
   render();toast(receipt);
- }else{
+ }else if(mode==='merge')readMerge(x);
+ else{
   if(!validState(x))throw Error('バックアップの形式が不正です');
   if(!confirm('現在の記録 '+state.attempts.length+'件をバックアップの '+x.attempts.length+'件で置き換えますか？\n教材の追加は「キャンセル」を選んでください。'))return;
   install({...fresh(),...x,version:3});receipt='';render();toast('復元しました');
@@ -870,7 +1878,7 @@ function watchUpdate(r){
  const watch=()=>r.installing?.addEventListener('statechange',announceUpdate);
  r.addEventListener('updatefound',watch);watch();announceUpdate();
 }
-function render(){diagramStep=0;clearInterval(timer);timer=null;
+function render(){lessonOff?.();lessonOff=null;diagramStep=0;clearInterval(timer);timer=null;
  $('#nav').innerHTML=[['home','ホーム','home'],['review','復習','review'],['analysis','分析','chart'],['settings','設定','settings']].map(([p,n,i])=>'<button class="'+(page===p?'active':'')+'" data-act="nav:'+p+'" '+(page===p?'aria-current="page"':'')+'>'+icon(i)+esc(n)+'</button>').join('');
  $('#topStats').innerHTML='<span class="status">'+(cacheReady?'オフライン準備完了':'オフライン準備未確認')+'</span><button class="profile-trigger" data-act="nav:profile" aria-label="学習プロフィール">'+icon('bolt')+xp()+' XP · Lv.'+(1+Math.floor(xp()/100))+'</button>';
  $('#offlineDesktop').textContent=cacheReady?'オフライン準備完了':'オフライン準備未確認';
@@ -879,9 +1887,9 @@ function render(){diagramStep=0;clearInterval(timer);timer=null;
  if(page==='locked')html=lockedPage();
  if(page==='profile')html=profilePage();
  if(page==='vault')html=vaultPage();
- if(page==='home'){html=heading('今日の学習','三教科から、重要な復習を先に。')+
+ if(page==='home'){html=mapHomePanel()+lessonHome()+heading('今日の学習','三教科から、重要な復習を先に。')+
  '<div class="hero"><div><small style="color:#c5ebed">TODAY’S SPRINT</small><h2>今日の目標 '+goal()+'問</h2><p>'+todayCount()+' / '+goal()+' 問学習済み</p>'+bar(Math.min(100,todayCount()/goal()*100))+'<div style="margin-top:18px">'+btn(state.session?'学習を再開':todayCount()>=goal()?'追加で学習':'今日の5問を開始',state.session?'resume':'start:daily')+(state.session?btn('今日の5問を開始','start:daily','secondary'):'')+'</div></div><div class="art"><img src="./icon-512.png" alt="六角形ロゴ"></div></div>'+
- mapHomePanel()+'<div class="strip">'+metric('連続学習',streak()+' 日')+metric('復習予定',due().length+' 問')+metric('収録カード',cards.length+' 枚')+'</div>'+ (state.exam?'<div class="note examnote">'+icon('clock')+' 入試まで '+Math.max(0,Math.round((new Date(state.exam+'T00:00:00')-new Date(new Date().setHours(0,0,0,0)))/DAY))+' 日</div>':'')+'<div class="panel stack">'+btn(pinned().length?'指定カードで学習（'+Math.min(5,pinned().length)+'枚）':'学習するカードを選んでください','start:focus','primary',!pinned().length)+btn('カードを指定・変更','nav:pick','secondary')+'</div>'+blindPanel()+deepPanel()+vaultPanel()+tabs()+(pool().length?'':'<div class="panel stack library"><b>'+subjects[tab]+'の教材はこの画面に未登録です</b><p>Safariで追加済みでも、ホーム画面側で再度取り込めます。</p>'+btn('設定で教材を追加','nav:settings')+'</div>')+'<div class="heading"><h2>単元別学習</h2></div><div class="grid">'+groups[tab].map((c,i)=>tile(c,pool().filter(x=>x.category===c).length+' 問',tab!=='science'?'cards':['physics','chem','bio','earth'][i],'cat:'+c)).join('')+'</div><div class="heading"><h2>学習モード</h2></div><div class="grid">'+tile('フラッシュカード','自分の言葉で想起','cards','start:flash')+tile('タイムチャレンジ','3分目安・4択最大10問','clock','start:challenge')+'</div>';}
+ '<div class="strip">'+metric('連続学習',streak()+' 日')+metric('復習予定',due().length+' 問')+metric('収録カード',cards.length+' 枚')+'</div>'+ (state.exam?'<div class="note examnote">'+icon('clock')+' 入試まで '+Math.max(0,Math.round((new Date(state.exam+'T00:00:00')-new Date(new Date().setHours(0,0,0,0)))/DAY))+' 日</div>':'')+'<div class="panel stack">'+btn(pinned().length?'指定カードで学習（'+Math.min(5,pinned().length)+'枚）':'学習するカードを選んでください','start:focus','primary',!pinned().length)+btn('カードを指定・変更','nav:pick','secondary')+'</div>'+blindPanel()+deepPanel()+vaultPanel()+tabs()+(pool().length?'':'<div class="panel stack library"><b>'+subjects[tab]+'の教材はこの画面に未登録です</b><p>Safariで追加済みでも、ホーム画面側で再度取り込めます。</p>'+btn('設定で教材を追加','nav:settings')+'</div>')+'<div class="heading"><h2>単元別学習</h2></div><div class="grid">'+groups[tab].map((c,i)=>tile(c,pool().filter(x=>x.category===c).length+' 問',tab!=='science'?'cards':['physics','chem','bio','earth'][i],'cat:'+c)).join('')+'</div><div class="heading"><h2>学習モード</h2></div><div class="grid">'+tile('フラッシュカード','自分の言葉で想起','cards','start:flash')+tile('タイムチャレンジ','3分目安・4択最大10問','clock','start:challenge')+'</div>';}
 function tabs(){return '<div class="rates" style="margin-top:16px">'+Object.keys(subjects).map(k=>btn(subjects[k]+' '+cards.filter(c=>subject(c)===k).length,'tab:'+k,k===tab?'primary':'secondary')).join('')+'</div>'}
  if(page==='pick'){const selectedPins=new Set(state.focus||[]),{xs,n}=listSlice(pool());html=heading('カード指定','三教科共通 ・ 既存の理科は答えを隠して出題')+tabs()+btn('指定で開始（'+pinned().length+'枚）','start:focus','primary',!pinned().length)+
  listControls(n)+'<div class="stack">'+(xs.map(c=>'<label class="panel"><input type="checkbox" data-pin="'+esc(c.id)+'" '+(selectedPins.has(c.id)?'checked':'')+'> '+esc(c.prompt)+'<small>'+esc(c.id)+' ・ '+esc(attempts(c.id).at(-1)?.status||(attempts(c.id).length?'不明':'未確認'))+'</small></label>').join('')||'<p>未収録です。設定から教材を追加してください。</p>')+'</div>';
@@ -897,6 +1905,9 @@ function tabs(){return '<div class="rates" style="margin-top:16px">'+Object.keys
  if(page==='mapCompare')html=comparePage();
  if(page==='mapSay')html=sayPage();
  if(page==='mapDone')html=mapDonePage();
+ if(page==='mapSort')html=sortPage();
+ if(page==='mapCase')html=caseRun?casePage():mapPage();
+ if(page==='mapLesson')html=lessonRun?lessonPage():mapPage();
  if(page==='blind')html=blindPage();
  if(page==='blindList')html=blindList();
  if(page==='study'){const s=state.session;if(!s){page='home';return render()}const q=s.queue[s.pos],c=lookup(q.id);if(!c){page='home';return render()}let a=s.committed,selected=s.selected;
@@ -927,12 +1938,13 @@ function tabs(){return '<div class="rates" style="margin-top:16px">'+Object.keys
  }
  if(page==='result'&&result)html=lessonFrame('<h2>学習完了！</h2>','<p>今日の積み重ねが、合格への一歩。</p>'+'<div class="strip">'+metric('初回4択正答',result.quizN?result.quizGood+'/'+result.quizN:'—')+metric('初回回答数',result.first)+metric('再挑戦',result.retry)+'</div><div class="panel stack"><p>'+esc(result.timed?'時間終了。':'セッション終了。')+' 学習履歴を'+(storageOK?'端末に保存しました。':'メモリに保持しています。バックアップしてください。')+'</p>'+(result.shortened?'<p>12時間以内に出た問題を除いたので、いつもより少なめです。</p>':'')+'</div>',(result.missed.length?btn('間違えた・迷った問題をやり直す（'+result.missed.length+'問）','retry','secondary'):'')+btn('ホームへ戻る','nav:home')+btn('復習を見る','nav:review','secondary'),'lesson-result');
  if(page==='analysis'){let a=firstQuiz();html=heading('学習分析','4択の初回回答と再挑戦を区別。')+blindPanel(true)+deepPanel()+analytics()+'<div class="strip">'+metric('初回4択正答率',a.length?Math.round(100*a.filter(x=>x.correct).length/a.length)+'%':'—')+metric('総回答',state.attempts.length)+metric('連続学習',streak()+' 日')+'</div><div class="panel stack" style="margin-top:20px"><h2>分野別正答率</h2>'+CATS.map(c=>{let x=a.filter(q=>lookup(q.cardId)?.category===c),v=x.length?Math.round(100*x.filter(q=>q.correct).length/x.length):0;return '<div><div class="row"><b>'+c+'</b><small>'+(x.length?v+'%（'+x.length+'問）':'未回答')+'</small></div>'+bar(v)+'</div>'}).join('')+'</div><div class="panel" style="margin-top:18px"><h2>最近の学習記録</h2><div class="history">'+(state.attempts.length?state.attempts.slice(-15).reverse().map(a=>'<div class="entry"><small>'+esc(new Date(a.at).toLocaleString('ja-JP'))+' · '+(a.retry?'再挑戦':'初回')+'</small><p>'+esc(lookup(a.cardId)?.prompt||a.cardId)+'</p><b>'+esc(names[a.mode]+' ・ '+(a.status||'想起不明')+(selfMode(a.mode)?'':a.correct?'（正解）':'（不正解）'))+'</b></div>').join(''):'<p>まだ学習記録がありません。</p>')+'</div></div>';}
- if(page==='settings'){let ex=state.exam?new Date(state.exam+'T00:00:00'):null,days=ex?Math.round((ex-new Date(new Date().setHours(0,0,0,0)))/DAY):null;html='<div class="settings">'+heading('設定・データ管理','Web v4.2.0')+libraryPanel()+'<div class="panel stack"><h2>オフライン</h2><p>'+esc(cacheReady?'アプリのキャッシュ準備完了。追加教材は上の件数で確認できます。機内モードで再起動して確認してください。':'初回はオンラインで開き、準備完了を待ってください。')+'</p><p>通信：'+(navigator.onLine?'オンライン':'オフライン')+' ／ 保存：'+(storageOK?'端末内':'保存エラー')+'</p><p class="muted">iPad Safariの共有メニューから「ホーム画面に追加」。端末間・DE-FORCE自動同期は未接続です。</p>'+btn('起動演出を再生','launch','secondary')+'</div><div class="panel stack"><h2>学習目標</h2><label>1日の目標<select id="goal">'+[5,10,15,20].map(n=>'<option value="'+n+'" '+(goal()===n?'selected':'')+'>'+n+' 問</option>').join('')+'</select></label><p class="muted">目標は端末内に保存されます。</p></div><div class="panel"><h2>入試カウントダウン</h2><label>入試日<input type="date" id="exam" value="'+esc(state.exam)+'"></label><p>'+(days===null?'日付を設定してください':days>=0?'本番まで '+days+' 日':'設定した入試日は終了しました')+'</p></div><div class="panel stack"><h2>学習データ</h2>'+btn('JSONバックアップを書き出す','export')+btn('バックアップを復元','import','secondary')+'<p class="muted">確認済み教材のみ追加。端末内保存で、Drive同期はありません。公開リポジトリに学習記録・バックアップを入れないでください。</p>'+btn('学習記録をリセット','reset','danger')+'</div></div>';}
+ if(page==='settings'){let ex=state.exam?new Date(state.exam+'T00:00:00'):null,days=ex?Math.round((ex-new Date(new Date().setHours(0,0,0,0)))/DAY):null;html='<div class="settings">'+heading('設定・データ管理','Web v4.3.0')+libraryPanel()+'<div class="panel stack"><h2>オフライン</h2><p>'+esc(cacheReady?'アプリのキャッシュ準備完了。追加教材は上の件数で確認できます。機内モードで再起動して確認してください。':'初回はオンラインで開き、準備完了を待ってください。')+'</p><p>通信：'+(navigator.onLine?'オンライン':'オフライン')+' ／ 保存：'+(storageOK?'端末内':'保存エラー')+'</p><p class="muted">iPhoneもiPadも、Safariの共有メニューから「ホーム画面に追加」。2台の記録は自動ではつながりません。下の「記録を合わせる」を使います。</p>'+btn('起動演出を再生','launch','secondary')+'</div><div class="panel stack"><h2>学習目標</h2><label>1日の目標<select id="goal">'+[5,10,15,20].map(n=>'<option value="'+n+'" '+(goal()===n?'selected':'')+'>'+n+' 問</option>').join('')+'</select></label><p class="muted">目標は端末内に保存されます。</p></div><div class="panel"><h2>入試カウントダウン</h2><label>入試日<input type="date" id="exam" value="'+esc(state.exam)+'"></label><p>'+(days===null?'日付を設定してください':days>=0?'本番まで '+days+' 日':'設定した入試日は終了しました')+'</p></div>'+mergePanel()+'<div class="panel stack"><h2>学習データ</h2>'+btn('JSONバックアップを書き出す','export')+btn('バックアップを復元','import','secondary')+'<p class="muted">確認済み教材のみ追加。端末内保存で、Drive同期はありません。公開リポジトリに学習記録・バックアップを入れないでください。</p>'+btn('学習記録をリセット','reset','danger')+'</div></div>';}
  main.innerHTML=(['home','settings'].includes(page)?'<div id="updateNote" role="status"></div>':'')+(!storageOK?'<p role="alert">'+esc(loadError)+'</p>':'')+html;
  document.documentElement.classList.toggle('lesson-mode',!!main.querySelector('.lesson-frame'));
  syncLessonViewport();
  announceUpdate();
- if(['study','home','category','result','blind','locked','mapCompare','mapSay','mapDone'].includes(page))window.scrollTo(0,0);
+ if(page==='mapLesson'&&$('#lessonHost'))lessonMount();
+ if(['study','home','category','result','blind','locked','mapCompare','mapSay','mapDone','mapSort','mapCase','mapLesson'].includes(page))window.scrollTo(0,0);
  if(page==='study'&&state.session?.mode==='challenge'){const tick=()=>{let s=state.session;if(!s)return;let n=Math.max(0,Math.ceil((s.deadline-Date.now())/1000));if($('#clock'))$('#clock').textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,'0');if(n<=0)clearInterval(timer)};timer=setInterval(tick,300);tick();}
 }
 function methodFor(q,recallIds=[]){
@@ -1005,6 +2017,10 @@ document.addEventListener('click',e=>{let b=e.target.closest('button[data-act]')
  if(a.startsWith('vault:')){vaultAction(a);return}
  if(a.startsWith('list:')){if(a==='list:search'){listQuery=$('#listSearch').value.trim();listOffset=0}else listOffset=Math.max(0,listOffset+(a==='list:next'?listLimit:-listLimit));render();return}
  if(a.startsWith('map:')){mapAction(a);return}
+ if(a.startsWith('merge:')){mergeAction(a);return}
+ if(a.startsWith('why:')){whyAction(a);return}
+ if(a.startsWith('case:')){caseAction(a);return}
+ if(a.startsWith('sort:')){sortAction(a);return}
  if(a.startsWith('blind:')){blindAction(a);return}
  if(a.startsWith('visual:')){stepVisual(a==='visual:next'?1:-1);return}
  if(a==='pastePack'){try{readData($('#packText').value,'pack')}catch(err){toast(err.message)}return}
@@ -1029,7 +2045,7 @@ document.addEventListener('click',e=>{let b=e.target.closest('button[data-act]')
  else if(a==='speak'){try{const s=state.session,c=lookup(s.queue[s.pos].id);window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(c.prompt);{const voice=speechSynthesis.getVoices().find(v=>v.localService&&v.lang.startsWith('ja'));if(!voice)return toast('端末内の日本語音声が利用できません。画面で続けられます');u.voice=voice}u.onerror=()=>toast('音声を利用できません。画面で続けられます');u.lang='ja-JP';u.rate=.9;window.speechSynthesis.speak(u)}catch{toast('この端末では読み上げを利用できません')}}
  else if(a==='export'){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),d=document.createElement('a');d.href=u;d.download='ScienceSprint-backup-'+today()+'.json';d.click();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('バックアップ書き出しを開始しました')}
  else if(a==='import'||a==='pack'){importMode=a==='pack'?'pack':'backup';$('#file').value='';$('#file').click()}
- else if(a==='reset'){if(!storageOK){toast('保存エラーがあります。先にバックアップを確認してください。');return}if(confirm('学習記録と途中セッションを消去しますか？追加教材・入試日・獲得済みジェムと宝箱は残ります。')){const previous=state;state={...state,attempts:[],exposures:[],shown:{},blindAttempts:[],blindSession:null};state.session=null;if(!save())state=previous;render();toast(storageOK?'学習記録を消去しました':'保存エラー：変更が永続化されていません')}}
+ else if(a==='reset'){if(!storageOK){toast('保存エラーがあります。先にバックアップを確認してください。');return}if(confirm('学習記録と途中セッションを消去しますか？追加教材・入試日・獲得済みジェムと宝箱は残ります。')){const previous=state;state={...state,attempts:[],exposures:[],shown:{},blindAttempts:[],blindSession:null,mapSort:{}};state.session=null;if(!save())state=previous;render();toast(storageOK?'学習記録を消去しました':'保存エラー：変更が永続化されていません')}}
 });
 document.addEventListener('input',e=>{
  if(e.target.id==='short'&&state.session){state.session.draft=e.target.value;save()}
@@ -1083,7 +2099,7 @@ async function checkOffline(){try{const cache=await caches.open(CACHE),response=
   controller.postMessage('version',[channel.port2]);
   setTimeout(()=>resolve(null),2000);
  });
- cacheReady=Boolean(active===CACHE&&controller===navigator.serviceWorker.controller&&response&&files.every(Boolean)&&navigator.serviceWorker.controller&&(await response.clone().text()).includes('science-sprint-release-4.2.0'));}catch{cacheReady=false}
+ cacheReady=Boolean(active===CACHE&&controller===navigator.serviceWorker.controller&&response&&files.every(Boolean)&&navigator.serviceWorker.controller&&(await response.clone().text()).includes('science-sprint-release-4.3.0'));}catch{cacheReady=false}
  if(base.length&&!['study','blind','vault'].includes(page)){
   if(page==='settings'&&$('#pastePanel')?.open){announceUpdate();return}
   render();
