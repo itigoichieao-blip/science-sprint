@@ -8,7 +8,7 @@ window.SprintSync=(()=>{
 const CFG='science-sprint-sync-v1',API='https://api.github.com',REPO='science-sprint-sync',DIR='records',AAD=new TextEncoder().encode(CFG);
 const OWNER=/^[a-z0-9-]+\.github\.io$/i.test(location.hostname)?location.hostname.split('.')[0]:'local';
 const TOKEN=/^github_pat_[A-Za-z0-9_]{20,300}$/,FILE=/^[a-z0-9]{16}\.txt$/,GAP=60000;
-const FIELDS=['version','attempts','custom','packs','focus','exposures','blindAttempts','shown','vault','exam','mapUnit','mapFirst','mapFirstAt','mapSort','road','gemBase'];
+const FIELDS=['version','attempts','custom','packs','focus','exposures','blindAttempts','shown','vault','exam','mapUnit','mapFirst','mapFirstAt','mapSort','whyTests','whyMarks','road','gemBase'];
 const SAY={key:'合かぎが使えなくなっています。新しい合かぎを下に貼ると、続きからそろえられます。',gone:'置き場が見つかりません。合かぎが「science-sprint-sync」だけに使える物かを確かめてください。',write:'この合かぎでは書きこめません。「Contents」が「Read and write」の物を作り直してください。',public:'置き場が公開になっています。記録を守るため、送るのを止めました。',
  secret:'暗号の鍵が合いません。もう1台の「もう1台に渡す」で出した文字を貼ってください。',second:'置き場には、もう1台の記録があります。合かぎではなく、もう1台の「もう1台に渡す」で出した文字を貼ってください。',form:'文字の形がちがいます。全部をコピーできているか確かめてください。',
  net:'いまはつながりません。あとで自動でやり直します。',merge:'届いた記録を合わせられませんでした。この端末の記録はそのままです。',store:'端末の空きが足りません。'};

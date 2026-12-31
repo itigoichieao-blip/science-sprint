@@ -59,6 +59,10 @@ with sync_playwright() as p:
  key=phone.evaluate("JSON.parse(localStorage.getItem('science-sprint-sync-v1')).key");sent=''.join(x[1]+x[2] for x in hub.seen)
  raw=b''.join(base64.b64decode(f[1]) for f in hub.files.values());assert key not in sent and b'SPR-' not in raw and 'ひみつ'.encode() not in raw and 'なまえ'.encode() not in raw
  assert not phone.evaluate("k=>JSON.stringify(state).includes(k)||JSON.stringify(state).includes('github_pat')",key)
+ # A file of 「テストのなぜ」 read on one device reaches the other one with its marks, and only as encrypted bytes.
+ pad.evaluate("""()=>{const q={no:'1',q:'ひみつの問い',opts:['あ','い'],ans:0,fig:{type:'table',rows:[['a',['b','c']]]},steps:[{t:'1',n:'1'},{t:'2',n:'2'}],say:'言う',why:'わけ',sum:{first:'見る',eq:['1'],ans:'あ'}};readData(JSON.stringify({format:TestWhy.FORMAT,v:1,tests:[{id:'s-1',rev:1,title:'ためし',subject:'math',questions:[q]}]}),'pack');TestWhy.act('tw:open:s-1');TestWhy.act('tw:pick:0')}""")
+ now(pad);now(phone);assert phone.evaluate("state.whyTests['s-1'].questions[0].q==='ひみつの問い'&&state.whyMarks['s-1|1'].pick")
+ raw=b''.join(base64.b64decode(f[1]) for f in hub.files.values());assert 'ひみつ'.encode() not in raw and b'whyTests' not in raw and 'ひみつ' not in ''.join(x[1]+x[2] for x in hub.seen)
  # Settled: more rounds write nothing.
  now(pad);now(phone);k=hub.puts
  for _ in range(3):now(pad);now(phone)
