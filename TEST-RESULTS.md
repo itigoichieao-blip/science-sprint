@@ -1,3 +1,12 @@
+# Science Sprint v4.2.0 — 2026-12-31 (JST)
+基準：main edef2de7f5eed62081a3cf1436fee7cde555d7b8。Linux の Chromium / Playwright、localhost。合成データのみ。
+- map.py（新規）：単元の状態の計算、3問の回、中断と再開、入試5日前からの扱い、画面の幅、保存できない時。
+- fresh / regression / deep / blind / crystal / seamless / transfer：PASS。
+- 端末内の286問で、v4.1.4→v4.2.0→v4.1.4 の更新と巻き戻しを確認（教材は非公開）。
+- 未検証：iPhone実機、Safari、実際の日本語入力、実際の学習効果。
+
+---
+
 # Science Sprint v4.1.4 — 2026-12-30 (JST)
 基準：main 6a3dcfba258f914a578963e546f36a1d5cca1e3d。macOSのGoogle Chrome / Playwright 1.60、localhost。合成データのみ。
 - fresh.py（新規）：未回答離脱、再開で時刻を延ばさない、再読込とオフライン再起動、11:59:59.999／12:00:00と日付またぎ、非表示中は記録しない、候補不足、全件対象外、結果画面からの再挑戦、旧版の途中キュー、12時間後の復帰、60問の一巡、単位判定、教科の往復、壊れた時刻記録、容量不足。

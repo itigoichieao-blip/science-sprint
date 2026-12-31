@@ -81,9 +81,30 @@ button:is(.primary,.secondary,.option,.tile,.flash,.profile-trigger,.danger):dis
 button:focus-visible{outline-offset:2px}
 @media(prefers-reduced-motion:reduce){button:is(.primary,.secondary,.option,.tile,.flash,.profile-trigger,.danger){transition:none}}
 
-</style><meta name="science-sprint-release" content="science-sprint-release-4.1.4"><title>Science Sprint</title></head>
+/* v4.2.0 — science map. Colour rises in each hexagon only when recall holds on another day. */
+:root{--near:#a9dfe1;--far:#087e89;--spot:#c9591b}
+@media(prefers-color-scheme:dark){:root{--near:#2b6a70;--far:#39c6c5;--spot:#ff9d63}}
+.hexmark{width:84px;height:100px;flex:none;display:block}.hexmark.big{width:76px;height:90px}
+.hx-bg{fill:var(--paper)}.hx-near{fill:var(--near)}.hx-far{fill:var(--far)}.hx-line{fill:none;stroke:var(--far);stroke-width:3.5;stroke-linejoin:round}.hx-check{fill:none;stroke:var(--paper);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.here{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px 14px}.here:not(:has(.hexmark)){grid-template-columns:minmax(0,1fr)}.here h2{line-height:1.25}.here p{margin-top:3px;font-size:15px}.here small{font-weight:700;color:var(--spot);font-size:13px}.here-acts{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:9px}.here-acts:empty{display:none}
+.swap{margin:8px 4px 0}
+.mapbar{display:flex;align-items:center;gap:10px;margin-bottom:12px}.mapbar .plain{width:auto;white-space:nowrap;padding:8px 4px}.mapbar h1{font-size:24px;letter-spacing:-.03em}
+.mapfields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:16px 0 12px}.mapfields button{padding:9px 4px}
+.mapkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin:0 0 14px}.mapkey span{display:flex;align-items:center;gap:5px}.mapkey i{width:14px;height:14px;border-radius:4px;border:2px solid var(--far)}.mapkey .k1{background:var(--near)}.mapkey .k2{background:var(--far)}
+.trail{position:relative;max-width:560px}.trail>svg{position:absolute;inset:0;width:100%;height:100%}.trail polyline{fill:none;stroke:var(--near);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.stop{position:absolute;right:0;display:flex;align-items:center;gap:10px;background:none;color:var(--ink);text-align:left;padding:0;height:100px;border-radius:18px}.stop span{min-width:0}.stop b{display:block;font-size:16px;line-height:1.3}.stop em{display:inline-block;background:var(--spot);color:var(--paper);border-radius:8px;padding:1px 8px;font-size:12px;font-weight:800;margin-bottom:3px}.stop .ready{color:var(--spot);font-weight:700}.stop.is-here .hx-line{stroke:var(--spot);stroke-width:6}
+.unit-top{display:flex;align-items:center;gap:14px;margin-bottom:12px}.unit-top small{margin-top:5px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:4px}.steps li{display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:12px;color:var(--sub)}.steps i{font-style:normal;font-weight:800;width:29px;height:29px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none;font-size:14px}.steps .now{background:var(--pale);color:var(--ink);font-weight:750}.steps .now i{background:var(--far);border-color:var(--far);color:var(--paper)}.steps small{color:var(--spot);font-weight:700}
+#main .unit-top+.panel,#main .panel.stack+.panel{margin-top:12px}.rest{background:var(--pale);border-radius:12px;padding:12px}
+.versus{overflow-x:auto}.versus table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}.versus th,.versus td{padding:9px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.versus thead th{color:var(--brand);font-size:15px}.versus tbody th{font-size:13px;color:var(--sub);font-weight:600;width:25%}
+.because{margin-top:12px;color:var(--ink)}.because b{display:inline-block;background:var(--pale);color:var(--dark);border-radius:7px;padding:0 8px;margin-right:8px}
+.missed>p{color:var(--ink)}
+.mapdone{display:grid;justify-items:center;text-align:center;gap:8px;padding:22px 0 14px}.mapdone .hexmark{width:126px;height:150px;animation:celebrate .5s ease-out}.turned p{display:flex;gap:8px;color:var(--ink)}.turned svg{color:var(--far)}
+.tellapart summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:700;color:var(--dark)}
+
+</style><meta name="science-sprint-release" content="science-sprint-release-4.2.0"><title>Science Sprint</title></head>
 <body><div id="launch" hidden aria-label="Science Sprint 起動中"><div class="launch-core"><div class="orbit"></div><div class="hex3d"><div class="hex face"></div><div class="hex back"></div><div class="hex edge"></div></div><div class="pulse"></div></div><h1>Science <em>Sprint.</em></h1><p>知る、その先へ。</p><div class="loadline"></div><button id="skip" class="plain">スキップ</button></div>
-<div class="shell"><aside id="sidebar"><div class="brand"><img src="./icon-192.png" alt=""><div>Science <em>Sprint.</em><small>理科・国語・算数</small></div></div><nav id="nav" aria-label="メインナビゲーション"></nav><div class="sidefoot"><span class="dot"></span> <span id="offlineDesktop">オフライン準備中</span><small>データはこの端末に保存</small></div></aside><div class="workspace"><header><div class="mobilebrand"><img src="./icon-192.png" alt="">Science <em>Sprint.</em></div><div id="topStats"></div></header><main id="main" tabindex="-1"><div class="panel stack"><h2>学習を準備しています</h2><p>画面が切り替わらない場合は再読み込みしてください。保存データは削除しないでください。</p><button class="primary" onclick="location.reload()">再読み込み</button><noscript>JavaScriptを有効にしてください。</noscript></div></main><footer>Science Sprint · Web v4.1.4</footer></div></div><div id="toast" role="status" aria-live="polite"></div><input type="file" id="file" hidden><script>
+<div class="shell"><aside id="sidebar"><div class="brand"><img src="./icon-192.png" alt=""><div>Science <em>Sprint.</em><small>理科・国語・算数</small></div></div><nav id="nav" aria-label="メインナビゲーション"></nav><div class="sidefoot"><span class="dot"></span> <span id="offlineDesktop">オフライン準備中</span><small>データはこの端末に保存</small></div></aside><div class="workspace"><header><div class="mobilebrand"><img src="./icon-192.png" alt="">Science <em>Sprint.</em></div><div id="topStats"></div></header><main id="main" tabindex="-1"><div class="panel stack"><h2>学習を準備しています</h2><p>画面が切り替わらない場合は再読み込みしてください。保存データは削除しないでください。</p><button class="primary" onclick="location.reload()">再読み込み</button><noscript>JavaScriptを有効にしてください。</noscript></div></main><footer>Science Sprint · Web v4.2.0</footer></div></div><div id="toast" role="status" aria-live="polite"></div><input type="file" id="file" hidden><script>
 (function(){const l=document.getElementById('launch'), b=document.getElementById('skip');let t;
  function hide(){clearTimeout(t);l.classList.remove('launch-active');l.classList.add('gone');l.hidden=true;}
  function show(){clearTimeout(t);l.hidden=false;l.classList.remove('gone','launch-active');void l.offsetHeight;l.classList.add('launch-active');t=setTimeout(hide,window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?80:900);}
@@ -101,7 +122,7 @@ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fresh=()=>({version:3,attempts:[],custom:[],session:null,exam:'',sound:false});
 let state=fresh(), base=[], cards=[], page='home', category='', cacheReady=false, storageOK=true, importMode='backup', noticeTimer, result=null, timer=null;
 let loadError='';
-const RELEASE='4.1.4', CACHE='science-sprint-v4.1.4';
+const RELEASE='4.2.0', CACHE='science-sprint-v4.2.0';
 let swRegistration=null;
 const subjects={science:'理科',japanese:'国語',math:'算数'};
 const groups={science:CATS,japanese:['漢字の読み','漢字の書き','語彙','同音異義語','対義語、類義語','四字熟語','慣用句','ことわざ'],math:['公式','公式の成立条件','単位換算','頻出数値','その他の短時間暗記事項']};
@@ -277,6 +298,173 @@ function blindList(){
  listControls(n)+'<section class="panel stack"><p>自信ありで根拠が不十分な場合は、潜在的な弱点として優先復習します。</p>'+
  (xs.length?xs.sort((a,b)=>Number(blindRoles.some(r=>blindUnresolved(b.id,r)))-Number(blindRoles.some(r=>blindUnresolved(a.id,r)))).map(c=>'<div class="concept"><b>'+esc(c.prompt)+'</b><div class="concept-grid">'+blindRoles.map(r=>'<span><small>'+esc(roles[r])+'</small>'+esc(blindStatus(c.id,r))+'<button class="plain" data-act="blind:one:'+esc(c.id)+':'+r+'" aria-label="'+esc(roles[r])+'を診断">診断</button></span>').join('')+'</div></div>').join(''):'<p>この教科の理解拡張教材は未登録です。</p>')+'</section>';
 }
+// 理科の地図 (v4.2.0). Everything shown is derived from existing answers; only the chosen place (mapUnit) is stored.
+// Words sort cards on the device, so personal cards are never listed in this public file. First match wins.
+const MAP_FIELDS=['生物','地学','化学','物理'];
+const UNITS=[
+{id:'b-act',f:'生物',name:'動物の行動と実験',re:/色識別|色紙|灰色|色覚|ミツバチ/,a:'変える条件',b:'そろえる条件',rows:[['どうする','1つだけ変える','ぜんぶ同じにする'],['例','紙の色','紙の大きさ・におい・置き方']],why:'2つ同時に変えると、どちらのせいで結果が変わったのか分からない。',ask:'実験で、変える条件を1つだけにするのはなぜ？',tell:'結果のちがいが、その条件のせいだと言えるようにするため。'},
+{id:'b-eco',f:'生物',name:'食べる・食べられる関係と数',re:/食物連鎖|個体数|標識|増殖グラフ|倍ずつ|イナゴ|分解|雑草/,a:'生産者',b:'消費者',rows:[['養分','光合成で自分で作る','ほかの生き物を食べる'],['例','植物','草食動物・肉食動物'],['数','ふつう多い','上の段階ほど少ない']],why:'食べた養分の多くは生きるために使われ、上の段階へは一部しか伝わらない。',ask:'草食動物が急に減ると、植物と肉食動物の数は、はじめどう変わる？',tell:'植物は食べられにくくなって増え、肉食動物はえさが足りずに減る。'},
+{id:'b-water',f:'生物',name:'メダカと水の生き物',re:/メダカ|プランクトン|ミジンコ|湖/,a:'植物プランクトン',b:'動物プランクトン',rows:[['養分','光合成で自分で作る','ほかの生き物を食べる'],['例','ミカヅキモ・アオミドロ','ミジンコ・ゾウリムシ'],['役わり','生産者','消費者']],why:'植物プランクトンは光の届く浅い所でふえ、それを動物プランクトンや小さな魚が食べる。',ask:'アオミドロとミジンコ、養分のとり方はどうちがう？',tell:'アオミドロは光合成で自分で作る。ミジンコはほかの生き物を食べる。'},
+{id:'b-insect',f:'生物',name:'昆虫',re:/昆虫|チョウ|アブラムシ|積算温度/,a:'さなぎになる',b:'さなぎにならない',rows:[['よび名','完全変態','不完全変態'],['例','チョウ・カブトムシ・ハチ・ハエ','バッタ・トンボ・セミ・カマキリ']],why:'さなぎの間に、幼虫の体を成虫の体へ大きく作りかえる。',ask:'チョウとセミ、育ち方のちがいは？',tell:'チョウはさなぎになる（完全変態）。セミはさなぎにならない（不完全変態）。'},
+{id:'b-body',f:'生物',name:'人の体',re:/小腸|尿|脈拍|血液|心臓|消化/,a:'動脈',b:'静脈',rows:[['血液の向き','心臓から出る','心臓へもどる'],['かべ','厚い','うすい。弁がある'],['肺につながる血管','肺動脈＝酸素が少ない血','肺静脈＝酸素が多い血']],why:'血管の名前は、血液の中身ではなく、心臓から出るか、もどるかで決まる。',ask:'肺動脈なのに、酸素の少ない血が流れるのはなぜ？',tell:'全身からもどった血を、酸素をもらうために心臓から肺へ送る血管だから。'},
+{id:'b-animal',f:'生物',name:'動物のなかま',re:/ヤモリ|イモリ|哺乳類|は虫類|両生類|留鳥|渡り鳥|小鳥/,a:'ヤモリ',b:'イモリ',rows:[['なかま','は虫類','両生類'],['体の表面','うろこ','しめった皮ふ'],['呼吸','一生、肺','子はえら、親は肺と皮ふ'],['卵','陸に産む。からがある','水中に産む。からがない']],why:'イモリは皮ふでも呼吸する。皮ふがかわくと困るので、水辺からはなれにくい。',ask:'ヤモリとイモリ、なかまを見分ける決め手は？',tell:'ヤモリはうろこがあり、一生肺で呼吸する。イモリはしめった皮ふで、子はえら、親は肺と皮ふで呼吸する。（卵のちがいでも正解）'},
+{id:'b-seed',f:'生物',name:'種子と花',re:/種子|発芽|受粉|花粉|休眠/,a:'発芽に',b:'その後の成長に',rows:[['水・空気・適温','必要','必要'],['光','多くの種子では不要','必要'],['肥料','不要','よく育つのに必要']],why:'発芽のときは、種子の中にたくわえた養分を使える。',ask:'多くの種子が、光も肥料もなしで発芽できるのはなぜ？',tell:'種子の中（子葉やはい乳）に、発芽に使う養分があるから。'},
+{id:'b-photo',f:'生物',name:'光合成と呼吸',re:/光合成|呼吸|デンプン|酵母/,a:'光合成',b:'呼吸',rows:[['いつ','光があるとき','昼も夜も'],['とり入れる','二酸化炭素・水','酸素（養分を使う）'],['出す','酸素','二酸化炭素・水']],why:'光合成は養分を作る。呼吸は養分から、生きるためのエネルギーを取り出す。',ask:'昼の植物が、全体として酸素を出しているのはなぜ？',tell:'光が十分なら、呼吸で使う酸素より、光合成で作る酸素のほうが多いから。'},
+{id:'b-plant',f:'生物',name:'植物のつくりとくらし',re:/気孔|道管|師管|生活型|植物/,a:'道管',b:'師管',rows:[['通るもの','水と、水にとけた肥料分','葉で作った養分'],['茎での場所','内側','外側'],['向き','根から上へ','葉から体の各部へ']],why:'水は根から、養分は葉から運ばれるので、通り道が分かれている。',ask:'根を色水につけると、茎の道管と師管のどちらが染まる？ なぜ？',tell:'道管。根からすい上げた水の通り道だから。'},
+{id:'e-quake',f:'地学',name:'地震',re:/地震|震源|初期微動|P波|S波/,a:'P波',b:'S波',rows:[['速さ','速い','おそい'],['起こすゆれ','初期微動（小さい）','主要動（大きい）'],['伝わる所','固体・液体・気体','固体だけ']],why:'P波とS波は同時に出発する。だから遠いほど、着く時刻の差が開く。',ask:'震源から遠いほど、初期微動が長く続くのはなぜ？',tell:'速いP波とおそいS波の差が、きょりに比例して開くから。'},
+{id:'e-rock',f:'地学',name:'地層・岩石・火山',re:/堆積岩|地層|柱状図|火山|化石/,a:'たい積岩',b:'火成岩',rows:[['でき方','つもった物がおし固まる','マグマが冷えて固まる'],['つぶ','流水で運ばれた物は丸い','角ばっている'],['例','でい岩・砂岩・れき岩・凝灰岩','安山岩・花こう岩']],why:'流れる水で運ばれる間に、ぶつかり合って角がとれる。',ask:'凝灰岩はたい積岩なのに、つぶが角ばっているのはなぜ？',tell:'火山灰がつもってできた岩で、流れる水でけずられていないから。'},
+{id:'e-moon',f:'地学',name:'月と日食・月食',re:/日食|月食|月|新月|満月/,a:'日食',b:'月食',rows:[['ならび','太陽→月→地球','太陽→地球→月'],['そのときの月','新月','満月'],['起こること','月が太陽をかくす','月が地球のかげに入る']],why:'月の通り道は少しかたむいているので、新月や満月のたびに起こるわけではない。',ask:'日食が新月のときにしか起こらないのはなぜ？',tell:'太陽と地球の間に月が入るならびが、新月だから。'},
+{id:'e-sun',f:'地学',name:'太陽と星の動き',re:/太陽|南中|夏至|冬至|自転|経度|恒星|星/,a:'夏至（日本）',b:'冬至（日本）',rows:[['日の出の位置','真東より北','真東より南'],['南中高度','高い','低い'],['昼の長さ','長い','短い']],why:'地球は、地軸をかたむけたまま太陽のまわりを回っている。',ask:'夏至のころ、日本の昼が長いのはなぜ？',tell:'北半球が太陽のほうへかたむき、太陽の通り道が高く長くなるから。'},
+{id:'e-river',f:'地学',name:'流れる水と環境',re:/川|流水|洪水|遊水池|ごみ|再資源/,a:'曲がりの外側',b:'曲がりの内側',rows:[['流れ','速い','おそい'],['はたらき','けずる','積もらせる'],['地形','がけ','川原']],why:'流れが速いほど、けずる力と運ぶ力が大きい。',ask:'川の曲がった所で、川原ができるのはどちら側？ なぜ？',tell:'内側。流れがおそく、運ばれてきた土砂が積もるから。'},
+{id:'e-humid',f:'地学',name:'湿度と水の変化',re:/湿度|水蒸気|霧|洗濯|蒸発/,a:'飽和水蒸気量',b:'実際の水蒸気量',rows:[['意味','1m³にふくめる限度','1m³にいまある量'],['気温が上がると','大きくなる','出入りがなければ、ほぼ同じ'],['湿度の式','わる数（下）','わられる数（上）']],why:'水蒸気の量が同じでも、気温が上がると限度が大きくなるので、湿度は下がる。',ask:'晴れた日の昼、湿度が下がりやすいのはなぜ？',tell:'気温が上がり、飽和水蒸気量が大きくなるから。'},
+{id:'e-weather',f:'地学',name:'天気と雲',re:/前線|雲|偏西風|低気圧|気温|気象/,a:'温暖前線',b:'寒冷前線',rows:[['空気の動き','暖気が寒気の上へゆるやかにのぼる','寒気が暖気をおし上げる'],['雨','広く長く、おだやか','せまく短く、強い'],['通った後の気温','上がる','下がる']],why:'急におし上げられた空気は、縦にのびる雲（積乱雲）を作りやすい。',ask:'寒冷前線が通るとき、短く強い雨になりやすいのはなぜ？',tell:'寒気が暖気を急におし上げ、積乱雲ができるから。'},
+{id:'c-neutral',f:'化学',name:'中和',re:/中和|水酸化ナトリウムではどちら|水酸化ナトリウム水溶液を混/,a:'塩酸が余る',b:'水酸化ナトリウムが余る',rows:[['液の性質','酸性','アルカリ性'],['BTB溶液','黄色','青色'],['水を蒸発させると','食塩だけ残る','食塩と水酸化ナトリウムが残る']],why:'塩酸は、気体の塩化水素が水にとけた液。蒸発させると、余った分は空気中へ出ていく。',ask:'塩酸が余った液を蒸発させると、食塩だけが残るのはなぜ？',tell:'余った塩化水素は気体なので、空気中へ出ていくから。'},
+{id:'c-react',f:'化学',name:'反応の量と速さ',re:/反応グラフ|反応物|反応させる|粉末|表面積/,a:'速さが変わる',b:'出る量が変わる',rows:[['どうする','細かくする・温める','足りないほうの物質をふやす'],['グラフ','はじめのかたむきが急になる','平らになる高さが上がる']],why:'最後に出る量は、先に使い切られる物質の量で決まる。',ask:'塩酸の量も金属の量も変えずに、温めて反応させた。反応が終わるまで待つと、出た気体の量が温めないときと同じなのはなぜ？',tell:'反応する物質の量は同じで、速く終わるだけだから。'},
+{id:'c-liquid',f:'化学',name:'水溶液の性質',re:/BTB|リトマス|4種の液|双方と反応/,a:'酸性',b:'アルカリ性',rows:[['リトマス紙','青→赤','赤→青'],['BTB溶液','黄色','青色'],['例','塩酸・炭酸水・酢','水酸化ナトリウム水溶液・石灰水・アンモニア水']],why:'中性の液は、リトマス紙の色を変えず、BTB溶液は緑色になる。1つの調べ方で決まらない液は、別の調べ方と組み合わせると1つにしぼれる。',ask:'食塩水と砂糖水は、どちらも中性。なめずに見分けるには？',tell:'加熱して水を蒸発させる。白いつぶが残れば食塩水、黒くこげれば砂糖水。（電流が流れるほうが食塩水、でも正解）'},
+{id:'c-solve',f:'化学',name:'とけ方と濃度',re:/濃度|溶解|溶質|飽和水溶液|食塩|塩/,not:/亜鉛|塩化ナトリウム/,a:'溶解度',b:'濃度',rows:[['意味','水100gにとける限度の重さ','水溶液全体にしめる、とけた物の割合'],['くらべる相手','水100g','水＋とけた物'],['水100gに食塩25g','限度より少ないので、全部とける','25÷125×100＝20%']],why:'濃度の「全体」には、水だけでなく、とけた物の重さも入る。',ask:'水100gに食塩25gをとかしても、25%にならないのはなぜ？',tell:'全体は125gになるから。25÷125×100＝20%。'},
+{id:'c-gas',f:'化学',name:'気体と燃焼',re:/気体|石灰水|燃|酸素|水素/,a:'酸素',b:'二酸化炭素',rows:[['作り方','二酸化マンガン＋過酸化水素水','石灰石＋うすい塩酸'],['線香の火','はげしく燃える','消える'],['石灰水','変わらない','白くにごる'],['水へのとけ方','とけにくい','少しとけて、酸性になる']],why:'酸素は、自分が燃えるのではなく、ほかの物が燃えるのを助ける。',ask:'酸素と二酸化炭素、火のついた線香を入れたときのちがいは？',tell:'酸素では、線香がはげしく燃える。二酸化炭素では、火が消える。'},
+{id:'p-heat',f:'物理',also:'化学',name:'熱と温度',re:/熱|沸騰|温度/,a:'温度が上がるとき',b:'すがたが変わるとき',rows:[['熱の使い道','温度を上げる','固体→液体、液体→気体に変える'],['グラフ','上がっていく','平らになる（純すいな物）']],why:'とけている間やふっとうしている間、加えた熱は、すがたを変えるために使われる。',ask:'氷がとけている間、温め続けても0℃のままなのはなぜ？',tell:'熱が、氷を水に変えるために使われるから。'},
+{id:'p-pend',f:'物理',name:'ふりこ',re:/振り子|ふりこ/,a:'1往復の時間が変わる',b:'ほぼ変わらない',rows:[['何を変える','ふりこの長さ','おもりの重さ・小さいふれはば'],['変え方','長くすると、おそくなる','重くしても、同じ']],why:'ふりこの長さは、支点からおもりの中心（重心）までではかる。',ask:'おもりの下におもりをもう1つつるすと、1往復がおそくなるのはなぜ？',tell:'重さのせいではなく、重心が下がって、ふりこが長くなったから。'},
+{id:'p-spring',f:'物理',name:'ばね',re:/ばね/,a:'直列（たてにつなぐ）',b:'並列（横にならべる）',rows:[['1本にかかる力','おもり全部','おもりの半分'],['全体ののび','1本のときの2倍','1本のときの半分']],why:'のびは、そのばね1本にかかる力で決まる。（同じばね2本、ばねの重さは考えない）',ask:'同じばね2本を直列につなぐと、全体ののびが2倍になるのはなぜ？',tell:'どちらのばねにも同じ重さがかかり、それぞれが同じだけのびるから。'},
+{id:'p-pulley',f:'物理',name:'かっ車・輪じく・斜面',re:/滑車|歯車|斜面|輪/,a:'定かっ車',b:'動かっ車',rows:[['引く力（物の重さとくらべて）','同じ','半分'],['引く長さ（物が上がる高さとくらべて）','同じ','2倍'],['よい所','力の向きを変えられる','小さい力ですむ']],why:'動かっ車は2本の糸で支えるので、1本分は半分ですむ。（まさつと、かっ車の重さは考えない）',ask:'動かっ車で力が半分になる代わりに、2倍になるのは何？ なぜ？',tell:'糸を引く長さ。左右2本の糸を、どちらも同じ長さだけ短くするから。'},
+{id:'p-buoy',f:'物理',name:'浮力と密度',re:/浮力|密度|水面|浮かんで/,a:'うくとき',b:'しずむとき',rows:[['浮力','物体の重さと同じ','物体の重さより小さい'],['おしのけた水','物体と同じ重さ','物体と同じ体積'],['全体の密度（中の空どうもふくむ）','水より小さい','水より大きい']],why:'浮力は、おしのけた水の重さと同じ大きさになる。',ask:'鉄のかたまりはしずむのに、鉄の船がうくのはなぜ？',tell:'船は中が空どうで体積が大きく、自分の重さと同じだけの水をおしのけられるから。'},
+{id:'p-elec',f:'物理',name:'電流',re:/電流|電池|電圧/,a:'豆電球2個を直列',b:'豆電球2個を並列',rows:[['明るさ','1個のときより暗い','1個のときとほぼ同じ'],['1個外すと','もう1個も消える','もう1個はついたまま'],['電池の減り方','おそい','速い']],why:'並列では、電流の通り道が豆電球ごとに分かれ、それぞれに電池のはたらきがそのままかかる。',ask:'並列では、1個外してももう1個が消えないのはなぜ？',tell:'電流の通り道が、別々にあるから。'},
+{id:'p-wave',f:'物理',name:'光と音',re:/鏡|レンズ|音|糸電話/,a:'音の高さ',b:'音の大きさ',rows:[['決めるもの','1秒間にゆれる回数（振動数）','ゆれのはば（振幅）'],['弦なら','短く・細く・強く張ると高い','強くはじくと大きい']],why:'高い音は、ゆれの回数が多い。大きい音は、ゆれのはばが大きい。',ask:'弦を強くはじくと変わるのは、音の高さ？ 大きさ？ なぜ？',tell:'大きさ。ゆれのはばは大きくなるが、1秒間の回数はほぼ変わらないから。'},
+{id:'p-lever',f:'物理',name:'てこと重心',re:/てこ|重心|支点|モーメント|棒|球|鎖/,a:'支点から遠い所をおす',b:'支点に近い所をおす',rows:[['必要な力','小さい','大きい'],['おす長さ','長い','短い']],why:'かたむけるはたらき（力の大きさ×支点からのきょり）が、右回りと左回りで等しいときにつり合う。',ask:'支点から遠い所をおすと、小さい力ですむのはなぜ？',tell:'力×きょりが同じになればよいので、きょりが長いほど、力は小さくてよいから。'}];
+const unitIndex=new Map(UNITS.map(u=>[u.id,u]));
+let unitRef,unitCards=new Map();
+function unitOf(c){
+ const text=[c.topic===c.category?'':c.topic,c.prompt].join(' '),hit=s=>UNITS.find(u=>[u.f,u.also].includes(c.category)&&u.re.test(s)&&!u.not?.test(s));
+ return (hit(text)||hit(c.answer+' '+c.explanation))?.id||'x-'+c.category;
+}
+// Cards of one unit; a concept's extra why/approach cards stay with the older deep mode.
+function inUnit(id){if(unitRef!==cards){unitRef=cards;unitCards=new Map();for(const c of cards)if(subject(c)==='science'&&!c.learningRole){const k=unitOf(c);if(!unitCards.has(k))unitCards.set(k,[]);unitCards.get(k).push(c)}}return unitCards.get(id)||[]}
+const unitInfo=id=>unitIndex.get(id)||(MAP_FIELDS.includes(String(id).slice(2))&&String(id).startsWith('x-')?{id,f:id.slice(2),name:'そのほかの'+id.slice(2)}:null);
+const fieldUnits=f=>[...UNITS.filter(u=>u.f===f),unitInfo('x-'+f)].filter(u=>inUnit(u.id).length);
+// 0 not recalled yet / 1 recalled once / 2 recalled on another day / -1 missed and not yet recovered.
+function cardLevel(id){const a=attempts(id).at(-1);return !a?0:unresolved(id)?-1:a.stage>=2?2:a.stage===1?1:0}
+function unitStat(id){const xs=inUnit(id),n=v=>xs.filter(c=>cardLevel(c.id)===v).length;return {total:xs.length,far:n(2),near:n(1),miss:n(-1),none:n(0)}}
+// The last five days before the exam bring back seen cards only.
+const lastDays=()=>{const e=Date.parse((state.exam||'')+'T00:00:00');return Number.isFinite(e)&&e>=midnight(Date.now())&&e<=offset(Date.now(),5)};
+const RUN=3, STEPS=['見ないで思い出す','ちがいと「なぜ」を見る','ヒントなしで言う','別の日に、もう一度'];
+const dateText=t=>{const d=new Date(t);return d.getMonth()+1+'月'+d.getDate()+'日'};
+function unitNext(id){
+ const xs=inUnit(id),now=Date.now(),pick=a=>[...a].sort((p,q)=>cardLevel(p.id)-cardLevel(q.id)||(q.priority||0)-(p.priority||0)).slice(0,RUN).map(c=>c.id);
+ const seen=xs.filter(c=>attempts(c.id).length);
+ const back=seen.filter(c=>newToday(c)&&dueAt(c.id)<=now);
+ if(back.length)return {kind:'back',step:4,ids:pick(back)};
+ const again=seen.filter(c=>{const a=attempts(c.id).at(-1);return a.rating<2&&day(a.at)===today()});
+ if(again.length)return {kind:'again',step:2,ids:pick(again)};
+ const first=xs.filter(c=>!attempts(c.id).length);
+ if(first.length&&!lastDays())return {kind:'first',step:1,ids:pick(first)};
+ const later=seen.map(c=>dueAt(c.id)).filter(t=>t>now);
+ return {kind:unitStat(id).far===xs.length?'done':'wait',step:4,ids:[],at:later.length?Math.min(...later):0};
+}
+const nextLabel=n=>n.kind==='back'?'前に出た'+n.ids.length+'問を、もう一度':n.kind==='again'?'ちがいを見て、もう一度言う':n.kind==='first'?'見ないで思い出す（'+n.ids.length+'問）':n.kind==='done'?'ぜんぶ、別の日にもできた':n.at?'次は '+dateText(n.at):'きょうは、ここまで';
+// A single miss never names a weak unit: two cards missed, or one card missed on two days.
+function troubled(id){const miss=inUnit(id).map(c=>cardLevel(c.id)===2?0:new Set(attempts(c.id).filter(a=>!a.retry&&!a.pending&&a.rating<2).map(a=>day(a.at))).size).filter(Boolean);return miss.length>=2||miss.some(n=>n>=2)?miss.length:0}
+function suggestUnit(){
+ const all=MAP_FIELDS.flatMap(fieldUnits).map(u=>({u,t:troubled(u.id),n:unitNext(u.id)})).filter(v=>v.n.ids.length);
+ const hard=all.filter(v=>v.t).sort((a,b)=>b.t-a.t)[0];if(hard)return {...hard,why:'つまずいたカードが '+hard.t+'枚'};
+ const due=all.filter(v=>v.n.kind==='back').sort((a,b)=>b.n.ids.length-a.n.ids.length)[0];return due?{...due,why:'もう一度の日が来ています'}:null;
+}
+let mapField='',mapUnit='',mapRun=null,mapSay=false,mapBack=null;
+const hereUnit=()=>{const u=unitInfo(state.mapUnit);return u&&inUnit(u.id).length?u:null};
+const mapSession=()=>state.session?.map?state.session:null;
+// The hexagon fills upward: pale for one recall, full colour once it held on another day.
+function hexMark(id,big=''){
+ const s=unitStat(id),far=s.far/s.total,near=(s.far+s.near)/s.total,h=92;
+ return '<svg class="hexmark '+big+'" viewBox="0 0 84 100" aria-hidden="true"><defs><clipPath id="hx-'+esc(id)+big+'"><path d="M42 4 80 26v48L42 96 4 74V26Z"/></clipPath></defs><path class="hx-bg" d="M42 4 80 26v48L42 96 4 74V26Z"/><g clip-path="url(#hx-'+esc(id)+big+')"><rect class="hx-near" x="0" width="84" y="'+(96-h*near)+'" height="'+(h*near)+'"/><rect class="hx-far" x="0" width="84" y="'+(96-h*far)+'" height="'+(h*far)+'"/></g><path class="hx-line" d="M42 4 80 26v48L42 96 4 74V26Z"/>'+(s.far===s.total?'<path class="hx-check" d="m27 51 11 11 21-23"/>':'')+'</svg>';
+}
+const statText=s=>s.far+s.near+s.miss===0?'これから（'+s.total+'枚）':'別の日もできた '+s.far+' / '+s.total;
+function herePanel(home=false){
+ const s=mapSession(),here=hereUnit(),n=here&&unitNext(here.id),sug=suggestUnit();
+ let title,sub,acts;
+ if(s){const u=unitInfo(s.map);title=u.name;sub='とちゅうの問題があります。';acts=btn('つづきから','resume')}
+ else if(here&&n.ids.length){title=here.name;sub=nextLabel(n);acts=btn('はじめる','map:go:'+here.id)}
+ else if(sug){title=sug.u.name;sub=(here?here.name+'は、きょうはここまで。':'')+sug.why;acts=btn('この単元を見る','map:unit:'+sug.u.id)}
+ else{title=here?here.name:'どこから始める？';sub=here?nextLabel(n):'気になる所を、自分で1つ選ぼう。';acts=''}
+ const label=s||here&&n.ids.length||!sug&&here?'いまここ':sug?'ここからどう？':'理科の地図';
+ return '<section class="panel here">'+(s||here||sug?hexMark((s?unitInfo(s.map):here&&n.ids.length||!sug?here:sug.u).id,'big'):'')+'<div><small>'+label+'</small><h2>'+esc(title)+'</h2><p>'+esc(sub)+'</p></div><div class="here-acts">'+acts+(home?btn('地図をひらく','nav:map',acts?'secondary':'primary'):'')+'</div></section>';
+}
+const mapHomePanel=()=>cards.some(c=>subject(c)==='science')?'<div class="heading"><h2>理科の地図</h2></div>'+herePanel(true)+'<small class="swap">地図をやる日は、「今日の5問」の代わりにします。</small>':'';
+function mapPage(){
+ const here=hereUnit();if(!mapField)mapField=here?.f||suggestUnit()?.u.f||MAP_FIELDS[0];
+ const us=fieldUnits(mapField),x=[15,33,48,33],H=112,pts=us.map((_,i)=>x[i%4]+','+(i*H+50)).join(' ');
+ return '<div class="mapbar">'+btn('← ホーム','nav:home','plain')+'<h1>理科の地図</h1></div>'+herePanel()+
+ '<div class="mapfields" role="group" aria-label="分野">'+MAP_FIELDS.map(f=>'<button data-act="map:field:'+f+'" class="'+(f===mapField?'primary':'secondary')+'" aria-pressed="'+(f===mapField)+'">'+f+'</button>').join('')+'</div>'+
+ '<p class="mapkey"><span><i class="k0"></i>これから</span><span><i class="k1"></i>思い出せた</span><span><i class="k2"></i>別の日もできた</span></p>'+
+ '<div class="trail" style="height:'+(us.length*H)+'px"><svg viewBox="0 0 100 '+(us.length*H)+'" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+pts+'"/></svg>'+
+ us.map((u,i)=>{const s=unitStat(u.id),n=unitNext(u.id),isHere=here?.id===u.id;return '<button class="stop'+(isHere?' is-here':'')+'" style="top:'+(i*H)+'px;left:calc('+x[i%4]+'% - 42px)" data-act="map:unit:'+u.id+'">'+hexMark(u.id)+'<span>'+(isHere?'<em>いまここ</em>':'')+'<b>'+esc(u.name)+'</b><small>'+esc(statText(s))+'</small>'+(n.kind==='back'?'<small class="ready">もう一度の日</small>':'')+'</span></button>'}).join('')+'</div>';
+}
+function unitPage(){
+ const u=unitInfo(mapUnit);if(!u||!inUnit(u.id).length){page='map';return mapPage()}
+ const s=unitStat(u.id),n=unitNext(u.id),t=troubled(u.id),live=mapSession()?.map===u.id,ch=challengeCard(u.id),won=inUnit(u.id).filter(c=>blindLast(c.id,'transfer')?.rating===2).length;
+ return '<div class="mapbar">'+btn('← 地図','nav:map','plain')+'<h1>'+esc(u.name)+'</h1></div><section class="panel unit-top">'+hexMark(u.id,'big')+'<div><h2>'+esc(statText(s))+'</h2><p>'+[s.near?'思い出せた '+s.near+'枚':'',s.miss?'もう一度 '+s.miss+'枚':'',s.none?'これから '+s.none+'枚':''].filter(Boolean).join('　')+'</p>'+(t?'<small>つまずいたカードが '+t+'枚。順番に越えよう。</small>':'')+'</div></section>'+
+ '<section class="panel stack"><h2>越え方</h2><ol class="steps">'+STEPS.map((x,i)=>'<li class="'+(n.ids.length&&n.step===i+1?'now':'')+'"'+(n.ids.length&&n.step===i+1?' aria-current="step"':'')+'><i>'+(i+1)+'</i><span>'+x+(n.ids.length&&n.step===i+1?'<small>つぎの1つ</small>':'')+'</span></li>').join('')+'</ol>'+
+ (live?btn('つづきから','resume'):n.ids.length?btn(nextLabel(n),'map:go:'+u.id):'<p class="rest"><b>'+esc(nextLabel(n))+'</b>'+(n.kind==='wait'?'<br>時間をあけて思い出すと、おぼえているか確かめられます。':'')+'</p>')+'</section>'+
+ (ch?'<section class="panel stack"><h2>応用に挑戦</h2><p>やるかどうかは自分で決める。1問だけ、点数はつかない。'+(won?'<br>これまでに '+won+'問、自分でできたと記録。':'')+'</p>'+btn('1問やってみる','map:challenge:'+u.id,'secondary',!storageOK)+'</section>':'')+
+ (u.rows?'<section class="panel"><details class="tellapart"><summary>「'+esc(u.a)+'」と「'+esc(u.b)+'」のちがいを見る</summary>'+compareTable(u)+'</details></section>':'');
+}
+const compareTable=u=>'<div class="versus"><table><thead><tr><td></td><th scope="col">'+esc(u.a)+'</th><th scope="col">'+esc(u.b)+'</th></tr></thead><tbody>'+u.rows.map(r=>'<tr><th scope="row">'+esc(r[0])+'</th><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>').join('')+'</tbody></table></div><p class="because"><b>なぜ</b>'+esc(u.why)+'</p>';
+function challengeCard(id){const last=c=>blindLast(c.id,'transfer');return inUnit(id).filter(c=>insightFor(c)&&attempts(c.id).length&&newDay(last(c))).sort((a,b)=>(last(a)?.rating===2)-(last(b)?.rating===2)||(last(a)?.at||0)-(last(b)?.at||0))[0]}
+const newDay=a=>!a||a.at<midnight(Date.now());
+const stepHead=(n,label)=>'<div class="lesson-top">'+btn('← 地図','map:quit','plain')+bar(n*25)+'<span class="lesson-count">'+esc(label)+'</span></div>';
+function comparePage(){
+ const r=mapRun,u=r&&unitInfo(r.unit);if(!u){page='map';return mapPage()}
+ const miss=r.missed.map(lookup).filter(Boolean);
+ return lessonFrame(stepHead(2,'2 ちがいとなぜ'),'<section class="question panel"><small>'+esc(u.name)+'</small><h2>'+(u.rows?esc(u.a)+' と '+esc(u.b):'つまずいた所を見る')+'</h2></section>'+(u.rows?'<section class="panel">'+compareTable(u)+'</section>':'')+
+ miss.map(c=>'<section class="panel stack missed"><small>さっきの問題</small><b>'+esc(c.prompt)+'</b><p><b>'+esc(c.answer)+'</b><br>'+esc(c.explanation)+'</p>'+(insightFor(c)?'<p><b>最初に見ること：</b>'+esc(insightFor(c).cue)+'</p>'+diagramRelation(insightFor(c)):'')+'</section>').join(''),btn('かくして、言ってみる','map:say'));
+}
+function sayPage(){
+ const r=mapRun,u=r&&unitInfo(r.unit);if(!u){page='map';return mapPage()}
+ return lessonFrame(stepHead(3,'3 ヒントなしで'),'<section class="question panel"><small>'+esc(u.name)+' · 口で言ってみよう</small><h2>'+esc(u.ask)+'</h2></section>'+(mapSay?'<div class="flash revealed" role="status"><small>答えの例</small>'+esc(u.tell)+'</div>':'<p>答えだけでなく「なぜ」まで言えたら、次へ。</p>'),
+ mapSay?btn(r.missed.length?'さっきの'+r.missed.length+'問を、もう一度':'おわる','map:retry'):btn('答えの例を見る','map:tell'));
+}
+function mapDonePage(){
+ const r=mapRun,u=r&&unitInfo(r.unit);if(!u){page='map';return mapPage()}
+ const s=unitStat(u.id),back=r.ids.map(id=>dueAt(id)).filter(t=>t>Date.now()),turned=r.recovered.map(lookup).filter(Boolean),up=s.far-r.before.far,left=r.ids.filter(id=>attempts(id).at(-1)?.rating<2).length;
+ return lessonFrame('<h2>'+esc(u.name)+'</h2>','<div class="mapdone">'+hexMark(u.id,'big')+'<h2>'+(turned.length?'前はつまずいた問題が、思い出せた':up>0?'別の日にも、できた':left?'つまずく所が、見つかった':'きょうの分、できた')+'</h2><p>'+esc(statText(s))+(up>0?'（＋'+up+'）':'')+'</p></div>'+
+ (turned.length?'<section class="panel stack turned">'+turned.map(c=>'<p>'+icon('check')+'<span>'+esc(c.prompt)+'</span></p>').join('')+'</section>':'')+
+ '<section class="panel"><p>'+(back.length?'次は <b>'+dateText(Math.min(...back))+'</b>。別の日にも思い出せたら、色がこくなります。':'次に開いた日に、もう一度たしかめよう。')+'</p></section>',btn('地図を見る','nav:map')+btn('ホームへ','nav:home','secondary'),'lesson-result');
+}
+// Called when a map lesson ends: first the look at differences if anything was missed or new, then the summary.
+function mapFinish(s,results){
+ const missed=unique(results.filter(a=>a.rating<2).map(a=>a.cardId));
+ if(s.mapPhase==='say'){mapRun={unit:s.map,ids:s.mapIds,missed:[],before:s.mapBefore,recovered:s.mapRecovered||[]};page='mapDone';return}
+ const recovered=results.filter(a=>a.rating===2&&a.independent&&attempts(a.cardId).some(v=>!v.retry&&v.rating<2&&day(v.at)!==day(a.at))&&s.mapMissed.includes(a.cardId)).map(a=>a.cardId);
+ mapRun={unit:s.map,ids:s.queue.map(q=>q.id),missed,before:s.mapBefore,recovered};mapSay=false;
+ page=missed.length||s.mapKind==='first'?'mapCompare':'mapDone';
+}
+function mapAction(a){
+ const [,what,id]=a.split(':');
+ if(what==='field'){mapField=id;const y=window.scrollY;render();window.scrollTo(0,y);main.querySelector('[data-act="'+a+'"]')?.focus({preventScroll:true});return}
+ if(what==='unit'){if(unitInfo(id)){mapUnit=id;page='unit';render();window.scrollTo(0,0)}return}
+ if(what==='quit'){page='map';render();return}
+ if(!storageOK)return toast(loadError);
+ if(what==='go'){
+  const n=unitInfo(id)&&unitNext(id);if(!n?.ids.length)return;
+  if(n.kind==='again'){if(!leaveSession())return;state.mapUnit=id;save();mapRun={unit:id,ids:n.ids,missed:n.ids,before:unitStat(id),recovered:[]};mapSay=false;page='mapCompare';render();return}
+  if(!leaveSession())return;
+  const queue=n.ids.map(x=>({id:x,retry:false})),recallIds=n.ids.filter(x=>!lookup(x).questionType||lookup(x).questionType==='multipleChoice');
+  state.mapUnit=id;openSession({map:id,mapKind:n.kind,mapBefore:unitStat(id),mapMissed:n.ids.filter(x=>cardLevel(x)===-1),mixed:true,recallIds,mode:methodFor(queue[0],recallIds),queue});return;
+ }
+ if(what==='say'&&mapRun){mapSay=false;if(unitInfo(mapRun.unit).ask){page='mapSay';render();return}mapRetry();return}
+ if(what==='tell'&&mapRun){mapSay=true;render();return}
+ if(what==='retry'&&mapRun)return mapRetry();
+ if(what==='challenge'){
+  const c=challengeCard(id);if(!c)return;
+  if(state.blindSession){mapBack=null;return blindAction('blind:start')}
+  mapBack={unit:id,card:c.id};blindAction('blind:one:'+c.id+':transfer');
+ }
+}
+function mapRetry(){
+ const r=mapRun;if(!r.missed.length){page='mapDone';render();return}
+ if(state.session){page='study';render();return}
+ const last=x=>attempts(x).at(-1),recallIds=r.missed.filter(x=>lookup(x).questionType!=='shortAnswer'&&lookup(x).questionType!=='writing'),queue=r.missed.map(x=>({id:x,retry:true,of:last(x).retryOf||last(x).id}));
+ openSession({map:r.unit,mapPhase:'say',mapIds:r.ids,mapBefore:r.before,mapRecovered:r.recovered,mixed:true,recallIds,mode:methodFor(queue[0],recallIds),queue});
+}
+
 // Fixed lesson frame. Only lesson-body scrolls during normal use.
 function lessonFrame(head,body,actions,extra=''){
  return '<section class="quiz lesson-frame '+extra+'"><div class="lesson-head">'+head+'</div><div class="lesson-body" tabindex="0" aria-label="問題と解説">'+body+'</div><div class="lesson-actions" aria-label="回答・次の操作">'+actions+'</div></section>';
@@ -286,6 +474,7 @@ function lessonHeader(pause,pos,total,extra='',retry=false){
 }
 function blindPage(){
  const s=state.blindSession;
+ if(!s&&mapBack)return lessonFrame('<h2>応用に挑戦、完了</h2>','<p>'+(blindLast(mapBack.card,'transfer')?.rating===2?'自分で考えて、たどりつけた。':'むずかしい問題に挑めた。考え方は、次に生きる。')+'</p>',btn('地図にもどる','map:unit:'+mapBack.unit)+btn('ホームへ','nav:home','secondary'),'lesson-result');
  if(!s)return lessonFrame('<h2>理解診断完了</h2>','<p>次回は別の日に、答えを見ずに確かめよう。</p>'+blindPanel(),btn('ホームへ戻る','nav:home'),'lesson-result');
  const q=s.queue[s.pos],c=lookup(q.id),i=insightFor(c);
  if(!i)return lessonFrame('<h2>教材が見つかりません</h2>','<p>保存データは消去せず、元の教材を確認してください。</p>',btn('ホームへ戻る','blind:pause'));
@@ -315,7 +504,7 @@ function blindAction(a){
   if(!save()){state.blindSession=null;return render()}
   page='blind';render();return;
  }
- if(a==='blind:start'||a==='blind:paired'){
+ if(a==='blind:start'||a==='blind:paired'){mapBack=null;
   if(!state.blindSession){let queue=blindPlan(a==='blind:paired');if(!queue.length)return toast('今日は診断の予定がありません');state.blindSession={queue,pos:0,confidence:null,revealed:false,practice:false,at:null,...(a==='blind:paired'?{paired:true,knowledgeRating:null}:{})};if(!save())return render()}
   page='blind';render();return;
  }
@@ -692,7 +881,7 @@ function render(){diagramStep=0;clearInterval(timer);timer=null;
  if(page==='vault')html=vaultPage();
  if(page==='home'){html=heading('今日の学習','三教科から、重要な復習を先に。')+
  '<div class="hero"><div><small style="color:#c5ebed">TODAY’S SPRINT</small><h2>今日の目標 '+goal()+'問</h2><p>'+todayCount()+' / '+goal()+' 問学習済み</p>'+bar(Math.min(100,todayCount()/goal()*100))+'<div style="margin-top:18px">'+btn(state.session?'学習を再開':todayCount()>=goal()?'追加で学習':'今日の5問を開始',state.session?'resume':'start:daily')+(state.session?btn('今日の5問を開始','start:daily','secondary'):'')+'</div></div><div class="art"><img src="./icon-512.png" alt="六角形ロゴ"></div></div>'+
- '<div class="strip">'+metric('連続学習',streak()+' 日')+metric('復習予定',due().length+' 問')+metric('収録カード',cards.length+' 枚')+'</div>'+ (state.exam?'<div class="note examnote">'+icon('clock')+' 入試まで '+Math.max(0,Math.round((new Date(state.exam+'T00:00:00')-new Date(new Date().setHours(0,0,0,0)))/DAY))+' 日</div>':'')+'<div class="panel stack">'+btn(pinned().length?'指定カードで学習（'+Math.min(5,pinned().length)+'枚）':'学習するカードを選んでください','start:focus','primary',!pinned().length)+btn('カードを指定・変更','nav:pick','secondary')+'</div>'+blindPanel()+deepPanel()+vaultPanel()+tabs()+(pool().length?'':'<div class="panel stack library"><b>'+subjects[tab]+'の教材はこの画面に未登録です</b><p>Safariで追加済みでも、ホーム画面側で再度取り込めます。</p>'+btn('設定で教材を追加','nav:settings')+'</div>')+'<div class="heading"><h2>単元別学習</h2></div><div class="grid">'+groups[tab].map((c,i)=>tile(c,pool().filter(x=>x.category===c).length+' 問',tab!=='science'?'cards':['physics','chem','bio','earth'][i],'cat:'+c)).join('')+'</div><div class="heading"><h2>学習モード</h2></div><div class="grid">'+tile('フラッシュカード','自分の言葉で想起','cards','start:flash')+tile('タイムチャレンジ','3分目安・4択最大10問','clock','start:challenge')+'</div>';}
+ mapHomePanel()+'<div class="strip">'+metric('連続学習',streak()+' 日')+metric('復習予定',due().length+' 問')+metric('収録カード',cards.length+' 枚')+'</div>'+ (state.exam?'<div class="note examnote">'+icon('clock')+' 入試まで '+Math.max(0,Math.round((new Date(state.exam+'T00:00:00')-new Date(new Date().setHours(0,0,0,0)))/DAY))+' 日</div>':'')+'<div class="panel stack">'+btn(pinned().length?'指定カードで学習（'+Math.min(5,pinned().length)+'枚）':'学習するカードを選んでください','start:focus','primary',!pinned().length)+btn('カードを指定・変更','nav:pick','secondary')+'</div>'+blindPanel()+deepPanel()+vaultPanel()+tabs()+(pool().length?'':'<div class="panel stack library"><b>'+subjects[tab]+'の教材はこの画面に未登録です</b><p>Safariで追加済みでも、ホーム画面側で再度取り込めます。</p>'+btn('設定で教材を追加','nav:settings')+'</div>')+'<div class="heading"><h2>単元別学習</h2></div><div class="grid">'+groups[tab].map((c,i)=>tile(c,pool().filter(x=>x.category===c).length+' 問',tab!=='science'?'cards':['physics','chem','bio','earth'][i],'cat:'+c)).join('')+'</div><div class="heading"><h2>学習モード</h2></div><div class="grid">'+tile('フラッシュカード','自分の言葉で想起','cards','start:flash')+tile('タイムチャレンジ','3分目安・4択最大10問','clock','start:challenge')+'</div>';}
 function tabs(){return '<div class="rates" style="margin-top:16px">'+Object.keys(subjects).map(k=>btn(subjects[k]+' '+cards.filter(c=>subject(c)===k).length,'tab:'+k,k===tab?'primary':'secondary')).join('')+'</div>'}
  if(page==='pick'){const selectedPins=new Set(state.focus||[]),{xs,n}=listSlice(pool());html=heading('カード指定','三教科共通 ・ 既存の理科は答えを隠して出題')+tabs()+btn('指定で開始（'+pinned().length+'枚）','start:focus','primary',!pinned().length)+
  listControls(n)+'<div class="stack">'+(xs.map(c=>'<label class="panel"><input type="checkbox" data-pin="'+esc(c.id)+'" '+(selectedPins.has(c.id)?'checked':'')+'> '+esc(c.prompt)+'<small>'+esc(c.id)+' ・ '+esc(attempts(c.id).at(-1)?.status||(attempts(c.id).length?'不明':'未確認'))+'</small></label>').join('')||'<p>未収録です。設定から教材を追加してください。</p>')+'</div>';
@@ -703,6 +892,11 @@ function tabs(){return '<div class="rates" style="margin-top:16px">'+Object.keys
  (xs.length?btn('教材の方式で学習','start:catmixed')+btn('4択クイズ','start:catquiz','secondary',!xs.some(c=>c.options.length))+btn('フラッシュカード','start:catflash','secondary'):'')+btn('ホームへ戻る','nav:home','plain')+'</div>';
  }
  if(page==='review')html=heading('復習','忘れる前に、もう一度。')+'<div class="strip">'+metric('今日の復習',due().length)+metric('苦手カード',weak().length)+metric('学習済み',new Set(state.attempts.map(a=>a.cardId)).size)+'</div><div class="panel stack" style="margin-top:20px">'+'<small>期限が来た問題から。内蔵の理科は選択肢を隠して出します。</small>'+btn('思い出す復習（最大5問）','start:quick','primary',!due().some(c=>!attempts(c.id).at(-1)?.pending))+btn('今日の復習を開始','start:due','primary',!due().length)+btn('苦手問題だけ','start:weak','secondary',!weak().length)+btn('全カードを復習','start:allflash','secondary')+(!due().length?'<p class="muted">今日の復習予定はありません。新しいカードから始めよう。</p>':'')+'</div>';
+ if(page==='map')html=mapPage();
+ if(page==='unit')html=unitPage();
+ if(page==='mapCompare')html=comparePage();
+ if(page==='mapSay')html=sayPage();
+ if(page==='mapDone')html=mapDonePage();
  if(page==='blind')html=blindPage();
  if(page==='blindList')html=blindList();
  if(page==='study'){const s=state.session;if(!s){page='home';return render()}const q=s.queue[s.pos],c=lookup(q.id);if(!c){page='home';return render()}let a=s.committed,selected=s.selected;
@@ -733,12 +927,12 @@ function tabs(){return '<div class="rates" style="margin-top:16px">'+Object.keys
  }
  if(page==='result'&&result)html=lessonFrame('<h2>学習完了！</h2>','<p>今日の積み重ねが、合格への一歩。</p>'+'<div class="strip">'+metric('初回4択正答',result.quizN?result.quizGood+'/'+result.quizN:'—')+metric('初回回答数',result.first)+metric('再挑戦',result.retry)+'</div><div class="panel stack"><p>'+esc(result.timed?'時間終了。':'セッション終了。')+' 学習履歴を'+(storageOK?'端末に保存しました。':'メモリに保持しています。バックアップしてください。')+'</p>'+(result.shortened?'<p>12時間以内に出た問題を除いたので、いつもより少なめです。</p>':'')+'</div>',(result.missed.length?btn('間違えた・迷った問題をやり直す（'+result.missed.length+'問）','retry','secondary'):'')+btn('ホームへ戻る','nav:home')+btn('復習を見る','nav:review','secondary'),'lesson-result');
  if(page==='analysis'){let a=firstQuiz();html=heading('学習分析','4択の初回回答と再挑戦を区別。')+blindPanel(true)+deepPanel()+analytics()+'<div class="strip">'+metric('初回4択正答率',a.length?Math.round(100*a.filter(x=>x.correct).length/a.length)+'%':'—')+metric('総回答',state.attempts.length)+metric('連続学習',streak()+' 日')+'</div><div class="panel stack" style="margin-top:20px"><h2>分野別正答率</h2>'+CATS.map(c=>{let x=a.filter(q=>lookup(q.cardId)?.category===c),v=x.length?Math.round(100*x.filter(q=>q.correct).length/x.length):0;return '<div><div class="row"><b>'+c+'</b><small>'+(x.length?v+'%（'+x.length+'問）':'未回答')+'</small></div>'+bar(v)+'</div>'}).join('')+'</div><div class="panel" style="margin-top:18px"><h2>最近の学習記録</h2><div class="history">'+(state.attempts.length?state.attempts.slice(-15).reverse().map(a=>'<div class="entry"><small>'+esc(new Date(a.at).toLocaleString('ja-JP'))+' · '+(a.retry?'再挑戦':'初回')+'</small><p>'+esc(lookup(a.cardId)?.prompt||a.cardId)+'</p><b>'+esc(names[a.mode]+' ・ '+(a.status||'想起不明')+(selfMode(a.mode)?'':a.correct?'（正解）':'（不正解）'))+'</b></div>').join(''):'<p>まだ学習記録がありません。</p>')+'</div></div>';}
- if(page==='settings'){let ex=state.exam?new Date(state.exam+'T00:00:00'):null,days=ex?Math.round((ex-new Date(new Date().setHours(0,0,0,0)))/DAY):null;html='<div class="settings">'+heading('設定・データ管理','Web v4.1.4')+libraryPanel()+'<div class="panel stack"><h2>オフライン</h2><p>'+esc(cacheReady?'アプリのキャッシュ準備完了。追加教材は上の件数で確認できます。機内モードで再起動して確認してください。':'初回はオンラインで開き、準備完了を待ってください。')+'</p><p>通信：'+(navigator.onLine?'オンライン':'オフライン')+' ／ 保存：'+(storageOK?'端末内':'保存エラー')+'</p><p class="muted">iPad Safariの共有メニューから「ホーム画面に追加」。端末間・DE-FORCE自動同期は未接続です。</p>'+btn('起動演出を再生','launch','secondary')+'</div><div class="panel stack"><h2>学習目標</h2><label>1日の目標<select id="goal">'+[5,10,15,20].map(n=>'<option value="'+n+'" '+(goal()===n?'selected':'')+'>'+n+' 問</option>').join('')+'</select></label><p class="muted">目標は端末内に保存されます。</p></div><div class="panel"><h2>入試カウントダウン</h2><label>入試日<input type="date" id="exam" value="'+esc(state.exam)+'"></label><p>'+(days===null?'日付を設定してください':days>=0?'本番まで '+days+' 日':'設定した入試日は終了しました')+'</p></div><div class="panel stack"><h2>学習データ</h2>'+btn('JSONバックアップを書き出す','export')+btn('バックアップを復元','import','secondary')+'<p class="muted">確認済み教材のみ追加。端末内保存で、Drive同期はありません。公開リポジトリに学習記録・バックアップを入れないでください。</p>'+btn('学習記録をリセット','reset','danger')+'</div></div>';}
+ if(page==='settings'){let ex=state.exam?new Date(state.exam+'T00:00:00'):null,days=ex?Math.round((ex-new Date(new Date().setHours(0,0,0,0)))/DAY):null;html='<div class="settings">'+heading('設定・データ管理','Web v4.2.0')+libraryPanel()+'<div class="panel stack"><h2>オフライン</h2><p>'+esc(cacheReady?'アプリのキャッシュ準備完了。追加教材は上の件数で確認できます。機内モードで再起動して確認してください。':'初回はオンラインで開き、準備完了を待ってください。')+'</p><p>通信：'+(navigator.onLine?'オンライン':'オフライン')+' ／ 保存：'+(storageOK?'端末内':'保存エラー')+'</p><p class="muted">iPad Safariの共有メニューから「ホーム画面に追加」。端末間・DE-FORCE自動同期は未接続です。</p>'+btn('起動演出を再生','launch','secondary')+'</div><div class="panel stack"><h2>学習目標</h2><label>1日の目標<select id="goal">'+[5,10,15,20].map(n=>'<option value="'+n+'" '+(goal()===n?'selected':'')+'>'+n+' 問</option>').join('')+'</select></label><p class="muted">目標は端末内に保存されます。</p></div><div class="panel"><h2>入試カウントダウン</h2><label>入試日<input type="date" id="exam" value="'+esc(state.exam)+'"></label><p>'+(days===null?'日付を設定してください':days>=0?'本番まで '+days+' 日':'設定した入試日は終了しました')+'</p></div><div class="panel stack"><h2>学習データ</h2>'+btn('JSONバックアップを書き出す','export')+btn('バックアップを復元','import','secondary')+'<p class="muted">確認済み教材のみ追加。端末内保存で、Drive同期はありません。公開リポジトリに学習記録・バックアップを入れないでください。</p>'+btn('学習記録をリセット','reset','danger')+'</div></div>';}
  main.innerHTML=(['home','settings'].includes(page)?'<div id="updateNote" role="status"></div>':'')+(!storageOK?'<p role="alert">'+esc(loadError)+'</p>':'')+html;
  document.documentElement.classList.toggle('lesson-mode',!!main.querySelector('.lesson-frame'));
  syncLessonViewport();
  announceUpdate();
- if(['study','home','category','result','blind','locked'].includes(page))window.scrollTo(0,0);
+ if(['study','home','category','result','blind','locked','mapCompare','mapSay','mapDone'].includes(page))window.scrollTo(0,0);
  if(page==='study'&&state.session?.mode==='challenge'){const tick=()=>{let s=state.session;if(!s)return;let n=Math.max(0,Math.ceil((s.deadline-Date.now())/1000));if($('#clock'))$('#clock').textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,'0');if(n<=0)clearInterval(timer)};timer=setInterval(tick,300);tick();}
 }
 function methodFor(q,recallIds=[]){
@@ -755,14 +949,7 @@ function start(mode){
   if(!open.length){lockedUntil=unlockAt(xs);page='locked';render();return}
   xs=open;
  }
- if(state.session){if(!confirm('途中の学習を終了しますか？回答履歴は残ります'))return;const previous=state.session;
-  if(previous.revealed&&!previous.committed){
-   const id=previous.queue[previous.pos].id;
-   state.exposures=(state.exposures||[]).filter(x=>x.id!==id&&midnight(x.at)>=midnight(Date.now()));
-   state.exposures.push({id,at:previous.revealedAt||Date.now()});
-  }
-  settlePending(previous)
- }
+ if(!leaveSession())return;
  const ordered=['focus','deep'].includes(mode)?xs.slice():shuffle(xs);
  if(['daily','focus','due','weak','quick'].includes(mode)){
   const pins=new Set(state.focus||[]);
@@ -778,6 +965,16 @@ function start(mode){
  const again=c=>{const a=AUTO.includes(mode)||mode==='deep'?null:attempts(c.id).at(-1);return a&&a.rating<2&&day(a.at)===today()?{retry:true,of:a.id}:{retry:false}};
  const q=ordered.slice(0,limit).map(c=>({id:c.id,...again(c)})),m=mixed?methodFor(q[0],recallIds):mode.includes('flash')?'flash':mode==='challenge'?'challenge':'quiz';
  openSession({mixed,recallIds,mode:m,queue:q,...(q.length<Math.min(limit,total)?{shortened:true}:{})});
+}
+function leaveSession(){
+ const previous=state.session;if(!previous)return true;
+ if(!confirm('途中の学習を終了しますか？回答履歴は残ります'))return false;
+ if(previous.revealed&&!previous.committed){
+  const id=previous.queue[previous.pos].id;
+  state.exposures=(state.exposures||[]).filter(x=>x.id!==id&&midnight(x.at)>=midnight(Date.now()));
+  state.exposures.push({id,at:previous.revealedAt||Date.now()});
+ }
+ settlePending(previous);state.session=null;return true;
 }
 function openSession(s){
  state.session={...s,pos:0,started:Date.now(),deadline:s.mode==='challenge'?Date.now()+180000:0,selected:null,revealed:false,committed:null,order:shuffle(lookup(s.queue[0].id).options),results:[]};save();page='study';render();
@@ -798,7 +995,7 @@ function rate(n,advance=false){let s=state.session;if(!s||s.committed)return;let
 function finish(timed=false){let s=state.session;if(!s)return;
  // Preserve a selected answer even if confidence was not entered before time expired.
  if(s.selected!==null&&!s.committed){recordSelected();settlePending(s)}
- let a=s.results.filter(a=>!a.retry),quiz=a.filter(a=>isQuiz(a));const last=new Map(s.results.map(a=>[a.cardId,a]));result={timed,shortened:s.shortened,missed:[...last.values()].filter(a=>a.rating<2&&lookup(a.cardId)),first:a.length,retry:s.results.length-a.length,quizN:quiz.length,quizGood:quiz.filter(a=>a.correct).length};state.session=null;save();page='result';render()}
+ let a=s.results.filter(a=>!a.retry),quiz=a.filter(a=>isQuiz(a));const last=new Map(s.results.map(a=>[a.cardId,a]));result={timed,shortened:s.shortened,missed:[...last.values()].filter(a=>a.rating<2&&lookup(a.cardId)),first:a.length,retry:s.results.length-a.length,quizN:quiz.length,quizGood:quiz.filter(a=>a.correct).length};state.session=null;page='result';if(s.map)mapFinish(s,s.results);save();render()}
 function next(){let s=state.session;if(!s?.committed)return;if(s.pos+1>=s.queue.length){finish();return}s.pos++;s.draft='';s.revealedAt=null;
  if(s.mixed)s.mode=methodFor(s.queue[s.pos],s.recallIds);
  s.selected=null;s.revealed=false;s.committed=null;s.pendingId=null;s.started=Date.now();s.order=shuffle(lookup(s.queue[s.pos].id).options);if(!save()&&snapshot)state=JSON.parse(snapshot);render()}
@@ -807,6 +1004,7 @@ function hideLaunch(){window.sprintLaunch?.hide()}
 document.addEventListener('click',e=>{let b=e.target.closest('button[data-act]');if(!b||b.disabled)return;let a=b.dataset.act;
  if(a.startsWith('vault:')){vaultAction(a);return}
  if(a.startsWith('list:')){if(a==='list:search'){listQuery=$('#listSearch').value.trim();listOffset=0}else listOffset=Math.max(0,listOffset+(a==='list:next'?listLimit:-listLimit));render();return}
+ if(a.startsWith('map:')){mapAction(a);return}
  if(a.startsWith('blind:')){blindAction(a);return}
  if(a.startsWith('visual:')){stepVisual(a==='visual:next'?1:-1);return}
  if(a==='pastePack'){try{readData($('#packText').value,'pack')}catch(err){toast(err.message)}return}
@@ -885,7 +1083,7 @@ async function checkOffline(){try{const cache=await caches.open(CACHE),response=
   controller.postMessage('version',[channel.port2]);
   setTimeout(()=>resolve(null),2000);
  });
- cacheReady=Boolean(active===CACHE&&controller===navigator.serviceWorker.controller&&response&&files.every(Boolean)&&navigator.serviceWorker.controller&&(await response.clone().text()).includes('science-sprint-release-4.1.4'));}catch{cacheReady=false}
+ cacheReady=Boolean(active===CACHE&&controller===navigator.serviceWorker.controller&&response&&files.every(Boolean)&&navigator.serviceWorker.controller&&(await response.clone().text()).includes('science-sprint-release-4.2.0'));}catch{cacheReady=false}
  if(base.length&&!['study','blind','vault'].includes(page)){
   if(page==='settings'&&$('#pastePanel')?.open){announceUpdate();return}
   render();
