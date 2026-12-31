@@ -6,7 +6,7 @@
    The file is data only. Figures are lists of numbers and short text; nothing in the file is ever run as code or used as HTML.
    Kept in state.whyTests (files) and state.whyMarks (picked, seen). */
 window.TestWhy=(()=>{
-const FORMAT='sprint-testwhy',SUBJECT=['japanese','math','science'],ID=/^[A-Za-z0-9_-]{1,40}$/,COLOR=['ink','sub','blue','orange','red','green','purple'];
+const FORMAT='sprint-testwhy',SUBJECT=['japanese','math','science'],ID=/^[A-Za-z0-9_-]{1,40}$/,COLOR=['ink','sub','blue','orange','red','green','purple','yellow'];
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const html=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 // ---- checking a file. Every message says where it is wrong, never what is written there.
@@ -41,7 +41,7 @@ function check(file){
    at='テスト'+(i+1)+'の'+(j+1)+'問目';obj(q,'中身');str(q.no,12,'問題番号');if(nos.has(q.no))bad('同じ問題番号');nos.add(q.no);
    if(q.task!==undefined)str(q.task,520,'解き直しの問題文');choice(q,'予想');const n=list(q.steps,2,9,'場面').length;q.steps.forEach(s=>{obj(s,'場面');str(s.t,24,'場面の題');str(s.n,130,'場面の説明')});if(q.at!==undefined&&!(Number.isInteger(q.at)&&q.at>=0&&q.at<n))bad('理由の時の場面');
    figure(q.fig,n,'図');str(q.say,150,'言ってみる');str(q.why,300,'理由');str(q.tip,150,'注意',false);
-   obj(q.sum,'まとめ');str(q.sum.first,110,'最初に見る所');list(q.sum.eq,1,6,'式').forEach(s=>str(s,80,'式'));str(q.sum.ans,80,'答え');
+   obj(q.sum,'まとめ');str(q.sum.first,110,'最初に見る所');list(q.sum.eq,1,6,'式').forEach(s=>str(s,80,'式'));str(q.sum.ans,220,'答え');
    if(q.more!==undefined){const m=obj(q.more,'似た問い');str(m.story,330,'似た問いの文');list(m.parts,1,3,'似た問い').forEach(p=>choice(p,'似た問い'));if(m.fig!==undefined)figure(m.fig,1,'似た問いの図');str(m.look,150,'似た問いのヒント');str(m.why,300,'似た問いの理由')}
   });
  });
@@ -126,7 +126,7 @@ function pickPage(){
 }
 function go(kind){const t=opened();if(!t)return;const q=(kind==='redo'?of(t,'due'):kind==='go'?left(t):picked(t).filter(q=>logOf(t,q.no).length)).map(q=>q.no);if(!q.length)return;run={t,q,i:0,redo:kind==='redo',step:kind==='redo'?'ask':'why',res:[]};page='whyRun';render()}
 const cur=()=>run.t.questions.find(q=>q.no===run.q[run.i]);
-const sumPanel=()=>{const s=cur().sum;return '<section class="panel tw-sum"><small>最初に見る所</small><p><b>'+html(s.first)+'</b></p><small>考える順</small><ol>'+s.eq.map(x=>'<li>'+html(x)+'</li>').join('')+'</ol><small>答え</small><p class="tw-ans"><b>'+html(s.ans)+'</b></p></section>'};
+const sumPanel=()=>{const s=cur().sum;return '<section class="panel tw-sum"><small>最初に見る所</small><p><b>'+html(s.first)+'</b></p><small>考える順</small><ol>'+s.eq.map(x=>'<li>'+html(x)+'</li>').join('')+'</ol><small>答え</small><p class="tw-ans'+([...s.ans].length>70?' tw-long tw-xl':[...s.ans].length>26?' tw-long':'')+'"><b>'+html(s.ans)+'</b></p></section>'};
 function runPage(){
  const head='<div class="lesson-top">'+btn('✕','tw:close','plain x')+'<span class="lesson-count grow">'+(run.step==='end'?html(run.t.title):html(cur().no)+'　'+({ask:'解き直し',check:'答え合わせ',why:'なぜ？',sum:'まとめ',more:'似た問い'})[run.step])+'</span>'+(run.step==='end'?'':'<span class="lesson-count">'+(run.i+1)+' / '+run.q.length+'</span>')+'</div>';
  if(run.step==='ask')return lessonFrame(head,'<section class="panel tw-sum"><small>1人で、もう一度</small><p class="tw-task'+((cur().task||'').length>170?' tw-long':'')+'">'+html(cur().task||'問題用紙の '+cur().no+' を、もう一度解こう。')+'</p></section>',btn('紙で解いた。答えを見る','tw:check'));
