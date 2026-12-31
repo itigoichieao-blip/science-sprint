@@ -1,18 +1,22 @@
 'use strict';
-const CACHE = 'science-sprint-v4.3.0';
-const CORE = ["./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./launch.jpg", "./assets/chest-0.webp", "./assets/chest-1.webp", "./assets/chest-2.webp", "./assets/chest-3.webp"];
+const CACHE = 'science-sprint-v5.0.0';
+const CORE = ["./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./logo.webp", "./fx.js", "./why-kit.js", "./why-kit.css", "./vendor/pixi.min.js", "./assets/chest-0.webp", "./assets/chest-1.webp", "./assets/chest-2.webp", "./assets/chest-3.webp"];
 const indexURL = () => new URL('./index.html', self.registration.scope).href;
 const expected = {
-  "index.html": "d86d2f1c1e27f5af24740eb73873ac5ee238e3d531b7f8411543aa5a5990fed5",
+  "index.html": "7f7c0f212133e8a76f42793ca073cda2a190e8df2ce75a06833812a3f994a2cb",
   "manifest.webmanifest": "75ccff3393f6141096820e61a5fed796fb78ed479f05bad515d7b1528658774a",
   "icon-192.png": "e8e54585df4c7ce2e82e93412f248f5a994b48cba806459f32b545087e5d7255",
   "icon-512.png": "91491042639cbec18d21e9084c7687df6644f2e34db38bb664ed02d1da6d5b2a",
   "apple-touch-icon.png": "14ce848193f535d8cdfce82dc6454a832dade9b5e380b4dc5e75086007f40af0",
-  "launch.jpg": "94ebcb564459b9e581400ec5c5d691a914f6f05907ac67495bdaa4ba452cd89a",
-  "assets/chest-0.webp": "6d374a9504d4afef7b680167013e98303c475921ed375a99c600df1b877d63cf",
-  "assets/chest-1.webp": "a15a438e8495abf0b69ff1694dd2ff7cca44b6c667f77c63b3c86cd4dd24ac72",
-  "assets/chest-2.webp": "d67ec960038979b22980501e0a8456402793e274449a20c17cb36ad8f948a60c",
-  "assets/chest-3.webp": "bc8af3a8dab147015ae7b769dbbcc61bdcf4f89cd0bf359b47a7d74cf2f879fa"
+  "logo.webp": "984f84a38727c09414605de036772b8e6035b93e5f66cefabc7ddfd826759370",
+  "fx.js": "d0d68747d4c11b5645cc0305af3d2a9f48fae9249269ef78bd82ff90ec353f22",
+  "why-kit.js": "85ea4be867ca465026a600b9e094fb852af50c60fde3bb74591ffd4538edb6b4",
+  "why-kit.css": "20eb441ef9addaee86af6a68872fc0c5221fc4dadcf6548bc7e5328d752f10d1",
+  "vendor/pixi.min.js": "f049bd1ae2a586a7eb5c66ade02636149e02215f8c524d7863cdbbc5a17efbe1",
+  "assets/chest-0.webp": "552f29fa9f63acda8f2bf11ca7cabea266ed8ce6445fafc94ef70814ba7852c5",
+  "assets/chest-1.webp": "5073bf72df0929a2ccba2a9a602256ce90ac472884f5468820534e3d75aa6b47",
+  "assets/chest-2.webp": "888ca5c078a45ead88e097dfd217c037d5da95669c55327e3bd199265cad28c0",
+  "assets/chest-3.webp": "2923a284198241c9b44dff5e64b51332818eb026be579b93e0d7518b3aba11e7"
 };
 self.addEventListener('message',event=>{
  if(event.data==='version')event.ports[0]?.postMessage(CACHE);
@@ -29,9 +33,15 @@ self.addEventListener('install', event => event.waitUntil((async () => {
   return [url,response];
  }));
  await Promise.all(assets.map(([url,response])=>cache.put(url,response)));
+  // Everything is stored and checked, so the new version can take over at once. The page decides when to change to it.
+ await self.skipWaiting();
 })()));
-// Wait for old tabs to close. Retain the previous cache for recovery.
-self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+// Keep the version before this one for recovery; drop older ones. Learning records are not in these caches.
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ const keep=[CACHE,'science-sprint-v4.3.0'];
+ for(const k of await caches.keys())if(k.startsWith('science-sprint-')&&!keep.includes(k))await caches.delete(k);
+ await self.clients.claim();
+})()));
 self.addEventListener('fetch', event => {
   const request=event.request, url=new URL(request.url);
   if(request.method!=='GET'||!url.href.startsWith(self.registration.scope)) return;

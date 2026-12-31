@@ -8,6 +8,7 @@ import shutil
 import http.server as http
 import os
 from playwright.sync_api import sync_playwright
+from common import deploy,press
 
 if len(sys.argv)==3:
     new,old=map(lambda f:json.loads(Path(f).read_text()),sys.argv[1:3])
@@ -28,9 +29,7 @@ assert new['cards'][:len(old['cards'])]==old['cards']
 assert len(new['cards'])-len(old['cards'])==15
 tmp=tempfile.TemporaryDirectory()
 root=Path(tmp.name)
-for f in ['index.html','sw.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','launch.jpg']:
-    shutil.copyfile(f,root/f)
-shutil.copytree('assets',root/'assets',dirs_exist_ok=True)
+deploy('.',root)
 class Handler(http.SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs):super().__init__(*args,directory=root,**kwargs)
     def log_message(self,*args):pass
@@ -45,13 +44,7 @@ with sync_playwright() as p:
         global t
         t=ctx.new_page();t.on('pageerror',lambda e:errors.append(str(e)));t.on('dialog',lambda d:d.accept())
         t.goto(url);t.wait_for_function('cacheReady');t.evaluate('hideLaunch()')
-    def click(a):
-        loc=t.locator('[data-act="'+a+'"]:visible')
-        if a.startswith('nav:') and not loc.count():
-            exit=t.locator('[data-act="pause"]:visible,[data-act="blind:pause"]:visible,[data-act="nav:home"]:visible')
-            assert exit.count(), 'No visible exit from lesson'
-            exit.first.click()
-        loc.first.click()
+    click=lambda a:press(t,a)
     def upload(pack):
         click('nav:settings')
         with t.expect_file_chooser() as c:click('pack')
@@ -80,7 +73,7 @@ with sync_playwright() as p:
         click('start:focus')
         assert t.locator('#deepVisual').count()==0
         click('flip');assert t.locator('#deepVisual').count()==1
-        t.locator('#deepVisual summary').click()
+        click('why:open');t.locator('#deepVisual summary').click()
         steps=4 if card['visual']=='moon' else 3 if card['visual']=='train' else 2
         for i in range(1,steps):
             click('visual:next')
@@ -90,12 +83,12 @@ with sync_playwright() as p:
         assert t.locator('#visualStep').inner_text()==f'{steps-1} / {steps}'
         if card['visual']=='train' and card['learningRole']=='why' and os.getenv('SHOT'):(t.wait_for_timeout(650),t.screenshot(path=os.getenv('SHOT')))
         assert t.evaluate('document.documentElement.scrollWidth<=innerWidth')
-        click('rate:2')
+        click('why:shut');click('rate:2')
     assert t.evaluate('deepCards().every(c=>attempts(c.id).length===1)')
     assert t.evaluate('deepCards().filter(c=>attempts(c.id).at(-1).independent).length')<=5
     t.close();openapp()
     assert t.evaluate('(n)=>cards.length===n&&deepCards().every(c=>attempts(c.id).length===1)',arg=60+len(new['cards']))
-    click('nav:analysis'); assert t.get_by_text('知識・理解・応用の記録').count()==1
+    click('nav:review'); assert t.get_by_text('知識・理解・応用の記録').count()==1
     t.locator('.deep details summary').click();assert t.locator('.concept').count()==5
     # v4.1.4: automatic lessons wait 12 hours from display, so midnight alone is not enough.
     assert t.evaluate('deepPlan().length')==0

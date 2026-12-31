@@ -4,6 +4,7 @@ from pathlib import Path
 import http.server as http
 from copy import deepcopy
 from playwright.sync_api import sync_playwright
+from common import deploy,press
 if len(sys.argv)==3:
     old,new=map(lambda f:json.loads(Path(f).read_text()),sys.argv[1:])
 else:
@@ -13,8 +14,7 @@ else:
 assert new['cards']==old['cards']
 assert len(new['insights'])==len(new['cards'])
 tmp=tempfile.TemporaryDirectory(); root=Path(tmp.name)
-for f in ['index.html','sw.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','launch.jpg']: shutil.copyfile(f,root/f)
-shutil.copytree('assets',root/'assets',dirs_exist_ok=True)
+deploy('.',root)
 class Handler(http.SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs):super().__init__(*args,directory=root,**kwargs)
     def log_message(self,*args):pass
@@ -26,13 +26,7 @@ with sync_playwright() as p:
         global t
         t=ctx.new_page();t.on('pageerror',lambda e:errors.append(str(e)));t.on('dialog',lambda d:d.accept())
         t.goto(url);t.wait_for_function('cacheReady');t.evaluate('hideLaunch()')
-    def click(a):
-        loc=t.locator('[data-act="'+a+'"]:visible')
-        if a.startswith('nav:') and not loc.count():
-            exit=t.locator('[data-act="pause"]:visible,[data-act="blind:pause"]:visible,[data-act="nav:home"]:visible')
-            assert exit.count(), 'No visible exit from lesson'
-            exit.first.click()
-        loc.first.click()
+    click=lambda a:press(t,a)
     def upload(pack):
         click('nav:settings')
         with t.expect_file_chooser() as c: click('pack')
@@ -70,7 +64,7 @@ with sync_playwright() as p:
     for _ in range(4): click('blind:conf:1');click('blind:reveal');click('blind:rate:2')
     assert t.evaluate('state.blindAttempts.length===5&&!state.blindSession')
     assert t.evaluate('state.attempts')==before['attempts']
-    click('nav:analysis');click('nav:blindList');assert t.locator('main h1').inner_text()=='理解度一覧', (t.evaluate('page'),t.locator('main h1').all_inner_texts())
+    click('nav:analysis');click('nav:blindList');assert t.locator('main h1').inner_text()=='理解度の一覧', (t.evaluate('page'),t.locator('main h1').all_inner_texts())
     assert t.evaluate('document.documentElement.scrollWidth<=innerWidth')
     t.locator('main [data-act^="blind:one:"]').first.click();assert t.evaluate('state.blindSession.queue.length===1');click('blind:conf:1');click('blind:reveal');click('blind:rate:2')
     assert t.evaluate('state.blindAttempts.length===6')

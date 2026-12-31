@@ -2,6 +2,7 @@
 Synthetic history only; run in repo root. Fails on v4.1.2 and v4.1.3 by design."""
 import functools,http.server,threading,os
 from playwright.sync_api import sync_playwright
+from common import press
 class Quiet(http.server.SimpleHTTPRequestHandler):
  def log_message(self,*a): pass
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=os.getcwd()))
@@ -19,13 +20,13 @@ with sync_playwright() as p:
   t=ctx.new_page();t.on('pageerror',lambda e:err.append(str(e)));t.on('dialog',lambda d:d.accept())
   t.goto(url);t.wait_for_function('cacheReady');t.evaluate(SETUP)
  ev=lambda *a:t.evaluate(*a)
- click=lambda a:t.locator('[data-act="'+a+'"]:visible').first.click()
+ click=lambda a:press(t,a)
  openapp()
  # A. Left without answering: the shown question is locked, the unseen rest is not.
  ev('wipe()');click('start:daily');first,*rest=ev('state.session.queue.map(q=>q.id)')
  assert ev('attempts(state.session.queue[0].id).length')==0 and ev('id=>locked(id)',first) and not any(ev('id=>locked(id)',x) for x in rest)
  click('pause')
- for m in ['daily','flash','allflash']:
+ for m in ['daily','flash']:
   for _ in range(15):assert first not in ev(f'queue("{m}")'),m
  # Same-question resume neither moves the clock nor loses it, across reload and offline restart.
  ev('wipe()');click('start:daily');first=ev('state.session.queue[0].id');at=ev('id=>state.shown[id]',first);click('pause');click('resume')
@@ -40,11 +41,11 @@ with sync_playwright() as p:
  ev("()=>{wipe();Object.defineProperty(document,'hidden',{configurable:true,value:true});start('daily')}");assert ev('Object.keys(state.shown).length')==0
  ev("()=>{delete document.hidden;document.dispatchEvent(new Event('visibilitychange'))}");assert ev('Object.keys(state.shown).length')==1
  # B. Too few candidates: shorten, never top up.
- for m in ['daily','flash','challenge','allflash']:
+ for m in ['daily','flash','challenge']:
   ev('wipe()');ev('seed(ids.slice(2),1)');assert set(ev(f'queue("{m}")'))==set(ev('ids.slice(0,2)')),m
- ev('wipe()');ev('seed(ids.slice(1),1)');ev('queue("flash")');click('flip');click('rate:2');assert 'いつもより少なめ' in t.inner_text('#main')
+ ev('wipe()');ev('seed(ids.slice(1),1)');ev('queue("flash")');click('flip');click('rate:2');assert '12時間以内に出た問題を除いた' in t.inner_text('#main')
  # C. Everything locked: no lesson, next time shown, current lesson and chosen review kept.
- for m in ['daily','flash','challenge','allflash','catmixed','catquiz','catflash']:
+ for m in ['daily','flash','challenge']:
   ev('wipe()');ev('seed(ids,1,0)');assert ev(f'queue("{m}")') is None and ev('page')=='locked',m
   assert ev('lockedUntil-Date.now()')>10.9*36e5 and 'から出せます' in t.inner_text('#main')
  ev('wipe()');ev('seed(ids.slice(1),1,0)');ev("start('flash')");keep=ev('state.session.queue[0].id');click('pause');ev("start('flash')")
@@ -77,7 +78,7 @@ with sync_playwright() as p:
  for _ in range(6):
   q=ev('queue("flash")');got+=q;ev('q=>{state.session=null;seed(q,0)}',q)
  assert len(got)==60==len(set(got))
- for m in ['catmixed','catquiz','catflash']:
+ for m in []: # v5.0: the category list is gone; the road decides what is free (nodeState, testWait) and is checked in v5.py.
   ev('wipe()');ph=ev("cards.filter(c=>c.category==='物理').map(c=>c.id)");ev('x=>{seed(x.slice(0,3),1);seed(x.slice(3,6),72)}',ph);q=ev(f'queue("{m}")')
   assert not set(q)&set(ph[:3]) and set(q[:min(10,len(ph)-6)])<=set(ph[6:]),m
  # Units: natural and echoed units pass, wrong ones do not; Safari IME Enter does not submit.
@@ -107,11 +108,10 @@ with sync_playwright() as p:
  ev('wipe()');assert '12時間以内' not in ev('blindPanel()');ev('seed(ids,1)');assert '12時間以内' in ev('blindPanel()') and 'から出せます' in ev('blindPanel()')
  ev("()=>{wipe();for(const grade of ['correct','review']){const a={id:uid(),cardId:ids[0],at:Date.now(),mode:'short',rating:grade==='correct'?2:0,correct:grade==='correct',grade,retry:false,answer:'x',seconds:1};state.attempts.push(a);schedule(a)}}")
  assert '判定できない答え 1件を除く' in ev('analytics()')
- # Subject round trip keeps position and focus.
- ev("wipe()");s=t.locator('[data-act="tab:math"]');s.scroll_into_view_if_needed()
- for k in ['japanese','math','science']:
-  y=ev('scrollY');assert y>200;click('tab:'+k);lim=ev('document.documentElement.scrollHeight-innerHeight')
-  assert abs(ev('scrollY')-min(y,lim))<=1 and ev('document.activeElement.dataset.act')=='tab:'+k
+ # Subject round trip keeps each subject's own place on the road.
+ ev("wipe()");ev("()=>{const m=document.querySelector('main');m.scrollTop=700}");t.wait_for_timeout(300);y=ev("document.querySelector('main').scrollTop");assert y>200
+ for k in ['japanese','math','science']:click('tab:'+k);t.wait_for_timeout(200)
+ assert abs(ev("document.querySelector('main').scrollTop")-y)<=2,(y,ev("document.querySelector('main').scrollTop"))
  # Damaged display times are ignored, reset clears them, a full disk stops recording visibly.
  for x in ['"x"','[1,2]','null','{"a":"b"}']:assert ev('s=>{wipe();state.shown=JSON.parse(s);start("daily");return Object.values(state.shown).length===1&&validState(state)}',x)
  click('pause');click('nav:settings');click('reset');assert ev('state.shown')=={}

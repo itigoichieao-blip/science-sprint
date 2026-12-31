@@ -4,6 +4,7 @@ import threading, os, json, subprocess, tempfile, shutil
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import jsonschema
+from common import deploy,files,press
 
 BASE='9f2cbe150afcebeeda7ca5555375699720184454'
 def original(f):
@@ -27,7 +28,7 @@ class Handler(h.SimpleHTTPRequestHandler):
     def log_message(self,*args):
         pass
     def do_GET(self):
-        if self.path=='/launch.jpg' and broken=='cut':
+        if self.path=='/logo.webp' and broken=='cut':
             self.connection.close()
             return
         super().do_GET()
@@ -53,13 +54,7 @@ def openapp():
     ev('hideLaunch()')
     assert ev('base')==json.loads(Path('cards.json').read_text())
 def click(a):
-
-    loc=t.locator('[data-act="'+a+'"]:visible')
-    if a.startswith('nav:') and not loc.count():
-        exit=t.locator('[data-act="pause"]:visible,[data-act="blind:pause"]:visible,[data-act="nav:home"]:visible')
-        assert exit.count(), 'No visible exit from lesson'
-        exit.first.click()
-    loc.first.click()
+    press(t,a)
 def put(obj,action='pack'):
     ev("document.querySelector('#toast').classList.remove('show')")
     click('nav:settings')
@@ -81,12 +76,11 @@ old=ev('state')
 assert len(old['attempts'])==1
 oldraw=ev('localStorage.getItem(KEY)')
 print('Baseline OK')
-for f in assets[:2]:
-    shutil.copy(f,root/f)
-(root/'launch.jpg').unlink()
+deploy('.',root)
+(root/'logo.webp').unlink()
 for broken in ['missing','cut','corrupt']:
     if broken=='corrupt':
-        (root/'launch.jpg').write_bytes(b'invalid')
+        (root/'logo.webp').write_bytes(b'invalid')
     ev("""async()=>{const r=await navigator.serviceWorker.ready; await r.update();
      const w=r.installing;if(w&&w.state!=='redundant')await new Promise(done=>w.onstatechange=()=>{if(w.state==='redundant')done()})}""")
     assert ev('!(swRegistration.waiting||swRegistration.installing)')
@@ -96,11 +90,12 @@ for broken in ['missing','cut','corrupt']:
     ctx.set_offline(False)
     print('Old version retained',broken)
 broken=None
-shutil.copy('launch.jpg',root/'launch.jpg')
+shutil.copy('logo.webp',root/'logo.webp')
 ev("swRegistration.update().then(()=>true)")
-t.wait_for_function('!!swRegistration.waiting')
+t.wait_for_function("!swRegistration.installing&&!swRegistration.waiting&&swRegistration.active?.state==='activated'")
 reopen()
-assert ev('RELEASE')=='4.3.0'
+if ev('RELEASE')!='5.0.0':reopen()
+assert ev('RELEASE')=='5.0.0'
 assert ev('state')==dict(old,version=3)
 assert ev('localStorage.getItem(OLD)')==oldraw
 ctx.set_offline(True)
@@ -164,7 +159,7 @@ click('retry')
 click('flip')
 click('rate:2')
 assert ev('state.attempts.at(-1).stage')==0
-t.locator('main [data-act="nav:home"]').click()
+click('road:back')
 click('nav:analysis')
 click('nav:settings')
 with t.expect_download() as dl:
@@ -179,19 +174,12 @@ print('All modes, double click, resume, offline backup and restore OK')
 # v4.1.4: one-card fixtures were just shown; move that history 13 hours back so automatic lessons may use them.
 ev("()=>{state.shown={};state.attempts.forEach(a=>a.at-=13*3600000);save()}")
 click('nav:home')
-for k,cat in [('science','化学'),('japanese','漢字の書き'),('math','単位換算')]:
+for k in ['science','japanese','math']: # v5.0: categories became the road; each subject keeps to its own units.
     click('tab:'+k)
-    click('cat:'+cat)
-    click('start:catmixed')
-    assert ev("state.session.queue.every(q=>subject(lookup(q.id))===tab)")
-    if k=='math':
-        t.fill('#short','異')
-        click('submit')
-        assert not ev('state.attempts.at(-1).correct')
-    click('pause')
+    assert ev("k=>roadUnits(k).length>0&&roadUnits(k).every(u=>u.sub===k&&u.cards.every(c=>subject(c)===k))",k)
 for w,hgt in [(390,844),(844,390),(768,1024),(1024,768)]:
     t.set_viewport_size(dict(width=w,height=hgt))
-    for section in ['review','analysis','settings','home']:
+    for section in ['review','analysis','profile','settings','home']:
         click('nav:'+section)
         assert ev('document.documentElement.scrollWidth<=innerWidth'),(w,section)
 print('Subject isolation and responsive views OK')
@@ -204,8 +192,6 @@ assert ev("""()=>{
  state.attempts.splice(-5);return result
 }""")==[[1,True],[1,True],[2,True],[3,True],[3,True]]
 click('nav:settings')
-click('launch')
-t.click('#skip')
 t.select_option('#goal','5')
 t.fill('#exam','2031-05-01')
 assert ev('goal()===5&&state.exam==="2031-05-01"')
@@ -237,24 +223,8 @@ for mode in ['flash','challenge']:
     click('start:'+mode)
     assert ev('state.session.mode')==mode
     click('pause')
-for cat in ['化学','物理','生物','地学']:
-    for mode in ['catflash','catquiz']:
-        click('cat:'+cat)
-        click('start:'+mode)
-        assert ev("state.session.queue.every(q=>lookup(q.id).category===category)")
-        click('pause')
-for option in range(4):
-    click('cat:物理')
-    click('start:catquiz')
-    click('answer:'+str(option))
-    assert ev('state.session.selected===state.session.order['+str(option)+']')
-    click('rate:'+str(option%3))
-    click('pause')
-click('tab:japanese')
-click('cat:ことわざ')
-assert '未収録' in t.inner_text('#main')
 click('nav:home')
-for mode in ['due','weak','allflash']:
+for mode in ['due','weak']:
     click('nav:review')
     click('start:'+mode)
     click('pause')
@@ -286,19 +256,17 @@ assert ev('RELEASE')=='2.0.0'
 assert ev('state')==old
 assert ev("localStorage.getItem('science-sprint-web-v3')")==saved
 ctx.close()
-for f in assets[:2]:
-    shutil.copy(f,root/f)
+deploy('.',root)
 ctx=browser.new_context(viewport=dict(width=390,height=844),has_touch=True,reduced_motion='reduce')
 ctx.set_default_timeout(6000)
 openapp()
 ctx.set_offline(True)
 reopen()
 click('nav:review')
-assert '復習予定はありません' in t.inner_text('#main')
+assert t.locator('[data-act="start:due"]').is_disabled() and t.locator('[data-act="start:weak"]').is_disabled()
 click('nav:home')
 click('tab:math')
-click('cat:公式')
-assert '未収録' in t.inner_text('#main')
+assert ev("roadUnits('math').length>0||/まだ|ありません/.test(document.querySelector('#main').innerText)"),t.inner_text('#main')
 click('nav:home')
 click('tab:science')
 click('start:flash')
@@ -325,7 +293,7 @@ t.fill('#short','土')
 click('submit')
 assert ev("state.attempts.at(-1).correct && !state.attempts.at(-1).independent")
 click('next')
-t.locator('main [data-act="nav:review"]').click()
+click('road:back');click('nav:review')
 assert ev("page==='review'")
 click('nav:home')
 # Check force-free failed imports, due date clipping, and broken backup rejection.
