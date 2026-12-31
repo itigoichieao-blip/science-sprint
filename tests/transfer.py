@@ -8,6 +8,7 @@ import sys
 import tempfile
 import threading
 from playwright.sync_api import sync_playwright
+from common import deploy as copy_build,press
 
 pack = json.loads(Path(sys.argv[1] if len(sys.argv)>1 else 'sample.json').read_text())
 if len(sys.argv)==1:
@@ -17,9 +18,7 @@ tmp = tempfile.TemporaryDirectory()
 root = Path(tmp.name)
 
 def deploy(folder):
-    for f in ['index.html','sw.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','launch.jpg']:
-        shutil.copyfile(Path(folder)/f, root/f)
-    if (Path(folder)/'assets').exists():shutil.copytree(Path(folder)/'assets',root/'assets',dirs_exist_ok=True)
+    copy_build(folder,root)
 
 class Handler(http.SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs):
@@ -47,13 +46,7 @@ def open_page(ctx):
     return t
 
 def click(action):
-
-    loc=t.locator('[data-act="'+action+'"]:visible')
-    if action.startswith('nav:') and not loc.count():
-        exit=t.locator('[data-act="pause"]:visible,[data-act="blind:pause"]:visible,[data-act="nav:home"]:visible')
-        assert exit.count(), 'No visible exit from lesson'
-        exit.first.click()
-    loc.first.click()
+    press(t,action)
 
 def import_file():
     with t.expect_file_chooser() as chooser:
@@ -71,12 +64,17 @@ def check_count():
     assert t.evaluate('state.custom.map(c=>c.id)')==[c['cardId'] for c in pack['cards']]
     assert t.evaluate('document.documentElement.scrollWidth<=innerWidth')
 
-def change_build(folder):
+def change_build(folder,release):
     deploy(folder)
     t.evaluate('async()=>{await swRegistration.update()}')
-    t.wait_for_function('!!swRegistration.waiting')
-    t.close()
-    return open_page(old)
+    # v5.0 takes over as soon as it is stored; older versions wait until every page is closed.
+    t.wait_for_function("!swRegistration.installing&&(swRegistration.waiting||performance.now()>3000)")
+    t.close();n=open_page(old)
+    for _ in range(4):
+        if n.evaluate('RELEASE')==release:break
+        n.close();threading.Event().wait(.7);n=open_page(old)
+    assert n.evaluate('RELEASE')==release,(n.evaluate('RELEASE'),release)
+    return n
 
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.getenv('CHROME'))
@@ -90,14 +88,13 @@ with sync_playwright() as p:
         click('nav:settings')
         import_file()
         before=t.evaluate('state')
-        t=change_build('.')
-        assert t.evaluate('RELEASE')=='4.3.0'
+        t=change_build('.','5.0.0')
         assert t.evaluate('state')==before
         assert len(json.loads(t.evaluate('portablePack(state.packs[0])'))['cards'])==len(pack['cards'])
         click('nav:settings')
         import_file()
         assert t.evaluate('state.attempts')==before['attempts']
-        t=change_build(sys.argv[2])
+        t=change_build(sys.argv[2],'4.3.0')
         check_count()
         assert t.evaluate('state.attempts')==before['attempts']
         old.close()

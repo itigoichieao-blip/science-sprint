@@ -2,6 +2,7 @@
 import functools, http.server, threading, os, json, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from common import press
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(http.server.SimpleHTTPRequestHandler,directory=os.getcwd()))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 url=f'http://127.0.0.1:{server.server_port}/'
@@ -12,13 +13,12 @@ with sync_playwright() as p:
  def openapp():
   global t,ev
   t=ctx.new_page();t.on('pageerror',lambda e:errors.append(str(e)));t.on('dialog',lambda d:d.accept());t.goto(url);t.wait_for_function('cacheReady');t.evaluate('hideLaunch()');ev=t.evaluate
- def click(a): t.locator('[data-act="'+a+'"]').first.click()
+ def click(a): press(t,a)
  def reload():
   t.close();openapp()
  openapp()
  print('Launch & 10 cached assets',ev('RELEASE'))
- click('nav:profile');assert t.get_by_role('heading',name='学習プロフィール').is_visible()
- assert t.locator('nav [data-act="nav:profile"]').count()==0
+ click('nav:profile');assert t.locator('nav [data-act]').evaluate_all('n=>n.map(b=>b.dataset.act)')==['nav:home','nav:review','nav:analysis','nav:profile']
  click('nav:home')
  if os.getenv('SHOT'):t.screenshot(path=os.getenv('SHOT')+'-home.png')
  assert ev('''()=>{const q=(prompt,answer,a)=>gradeShort({prompt,answer,subject:'math'},a).kind;return [
@@ -42,7 +42,7 @@ with sync_playwright() as p:
  assert ev('vaultItems()[0].rank')==1
  snap=ev('state');reload();assert ev('state')==snap
  click('nav:home');id=ev('vaultItems()[0].id');click('vault:open:'+id)
- ev('Math.random=()=>0.1');click('vault:tap');click('vault:tap')
+ ev('Math.random=()=>0.1');click('vault:tap');t.wait_for_function('!chestBusy');click('vault:tap');t.wait_for_function('!chestBusy')
  assert ev('vaultItems()[0].rank===3&&vaultItems()[0].rolls.length===3&&gems()===110')
  assert t.locator('.vault-touch').is_disabled()
  if os.getenv('SHOT'):t.screenshot(path=os.getenv('SHOT')+'-vault.png')
