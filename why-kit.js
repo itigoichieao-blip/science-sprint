@@ -1348,8 +1348,8 @@ function box(el,paint,act,drag){
  let size='';const watch=new ResizeObserver(()=>{const n=root.clientWidth+'x'+root.clientHeight;if(size&&n!==size)api.resized?.();size=n});watch.observe(root);
  const api={root,show,off(){watch.disconnect();root.removeEventListener('click',click);root.removeEventListener('input',input);root.remove()}};return api;
 }
-function why(el,{id,onStage=()=>{},onDone=()=>{}}={}){
- const w=WHY[id];if(!w)throw Error('WhyKit: '+id);
+function why(el,{id,spec,onStage=()=>{},onDone=()=>{}}={}){
+ const w=spec||WHY[id];if(!w)throw Error('WhyKit: '+id);
  const s={pick:null,v:0,seen:new Set([0]),stage:'guess',split:false,tip:false};let frame=0;
  const at=()=>Math.round(s.v),last=w.steps.length-1,ready=()=>(w.see||[]).every(i=>s.seen.has(i)),
   note=()=>typeof w.note==='function'?w.note(at()):w.note[at()],art=()=>(whyNow.stage=s.stage,w.html)?w.html(at()):w.draw(w.cont?s.v:at(),s.stage==='done'),
@@ -1390,9 +1390,9 @@ function why(el,{id,onStage=()=>{},onDone=()=>{}}={}){
  }
  draw();return ()=>{cancelAnimationFrame(frame);u.off()};
 }
-function kase(el,{id,kind,onFirst=()=>{},onDone=()=>{}}={}){
- if(!CASES[id])throw Error('WhyKit: '+id);
- const c=CASES[id](kind),picks=c.parts.map(()=>null);let part=0,tries=0,stage='ask',firstOK=null,split=false;
+function kase(el,{id,kind,data,onFirst=()=>{},onDone=()=>{}}={}){
+ if(!data&&!CASES[id])throw Error('WhyKit: '+id);
+ const c=data||CASES[id](kind),picks=c.parts.map(()=>null);let part=0,tries=0,stage='ask',firstOK=null,split=false;
  const facts=(story=true)=>!story&&!c.table&&!c.pic?'':'<div class="wk-facts">'+(story?'<h2 tabindex="-1">'+esc(c.story)+'</h2>':'')+(c.table?'<table>'+c.table.map((r,i)=>'<tr>'+r.map((x,j)=>i&&j?'<td>'+esc(x)+'</td>':'<th>'+esc(x)+'</th>').join('')+'</tr>').join('')+'</table>':'')+(c.pic?'<div class="wk-pic">'+c.pic+'</div>':'')+'</div>';
  const u=box(el,()=>{
   if(stage==='ask'){const x=c.parts[part];return {cls:'wk-case',html:facts(!split)+'<div class="wk-side"><p class="wk-q"><small>'+(part+1)+'/'+c.parts.length+'</small><b>'+esc(x.q)+'</b></p><div class="wk-opts'+small(x.opts)+'" role="group" aria-label="'+esc(x.q)+'">'+x.opts.map((o,j)=>'<button type="button" data-wk="pick:'+j+'" class="wk-opt'+(picks[part]===j?' wk-chosen':'')+'" aria-pressed="'+(picks[part]===j)+'">'+esc(o)+'</button>').join('')+'</div></div>',
