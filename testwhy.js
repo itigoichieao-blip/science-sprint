@@ -4,6 +4,7 @@
    guess -> moving figure -> say it -> reason -> summary -> a similar question.
    From the next day on, the question itself is solved again without help. Solved on another day = 「克服」, checked again 3 and 7 days later.
    The file is data only. Figures are lists of numbers and short text; nothing in the file is ever run as code or used as HTML.
+   A test may also hold questions in another scene (later). One appears 2 days after the reason of a picked question was seen, at most 2 a day, until it is solved once.
    Kept in state.whyTests (files) and state.whyMarks (picked, seen). */
 window.TestWhy=(()=>{
 const FORMAT='sprint-testwhy',SUBJECT=['japanese','math','science'],ID=/^[A-Za-z0-9_-]{1,40}$/,COLOR=['ink','sub','blue','orange','red','green','purple','yellow'];
@@ -44,6 +45,10 @@ function check(file){
    obj(q.sum,'まとめ');str(q.sum.first,110,'最初に見る所');list(q.sum.eq,1,6,'式').forEach(s=>str(s,80,'式'));str(q.sum.ans,220,'答え');
    if(q.more!==undefined){const m=obj(q.more,'似た問い');str(m.story,330,'似た問いの文');list(m.parts,1,3,'似た問い').forEach(p=>choice(p,'似た問い'));if(m.fig!==undefined)figure(m.fig,1,'似た問いの図');str(m.look,150,'似た問いのヒント');str(m.why,300,'似た問いの理由')}
   });
+  if(t.rest!==undefined)list(t.rest,1,40,'休む日').forEach(d=>/^\d{4}-\d\d-\d\d$/.test(d)||bad('休む日'));
+  if(t.later!==undefined){const seen=new Set();list(t.later,1,30,'場面のちがう問い').forEach((l,j)=>{
+   at='テスト'+(i+1)+'の場面のちがう問い'+(j+1);obj(l,'中身');if(!ID.test(l.id)||seen.has(l.id))bad('番号');seen.add(l.id);list(l.from,1,8,'元の問題').forEach(n=>{if(!nos.has(n))bad('元の問題の番号')});
+   str(l.title,24,'題名');str(l.q,340,'問題文');if(l.fig!==undefined)figure(l.fig,1,'図');str(l.ans,120,'答え');str(l.look,80,'最初に見る所');list(l.steps,1,6,'考える順').forEach(x=>str(x,110,'考える順'));str(l.slip,90,'注意');str(l.say,60,'理由の言葉')})}
  });
  return file;
 }
@@ -87,6 +92,10 @@ const shut=t=>t.from!==undefined&&Date.parse(t.from)>Date.now();
 const REST=[1,3,7],logOf=(t,no)=>{const l=markOf(t,no).log;return Array.isArray(l)?l:[]};
 const solved=l=>{let n=0;for(let i=l.length-1;i>=0&&l[i][1]===1;i--)n++;return n};
 function stateOf(t,no){const m=markOf(t,no),l=logOf(t,no),n=solved(l);if(!m.pick)return '';if(!l.length)return 'new';const next=n>=REST.length?Infinity:offset(l.at(-1)[0],REST[n]);return next<=Date.now()?'due':n?'won':'wait'}
+// The questions in another scene that can be solved now: two a day over all tests, none close to the exam, none on a day the file names as a rest.
+const LATER=2,today=l=>l.length>0&&l.at(-1)[0]>=midnight(Date.now()),seenOn=(t,no)=>markOf(t,no).pick&&logOf(t,no).length?offset(logOf(t,no)[0][0],2):Infinity;
+const laterUsed=()=>tests().reduce((s,t)=>s+(t.later||[]).filter(l=>today(logOf(t,'+'+l.id))).length,0);
+const resting=t=>(t.rest||[]).some(d=>Date.parse(d+'T00:00:00')===midnight(Date.now())),laterOf=t=>lastDays()||resting(t)?[]:(t.later||[]).filter(l=>{const g=logOf(t,'+'+l.id);return !solved(g)&&!today(g)&&l.from.some(no=>seenOn(t,no)<=Date.now())}).slice(0,Math.max(0,LATER-laterUsed()));
 const won=(t,no)=>markOf(t,no).pick===true&&solved(logOf(t,no))>0;
 function put(t,no,change,event){const old=state.whyMarks,now=Date.now(),l=logOf(t,no);state.whyMarks={...box(old),[t.id+'|'+no]:{...markOf(t,no),...change,at:now,...(event===undefined?{}:{log:[...l,[now,event]].slice(-40)})}};if(save())return true;state.whyMarks=old;return false}
 // Two devices: the newer version of a file, the later mark of each question, and every day's result from both.
@@ -108,41 +117,47 @@ function read(file){
 let now=null,run=null,off=null;
 const opened=()=>now&&tests().find(t=>t.id===now&&!shut(t)),picked=t=>t.questions.filter(q=>markOf(t,q.no).pick),of=(t,k)=>t.questions.filter(q=>stateOf(t,q.no)===k);
 // Close to the exam nothing is started for the first time. What was seen before is only checked.
-const left=t=>lastDays()?[]:of(t,'new'),wins=t=>picked(t).filter(q=>won(t,q.no)).length,todo=()=>tests().filter(t=>!shut(t)).reduce((s,t)=>s+left(t).length+of(t,'due').length,0);
+const left=t=>lastDays()?[]:of(t,'new'),wins=t=>picked(t).filter(q=>won(t,q.no)).length,todo=()=>tests().filter(t=>!shut(t)).reduce((s,t)=>s+left(t).length+of(t,'due').length,0)+Math.min(LATER,tests().filter(t=>!shut(t)).reduce((s,t)=>s+laterOf(t).length,0));
 const tile=()=>tests().length?'<button class="tile" data-act="tw:list"><span class="symbol">'+icon('review')+'</span><span><b>テストのなぜ</b><small>まちがえた問題を、解ける問題にする</small></span><span class="count">'+(todo()||'')+'</span></button>':'';
 // For the analysis page: what could not be solved in the test and was solved alone on a later day.
 function report(){const ts=tests().filter(t=>picked(t).length);if(!ts.length)return '';const n=ts.reduce((s,t)=>s+picked(t).length,0),w=ts.reduce((s,t)=>s+wins(t),0);
  return '<section class="panel stack"><h2>解けなかった問題が、解けた</h2><p class="tw-big"><b>'+w+'</b> / '+n+'問</p>'+bar(100*w/n)+ts.map(t=>'<p><b>'+html(t.title)+'</b>　'+(picked(t).filter(q=>won(t,q.no)).map(q=>html(q.no)).join('、')||'これから')+'</p>').join('')+'<small>「なぜ」を見た後、別の日に1人で解けた問題を数えています。</small></section>'}
 function listPage(){
- return back('nav:review','テストのなぜ')+(tests().map(t=>{const p=picked(t).length,l=left(t).length,u=of(t,'due').length,s=shut(t),d=new Date(t.from);
-  return '<button class="tile line" data-act="tw:open:'+html(t.id)+'"'+(s?' disabled':'')+'><span><b>'+html(t.title)+'</b><small>'+(s?'テストの後に開きます（'+(d.getMonth()+1)+'月'+d.getDate()+'日 '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')+'から）':!p?'まちがえた問題をえらぶ':'克服 '+wins(t)+' / '+p+'問'+(l?'・「なぜ」を見る '+l+'問':'')+(u?'・今日の解き直し '+u+'問':''))+'</small></span><span class="arrow">›</span></button>'}).join('')||'<p>まだ、テストが読みこまれていません。</p>');
+ return back('nav:review','テストのなぜ')+(tests().map(t=>{const p=picked(t).length,l=left(t).length,u=of(t,'due').length,x=laterOf(t).length,s=shut(t),d=new Date(t.from);
+  return '<button class="tile line" data-act="tw:open:'+html(t.id)+'"'+(s?' disabled':'')+'><span><b>'+html(t.title)+'</b><small>'+(s?'テストの後に開きます（'+(d.getMonth()+1)+'月'+d.getDate()+'日 '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')+'から）':!p?'まちがえた問題をえらぶ':'克服 '+wins(t)+' / '+p+'問'+(l?'・「なぜ」を見る '+l+'問':'')+(u?'・今日の解き直し '+u+'問':'')+(x?'・場面のちがう問い '+x+'問':''))+'</small></span><span class="arrow">›</span></button>'}).join('')||'<p>まだ、テストが読みこまれていません。</p>');
 }
 const SHOW={new:'なぜ？',due:'解き直し',wait:'また明日',won:'克服'};
 function pickPage(){
- const t=opened();if(!t)return listPage();const p=picked(t),l=left(t),u=of(t,'due');
+ const t=opened();if(!t)return listPage();const p=picked(t),l=left(t),u=of(t,'due'),x=laterOf(t);
  return back('tw:list',t.title)+'<section class="panel stack"><h2>'+(p.length?'克服 '+wins(t)+' / '+p.length+'問':'まちがえた問題は？')+'</h2>'+(p.length?bar(100*wins(t)/p.length):'')+'<div class="tw-nos">'+t.questions.map((q,i)=>{const s=stateOf(t,q.no);return '<button data-act="tw:pick:'+i+'" class="'+(won(t,q.no)?'tw-won':'')+'" aria-pressed="'+Boolean(s)+'"><b>'+html(q.no)+'</b>'+(s?'<small>'+(s==='new'&&lastDays()?'':SHOW[s])+'</small>':'')+'</button>'}).join('')+'</div><small>番号をおすと、えらんだり、はずしたりできます。</small>'+
   (u.length?btn('今日の解き直し（'+u.length+'問）','tw:redo'):'')+(l.length?btn('「なぜ」を見る（'+l.length+'問）','tw:go',u.length?'secondary':'primary'):'')+
+  (x.length?btn('場面のちがう問い（'+x.length+'問）','tw:later',u.length||l.length?'secondary':'primary'):'')+
   (!u.length&&!l.length?btn(!p.length?'問題の番号をおす':'「なぜ」を、もう一度見る','tw:look','secondary',!p.some(q=>logOf(t,q.no).length)):'')+'</section>';
 }
-function go(kind){const t=opened();if(!t)return;const q=(kind==='redo'?of(t,'due'):kind==='go'?left(t):picked(t).filter(q=>logOf(t,q.no).length)).map(q=>q.no);if(!q.length)return;run={t,q,i:0,redo:kind==='redo',step:kind==='redo'?'ask':'why',res:[]};page='whyRun';render()}
-const cur=()=>run.t.questions.find(q=>q.no===run.q[run.i]);
-const sumPanel=()=>{const s=cur().sum;return '<section class="panel tw-sum"><small>最初に見る所</small><p><b>'+html(s.first)+'</b></p><small>考える順</small><ol>'+s.eq.map(x=>'<li>'+html(x)+'</li>').join('')+'</ol><small>答え</small><p class="tw-ans'+([...s.ans].length>70?' tw-long tw-xl':[...s.ans].length>26?' tw-long':'')+'"><b>'+html(s.ans)+'</b></p></section>'};
+function go(kind){const t=opened();if(!t)return;if(kind==='later'){const q=laterOf(t).map(l=>l.id);if(!q.length)return;run={t,q,i:0,later:true,step:'ask',res:[]};page='whyRun';return render()}const q=(kind==='redo'?of(t,'due'):kind==='go'?left(t):picked(t).filter(q=>logOf(t,q.no).length)).map(q=>q.no);if(!q.length)return;run={t,q,i:0,redo:kind==='redo',step:kind==='redo'?'ask':'why',res:[]};page='whyRun';render()}
+const cur=()=>run.later?run.t.later.find(l=>l.id===run.q[run.i]):run.t.questions.find(q=>q.no===run.q[run.i]);
+const sumPanel=(s=cur().sum)=>{return '<section class="panel tw-sum'+(run.later?' tw-dense':'')+(run.later&&s.eq.join('').length+s.ans.length>170?' tw-tight':'')+'"><small>最初に見る所</small><p><b>'+html(s.first)+'</b></p><small>考える順</small><ol>'+s.eq.map(x=>'<li>'+html(x)+'</li>').join('')+'</ol><small>答え</small><p class="tw-ans'+([...s.ans].length>70?' tw-long tw-xl':[...s.ans].length>26?' tw-long':'')+'"><b>'+html(s.ans)+'</b></p></section>'};
 function runPage(){
- const head='<div class="lesson-top">'+btn('✕','tw:close','plain x')+'<span class="lesson-count grow">'+(run.step==='end'?html(run.t.title):html(cur().no)+'　'+({ask:'解き直し',check:'答え合わせ',why:'なぜ？',sum:'まとめ',more:'似た問い'})[run.step])+'</span>'+(run.step==='end'?'':'<span class="lesson-count">'+(run.i+1)+' / '+run.q.length+'</span>')+'</div>';
+ const head='<div class="lesson-top">'+btn('✕','tw:close','plain x')+'<span class="lesson-count grow">'+(run.step==='end'?html(run.t.title):run.later?html(cur().title):html(cur().no)+'　'+({ask:'解き直し',check:'答え合わせ',why:'なぜ？',sum:'まとめ',more:'似た問い'})[run.step])+'</span>'+(run.step==='end'?'':'<span class="lesson-count">'+(run.i+1)+' / '+run.q.length+'</span>')+'</div>';
+ if(run.later&&run.step!=='end'){const l=cur();
+  if(run.step==='ask')return lessonFrame(head,'<section class="panel tw-sum tw-other'+(l.q.length>170||l.fig?' tw-dense':'')+(l.q.length>280?' tw-tight':'')+'"><p class="tw-task">'+html(l.q)+'</p>'+(l.fig?still(l.fig):'')+'</section>',btn('紙で解いた。答えを見る','tw:check'));
+  if(run.step==='check')return lessonFrame(head,sumPanel({first:l.look,eq:l.steps,ans:l.ans}),btn('理由を、声に出して言った','tw:judge'));
+  return lessonFrame(head,'<section class="panel tw-sum"><small>理由の言葉（れい）</small><p><b>'+html(l.say)+'</b></p><small>まちがえやすい所</small><p>'+html(l.slip)+'</p><small>答えが合い、理由も言えたら「できた」です。</small></section>',btn('まだ、あやしい','tw:notyet','secondary')+btn('答えも理由も、できた','tw:won'))}
  if(run.step==='ask')return lessonFrame(head,'<section class="panel tw-sum"><small>1人で、もう一度</small><p class="tw-task'+((cur().task||'').length>170?' tw-long':'')+'">'+html(cur().task||'問題用紙の '+cur().no+' を、もう一度解こう。')+'</p></section>',btn('紙で解いた。答えを見る','tw:check'));
  if(run.step==='check')return lessonFrame(head,sumPanel(),btn('まだ、あやしい','tw:again','secondary')+btn('1人で解けた','tw:won'));
  if(run.step==='sum'){return lessonFrame(head,sumPanel(),btn(hasMore()?'似た問いで、たしかめる':'つぎへ','tw:more'))}
  if(run.step==='end'){const tried=run.res.filter(r=>r.ok!==undefined),miss=tried.filter(r=>!r.ok),w=run.res.filter(r=>r.won).map(r=>html(r.no));
+  if(run.later)return lessonFrame(head,'<section class="panel tw-end"><h2>'+(w.length?'場面がちがっても、解けた':'ちがう場面で、たしかめた')+'</h2>'+(w.length?'<p class="tw-big"><b>'+w.join('、')+'</b></p>':'')+(run.q.length>w.length?'<p>あやしい所は、また明日。</p>':'')+'</section>',btn('おわる','tw:close'));
   return lessonFrame(head,'<section class="panel tw-end">'+(run.redo?(w.length?'<h2>解けなかった '+w.length+'問が、1人で解けた</h2><p class="tw-big"><b>'+w.join('、')+'</b></p>':'<h2>「なぜ」を、もう一度たしかめた</h2>')+(run.q.length>w.length?'<p>あやしい所は、また明日。</p>':''):'<h2>'+run.q.length+'問の「なぜ」を、たしかめた</h2>'+(tried.length?'<p>似た問いを、1回目で <b>'+tried.filter(r=>r.ok).length+' / '+tried.length+'問</b></p>':'')+(miss.length?'<p>もう一度見る所：<b>'+miss.map(r=>html(r.no)).join('、')+'</b></p>':'')+'<p>明日から、1人で解き直せます。別の日に解けたら「克服」です。</p>')+'</section>',(!run.redo&&miss.length?btn('もう一度見る','tw:retry','secondary'):'')+btn('おわる','tw:close'))}
  return lessonFrame(head,'<div id="twHost"></div>','','has-kit');
 }
 // Close to the exam nothing new is asked; the explanation of a test already taken can still be opened.
 const hasMore=()=>Boolean(cur().more)&&!lastDays();
 function step(s){run.step=s;render()}
-function forth(){if(run.i+1<run.q.length){run.i++;run.step=run.redo?'ask':'why'}else run.step='end';render()}
+function forth(){if(run.i+1<run.q.length){run.i++;run.step=run.redo||run.later?'ask':'why'}else run.step='end';render()}
 // Looking again at a question that is already won changes nothing.
 function done(ok){const no=cur().no;won(run.t,no)&&!run.back?0:put(run.t,no,{pick:true,...(ok===undefined?{}:{ok})},0);run.back=false;run.res.push({no,ok});forth()}
-function win(){const no=cur().no;if(!put(run.t,no,{pick:true},1))return render();run.res.push({no,won:true});FX('burst',{x:innerWidth/2,y:innerHeight*.4,combo:3,calm:calm()});forth()}
+function win(){const l=run.later&&cur(),no=l?'+'+l.id:cur().no;if(!put(run.t,no,{pick:true},1))return render();run.res.push({no:l?l.title:no,won:true});FX('burst',{x:innerWidth/2,y:innerHeight*.4,combo:3,calm:calm()});forth()}
 function mount(){off?.();off=null;const h=document.querySelector('#twHost');if(!h||!run)return;
  off=run.step==='more'?KIT.case(h,{id:'test',data:again(cur().more),onDone:r=>done(r.ok)}):KIT.why(h,{id:'test',spec:unit(cur()),onDone:()=>step('sum')});
 }
@@ -151,9 +166,11 @@ function act(a){
  if(what==='list'){page='whyTests'}
  else if(what==='open'){now=arg;page='whyPick'}
  else if(what==='pick'){const t=opened(),q=t?.questions[Number(arg)];if(!q)return;const m=markOf(t,q.no);put(t,q.no,{pick:!m.pick})}
- else if(['go','redo','look'].includes(what))return go(what);
+ else if(['go','redo','look','later'].includes(what))return go(what);
  else if(what==='check'&&run)return step('check');
- else if(what==='won'&&run?.step==='check')return win();
+ else if(what==='judge'&&run?.later)return step('judge');
+ else if(what==='notyet'&&run?.step==='judge'){put(run.t,'+'+cur().id,{pick:true},0);run.res.push({no:cur().title});return forth()}
+ else if(what==='won'&&run&&run.step===(run.later?'judge':'check'))return win();
  else if(what==='again'&&run?.step==='check'){run.back=true;return step('why')}
  else if(what==='more')return hasMore()?step('more'):done();
  else if(what==='retry'){run={t:run.t,redo:false,q:run.res.filter(r=>r.ok===false).map(r=>r.no),i:0,step:'why',res:[]}}

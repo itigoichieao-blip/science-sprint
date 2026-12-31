@@ -1,15 +1,15 @@
 'use strict';
-const CACHE = 'science-sprint-v5.2.1';
+const CACHE = 'science-sprint-v5.3.0';
 const CORE = ["./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./logo.webp", "./fx.js", "./sync.js", "./testwhy.js", "./why-kit.js", "./why-kit.css", "./vendor/pixi.min.js", "./assets/chest-0.webp", "./assets/chest-1.webp", "./assets/chest-2.webp", "./assets/chest-3.webp"];
 const indexURL = () => new URL('./index.html', self.registration.scope).href;
 const expected = {
-  "index.html": "8b40035bb87655c23ae13bf5c43c269ededee824ebb6b8632ab88711a075450a",
+  "index.html": "42c97f771fd5bcd30a08b3f877676502f292975432fb5a1b8ee8dc54eea3a086",
   "manifest.webmanifest": "75ccff3393f6141096820e61a5fed796fb78ed479f05bad515d7b1528658774a",
   "icon-192.png": "e8e54585df4c7ce2e82e93412f248f5a994b48cba806459f32b545087e5d7255",
   "icon-512.png": "91491042639cbec18d21e9084c7687df6644f2e34db38bb664ed02d1da6d5b2a",
   "apple-touch-icon.png": "14ce848193f535d8cdfce82dc6454a832dade9b5e380b4dc5e75086007f40af0",
   "logo.webp": "984f84a38727c09414605de036772b8e6035b93e5f66cefabc7ddfd826759370",
-  "testwhy.js": "bf7fd01a565c4976c66762b93e0dbe20d4f6d031e2b7a9dff6f9c9b8b9863f29",
+  "testwhy.js": "a0dcdb04191ed89b164be6761538602d7579b86c898b204ef8c1618244857b4d",
   "sync.js": "20202dfccd069438a995ff29442acc23f4c64452bff669614759a714fee481b2",
   "fx.js": "d0d68747d4c11b5645cc0305af3d2a9f48fae9249269ef78bd82ff90ec353f22",
   "why-kit.js": "df21f1f5946d16806d7fe19f64a51729ef29ee1dc373f3cf50276f032c5e6298",

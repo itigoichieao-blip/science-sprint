@@ -11,7 +11,9 @@ def Q(no,fig,**k):return {'no':no,'q':'長さ12の棒を、2本に分ける。�
 draw={'type':'draw','w':360,'h':200,'marks':[{'k':'rect','x':20,'y':60,'w':[300,200,100],'h':30,'c':'blue','fill':True},{'k':'line','x1':20,'y1':120,'x2':[320,220,120],'y2':120,'dash':True},{'k':'text','x':170,'y':150,'v':[12,8,4],'post':'cm','bold':True},{'k':'arrow','x1':20,'y1':170,'x2':[20,120,120],'y2':170,'c':'red','on':[0,1,1]},{'k':'dot','x':[20,220,120],'y':75,'r':6,'c':'orange'},{'k':'arc','x':320,'y':40,'r':20,'a0':0,'a1':[90,180,270],'c':'green'},{'k':'poly','pts':[[20,20],[[60,80,100],20],[40,40]],'c':'purple','fill':True,'after':True},{'k':'text','x':200,'y':30,'s':['','半分','ここ'],'c':'red'}]}
 table={'type':'table','rows':[['回','1','2'],['個数',['？','2','2'],['？','？','4']]],'hl':[[],[[1,1]],[[1,2]]]}
 text={'type':'text','parts':[{'s':'空は暗かった。'},{'s':EVIL,'on':[0,1,1]},{'s':'それでも歩いた。','on':[0,0,1],'c':'blue'}]}
-SAMPLE={'format':'sprint-testwhy','v':1,'tests':[{'id':'sample-1','rev':1,'title':'ためしのテスト '+EVIL[:20],'subject':'math','questions':[Q('1(1)',draw),Q('1(2)',table),Q('2',text,q=EVIL),Q('3',draw,sum={'first':'2本の差','eq':['12－4＝8'],'ans':'例　'+'長い答えも、とちゅうで切らずに見る。'*8})]},{'id':'later','rev':1,'title':'まだ開かないテスト','subject':'science','from':'2099-01-02T12:00:00+09:00','questions':[Q('1',draw)]}]}
+draw1={'type':'draw','w':360,'h':200,'marks':[{'k':'poly','pts':[[20,20],[340,20],[180,180]]},{'k':'text','x':180,'y':80,'s':'A'}]}
+LATER=[{'id':'L'+str(i),'from':f,'title':'ちがう場面'+str(i),'q':'長さのちがうリボンが2本あります。'+EVIL+'\n'+'差は何cmですか。'*n,'ans':'8cm','look':'そろえた所','steps':['12－4＝8（cm）']*k,'slip':'たさない。','say':'差は、はみ出した所。',**g} for i,f,n,k,g in [(1,['1(1)','2'],3,2,{'fig':draw1}),(2,['1(2)'],26,5,{}),(3,['2'],3,3,{'fig':{'type':'table','rows':[['A','B'],['12','4']]}}),(4,['3'],1,1,{})]]
+SAMPLE={'format':'sprint-testwhy','v':1,'tests':[{'id':'sample-1','rev':1,'title':'ためしのテスト '+EVIL[:20],'subject':'math','questions':[Q('1(1)',draw),Q('1(2)',table),Q('2',text,q=EVIL),Q('3',draw,sum={'first':'2本の差','eq':['12－4＝8'],'ans':'例　'+'長い答えも、とちゅうで切らずに見る。'*8})],'later':LATER},{'id':'later','rev':1,'title':'まだ開かないテスト','subject':'science','from':'2099-01-02T12:00:00+09:00','questions':[Q('1',draw)]}]}
 SIZES=[(390,760),(390,664),(820,1106),(1106,820),(744,1059)]
 FIT="""()=>{const b=document.querySelector('.wk-body,.lesson-body'),out=[];const over=e=>e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1;
  for(const e of [b,...document.querySelectorAll('.lesson-body,.tw-fig')])if(over(e))out.push('はみ出し '+e.className+' '+e.scrollHeight+'>'+e.clientHeight+' '+e.scrollWidth+'>'+e.clientWidth);
@@ -43,6 +45,7 @@ with sync_playwright() as p:
    wk(t,'next' if i+1<len(m['parts']) else 'check')
   if not right:see('ヒント');wk(t,'again');[t.locator('.wk-case .wk-opt').first.click() or wk(t,'next' if i+1<len(m['parts']) else 'check') for i in range(len(m['parts']))];(t.locator('[data-wk="show"]').count() and wk(t,'show'))
   see('似た理由');wk(t,'end')
+ def other(t,see,ok=True):assert 'undefined' not in t.locator('.lesson-frame,#main').first.inner_text();see('ちがう場面');click(t,'tw:check');see('答え合わせ');click(t,'tw:judge');see('理由の言葉');click(t,'tw:won' if ok else 'tw:notyet')
  if os.getenv('FILE'):
   data=json.load(open(os.environ['FILE']));only=[x for x in os.getenv('ONLY','').split(',') if x];shot=os.getenv('SHOT');bad=0;screens=0
   sizes=[tuple(map(int,s.split('x'))) for s in os.environ['SIZE'].split(',')] if os.getenv('SIZE') else SIZES
@@ -50,16 +53,25 @@ with sync_playwright() as p:
   for w,h in sizes:
    t=device(w,h,bool(os.getenv('DARK')));e=give(t,data);assert not e,e
    for tst in data['tests']:
+    def see(name):
+     global bad,screens
+     t.wait_for_timeout(20);screens+=1;r=t.evaluate(FIT)
+     if r:bad+=1;print(w,h,tst['id'],q['no'],name,r)
+     if shot:k[0]+=1;t.screenshot(path=f"{shot}/{tst['id']}_{i+1:02d}_{k[0]:02d}_{w}.png")
     for i,q in enumerate(tst['questions']):
      if only and q['no'] not in only:continue
      t.evaluate("([id,no])=>{state.whyMarks={[id+'|'+no]:{at:1,pick:true}};save();TestWhy.act('tw:open:'+id);TestWhy.act('tw:go')}",[tst['id'],q['no']]);k=[0]
-     def see(name):
-      global bad,screens
-      t.wait_for_timeout(20);screens+=1;r=t.evaluate(FIT)
-      if r:bad+=1;print(w,h,tst['id'],q['no'],name,r)
-      if shot:k[0]+=1;t.screenshot(path=f"{shot}/{tst['id']}_{i+1:02d}_{k[0]:02d}_{w}.png")
      walk(t,q,see)
      t.evaluate("k=>{state.whyMarks[k].log[0][0]-=2*864e5;save();TestWhy.act('tw:open:'+k.split('|')[0]);TestWhy.act('tw:redo')}",tst['id']+'|'+q['no']);see('解き直し');click(t,'tw:check');see('答え合わせ');click(t,'tw:won')
+    for i,l in enumerate(tst.get('later',[]),len(tst['questions'])):
+     if only and l['id'] not in only:continue
+     q={'no':l['id']};k=[0];t.evaluate("([id,no])=>{state.whyMarks={[id+'|'+no]:{at:1,pick:true,log:[[Date.now()-2*864e5,0]]}};save()}",[tst['id'],l['from'][0]])
+     while True:
+      t.evaluate("id=>{TestWhy.act('tw:open:'+id);TestWhy.act('tw:later')}",tst['id'])
+      if t.locator('.lesson-count').first.inner_text()==l['title']:break
+      # Another one that belongs to the same question comes first: put it away.
+      t.evaluate("([id,l])=>{state.whyMarks[id+'|+'+l]={at:1,pick:true,log:[[1,1]]};save()}",[tst['id'],next(x['id'] for x in tst['later'] if t.locator('.lesson-count').first.inner_text()==x['title'])])
+     other(t,see)
    t.context.close()
   assert not err,err;print('画面',screens,'直す画面',bad);b.close();raise SystemExit(bad>0)
  t=device()
@@ -68,7 +80,7 @@ with sync_playwright() as p:
  def broken(f):
   x=copy.deepcopy(SAMPLE);f(x['tests'][0]['questions'][0],x);m=give(t,x);assert m and '長さ12' not in m,m;assert t.evaluate('!state.whyTests')
  for f in [lambda q,x:q.update(ans=3),lambda q,x:q.update(opts=['4','4','8']),lambda q,x:q['fig']['marks'][0].update(k='constructor'),lambda q,x:q['fig']['marks'][0].update(x='1" onload="x'),lambda q,x:q['fig']['marks'][0].update(w=[1,2]),lambda q,x:q['fig']['marks'][0].update(c='x"y'),lambda q,x:q['fig']['marks'][0].update(lw='9'),
-  lambda q,x:q.update(why=''),lambda q,x:q.pop('sum'),lambda q,x:x.update(v=2),lambda q,x:x['tests'][1].update(id='sample-1'),lambda q,x:x['tests'][0].update({'from':'いつか'}),lambda q,x:q.update(no='1(2)'),lambda q,x:q['more']['parts'][0].update(ans=-1)]:broken(f)
+  lambda q,x:q.update(why=''),lambda q,x:q.pop('sum'),lambda q,x:x.update(v=2),lambda q,x:x['tests'][1].update(id='sample-1'),lambda q,x:x['tests'][0].update({'from':'いつか'}),lambda q,x:q.update(no='1(2)'),lambda q,x:q['more']['parts'][0].update(ans=-1),lambda q,x:x['tests'][0]['later'][0].update({'from':['9']}),lambda q,x:x['tests'][0]['later'][0].update(fig={'type':'draw'}),lambda q,x:x['tests'][0]['later'][1].update(id='L1')]:broken(f)
  assert give(t,SAMPLE)=='' and '答えが入っています' in t.said[-1]
  # The test that is not over stays shut, also for a direct call.
  assert t.locator('[data-act="tw:open:later"]').is_disabled() and '1月2日 12:00' in t.locator('[data-act="tw:open:later"]').inner_text()
@@ -108,6 +120,20 @@ with sync_playwright() as p:
  # Results of one day from two devices are both kept.
  v=device();v.evaluate("r=>install(mergeState(state,cleanRoad(JSON.parse(r))).data)",t.evaluate('JSON.stringify(state)'));act="(e)=>{const m=state.whyMarks['sample-1|2'];m.log.push(e);m.at=Date.now();save();return JSON.stringify(state)}"
  r3=v.evaluate(act,[1,1]);t.evaluate(act,[2,0]);assert t.evaluate("r=>{const d=mergeState(state,cleanRoad(JSON.parse(r))).data,l=d.whyMarks['sample-1|2'].log.map(e=>e[0]);return l.includes(1)&&l.includes(2)&&l.every((x,i)=>!i||x>l[i-1])}",r3)
+ # The same idea in another scene: 2 days after the reason, only for a picked question, two a day, once solved never again.
+ w=device();give(w,SAMPLE);L=lambda:[x.inner_text() for x in w.locator('[data-act="tw:later"]').all()]
+ def see3(name):
+  r=w.evaluate(FIT);assert not r,(name,r)
+ def day(d):w.evaluate("d=>{for(const m of Object.values(state.whyMarks))for(const e of m.log||[])e[0]-=d*864e5;save();TestWhy.act('tw:open:sample-1')}",d)
+ w.evaluate("TestWhy.act('tw:open:sample-1')")
+ for i in (0,1,2):click(w,f'tw:pick:{i}')
+ w.evaluate("()=>{for(const m of Object.values(state.whyMarks))m.log=[[Date.now(),0]];save();TestWhy.act('tw:open:sample-1')}");assert not L();day(1);assert not L();day(1);assert L()==['場面のちがう問い（2問）'],L()
+ click(w,'tw:later');assert w.locator('.tw-ans').count()==0;other(w,see3);other(w,see3,False);e=w.locator('.tw-end').inner_text();assert 'ちがう場面1' in e and 'また明日' in e and 'ちがう場面2' not in e,e;see3('おわり');click(w,'tw:close');assert not L()
+ assert w.evaluate("!window.hacked&&state.attempts.length===0&&state.whyMarks['sample-1|+L1'].log[0][1]===1")
+ day(1);assert L()==['場面のちがう問い（2問）'];click(w,'tw:later');other(w,see3);other(w,see3);assert 'ちがう場面2、ちがう場面3' in w.locator('.tw-end').inner_text();click(w,'tw:close');day(5);assert not L()
+ w.evaluate("()=>{delete state.whyMarks['sample-1|+L1'];save();TestWhy.act('tw:open:sample-1')}");assert len(L())==1
+ q=w.evaluate('state.whyTests["sample-1"]');w.evaluate("()=>{const d=new Date(),k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');state.whyTests['sample-1']={...state.whyTests['sample-1'],rest:[k]};TestWhy.act('tw:open:sample-1')}");assert not L();w.evaluate("q=>{state.whyTests['sample-1']=q;TestWhy.act('tw:open:sample-1')}",q);assert len(L())==1
+ w.evaluate("()=>{const d=new Date(Date.now()+5*864e5);state.exam=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');save();TestWhy.act('tw:open:sample-1')}");assert not L()
  # Close to the exam: the reason can be seen, the new similar question is not asked.
  t.evaluate("()=>{const d=new Date(Date.now()+2*864e5);state.exam=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');save();TestWhy.act('tw:open:sample-1');TestWhy.act('tw:pick:3')}")
  assert t.locator('[data-act="tw:go"]').count()==0 and t.locator('[data-act="tw:redo"]').count()==1;click(t,'tw:redo');click(t,'tw:check');click(t,'tw:again')
@@ -120,4 +146,4 @@ with sync_playwright() as p:
    r=s.evaluate(FIT);assert not r,(w,h,name,r)
   for i in (0,1):walk(s,SAMPLE['tests'][0]['questions'][i],see2)
  assert not err,err;b.close()
-print('PASS テストのなぜ: refused files, no code from a file, shut before its time, only the picked ones, one screen each at 5 sizes, two devices, last days, solved alone on another day, reset')
+print('PASS テストのなぜ: refused files, no code from a file, shut before its time, only the picked ones, one screen each at 5 sizes, another scene two a day, two devices, last days, solved alone on another day, reset')

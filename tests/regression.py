@@ -94,8 +94,8 @@ shutil.copy('logo.webp',root/'logo.webp')
 ev("swRegistration.update().then(()=>true)")
 t.wait_for_function("!swRegistration.installing&&!swRegistration.waiting&&swRegistration.active?.state==='activated'")
 reopen()
-if ev('RELEASE')!='5.2.1':reopen()
-assert ev('RELEASE')=='5.2.1'
+if ev('RELEASE')!='5.3.0':reopen()
+assert ev('RELEASE')=='5.3.0'
 assert ev('state')==dict(old,version=3)
 assert ev('localStorage.getItem(OLD)')==oldraw
 ctx.set_offline(True)
