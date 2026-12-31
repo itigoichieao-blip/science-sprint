@@ -100,7 +100,7 @@ shutil.copy('launch.jpg',root/'launch.jpg')
 ev("swRegistration.update().then(()=>true)")
 t.wait_for_function('!!swRegistration.waiting')
 reopen()
-assert ev('RELEASE')=='4.2.0'
+assert ev('RELEASE')=='4.3.0'
 assert ev('state')==dict(old,version=3)
 assert ev('localStorage.getItem(OLD)')==oldraw
 ctx.set_offline(True)

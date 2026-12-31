@@ -1,3 +1,14 @@
+# Science Sprint v4.3.0 — 2026-12-31 (JST)
+基準：main 9ca36d72c9dbfe7b4d31b26252b562878077b8e1。Linux の Chromium / Playwright、localhost。合成データのみ。
+- merge.py（新規）：両方の記録が残る、同じファイルで増えない、向きを変えても同じ結果、元に戻す、不正なファイルと容量不足の拒否。
+- map.py：図の流れ、理由と表が後に出ること、「ちがう場面の1問」の生成と採点、天気の体験の開始・中断・再開、入試5日前からの扱い。
+- fresh / regression / deep / blind / crystal / seamless / transfer：PASS。
+- 端末内の286問で、v4.2.0→v4.3.0→v4.2.0 の更新と巻き戻しを確認（教材は非公開）。
+- 8単元の図と問題は、作り手以外のAIが答えを見ずに解き直し、全問一致。指摘は反映済み。人の講師による監査ではない。月・てこ・電流の図は、流れの変更後の解き直しをしていない。
+- 未検証：iPhone/iPad実機、Safari、2台の間のファイルの受け渡し、実際の学習効果。
+
+---
+
 # Science Sprint v4.2.0 — 2026-12-31 (JST)
 基準：main edef2de7f5eed62081a3cf1436fee7cde555d7b8。Linux の Chromium / Playwright、localhost。合成データのみ。
 - map.py（新規）：単元の状態の計算、3問の回、中断と再開、入試5日前からの扱い、画面の幅、保存できない時。
