@@ -33,7 +33,7 @@ with sync_playwright() as p:
   c=b.new_context(viewport={'width':w,'height':h},has_touch=True,service_workers='block',timezone_id='Asia/Tokyo');c.route('https://api.github.com/**',hub);t=c.new_page()
   t.on('pageerror',lambda e:err.append(str(e)));t.on('dialog',lambda d:d.accept());opened(t);return t
  def opened(t):
-  t.goto(URL);t.wait_for_function("document.querySelector('#launch').hidden&&base.length===60&&!!window.SprintSync")
+  t.goto(URL);t.wait_for_function("document.querySelector('#launch').hidden&&base.length===260&&!!window.SprintSync")
   t.evaluate("""()=>{window.add=(i,r=2,h=0,x={})=>{const a={id:uid(),cardId:base[i].id,at:Date.now()-h*3600000,mode:'flash',rating:r,correct:r===2,retry:false,answer:'x',seconds:1,...x};state.attempts.push(a);state.attempts.sort((p,q)=>p.at-q.at);schedule(a);save();return a.id};
    Object.defineProperty(navigator,'share',{value:async d=>{window.shared=d.text},configurable:true});window.core=()=>JSON.stringify([state.attempts.map(a=>[a.id,a.stage,a.status,a.due]),state.road||0,state.vault||0,state.custom.map(c=>c.id)])}""")
  click=lambda t,a:t.locator(f'[data-act="{a}"]:visible').first.click()

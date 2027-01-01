@@ -1,9 +1,9 @@
 'use strict';
-const CACHE = 'science-sprint-v5.2.1';
+const CACHE = 'science-sprint-v5.2.2';
 const CORE = ["./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./logo.webp", "./fx.js", "./sync.js", "./testwhy.js", "./why-kit.js", "./why-kit.css", "./vendor/pixi.min.js", "./assets/chest-0.webp", "./assets/chest-1.webp", "./assets/chest-2.webp", "./assets/chest-3.webp"];
 const indexURL = () => new URL('./index.html', self.registration.scope).href;
 const expected = {
-  "index.html": "8b40035bb87655c23ae13bf5c43c269ededee824ebb6b8632ab88711a075450a",
+  "index.html": "a4716814a84a1deb13a56f1dce086f67bfcc146c08ecbdba4286f6a1a5340105",
   "manifest.webmanifest": "75ccff3393f6141096820e61a5fed796fb78ed479f05bad515d7b1528658774a",
   "icon-192.png": "e8e54585df4c7ce2e82e93412f248f5a994b48cba806459f32b545087e5d7255",
   "icon-512.png": "91491042639cbec18d21e9084c7687df6644f2e34db38bb664ed02d1da6d5b2a",
@@ -40,7 +40,7 @@ self.addEventListener('install', event => event.waitUntil((async () => {
 })()));
 // Keep the version before this one for recovery; drop older ones. Learning records are not in these caches.
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
- const keep=[CACHE,'science-sprint-v5.1.0'];
+ const keep=[CACHE,'science-sprint-v5.2.1'];
  for(const k of await caches.keys())if(k.startsWith('science-sprint-')&&!keep.includes(k))await caches.delete(k);
  await self.clients.claim();
 })()));
