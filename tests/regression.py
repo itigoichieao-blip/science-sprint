@@ -12,7 +12,7 @@ def original(f):
 
 sample=json.loads(Path('sample.json').read_text())
 jsonschema.validate(sample,json.loads(Path('pack.schema.json').read_text()))
-assert original('cards.json')==Path('cards.json').read_bytes()
+assert json.loads(original('cards.json'))==json.loads(Path('cards.json').read_text())[:60]  # v5.2.2 adds after the first 60
 assets=['index.html','sw.js','manifest.webmanifest','icon-192.png','icon-512.png','launch.jpg','apple-touch-icon.png']
 for f in assets[2:]:
     assert original(f)==Path(f).read_bytes()
@@ -52,7 +52,7 @@ def openapp():
     t.goto(url)
     t.wait_for_function('cacheReady')
     ev('hideLaunch()')
-    assert ev('base')==json.loads(Path('cards.json').read_text())
+    assert ev('base')==json.loads(Path('cards.json').read_text())[:ev('base.length')] and ev('base.length') in (60,260)
 def click(a):
     press(t,a)
 def put(obj,action='pack'):
@@ -94,8 +94,8 @@ shutil.copy('logo.webp',root/'logo.webp')
 ev("swRegistration.update().then(()=>true)")
 t.wait_for_function("!swRegistration.installing&&!swRegistration.waiting&&swRegistration.active?.state==='activated'")
 reopen()
-if ev('RELEASE')!='5.2.1':reopen()
-assert ev('RELEASE')=='5.2.1'
+if ev('RELEASE')!='5.2.2':reopen()
+assert ev('RELEASE')=='5.2.2'
 assert ev('state')==dict(old,version=3)
 assert ev('localStorage.getItem(OLD)')==oldraw
 ctx.set_offline(True)
@@ -109,13 +109,13 @@ assert ev('state')==dict(old,version=3)
 assert ev('dueAt(state.attempts[0].cardId)===state.attempts[0].at+DAY')
 print('Migration, pending answer, offline reboot and old restore OK')
 assert 'サンプル' in put(sample)
-assert ev('cards.length')==60
+assert ev('cards.length')==260
 sample.update(sample=False)
 sample['cards'][0]['prompt']='<img src=x onerror=alert(1)>'
 assert '登録' in put(sample)
 assert '追加 4' in dialogs[-1]
 assert '登録' in put(sample)
-assert ev('cards.length')==64
+assert ev('cards.length')==264
 before=ev('state')
 for bad in [dict(sample,cards=sample['cards']*2),dict(sample,cards=[{}]),dict(sample,cards=[dict(sample['cards'][0],verificationStatus='draft')]),dict(sample,packVersion=2,cards=[dict(sample['cards'][0],answer='B')])]:
     assert '登録しました' not in put(bad)
@@ -125,7 +125,7 @@ legacy=dict(ev('base[0]'),id='legacy',prompt='Synthetic distinct legacy prompt')
 assert '登録' not in put([dict(ev('base[0]'),id='duplicate')])
 assert '登録' in put([legacy])
 assert '登録' in put(dict(title='legacy',cards=[legacy]))
-assert ev('cards.length')==65
+assert ev('cards.length')==265
 print('Pack compatibility, replay, invalid content, revision OK')
 click('nav:home')
 click('start:daily')

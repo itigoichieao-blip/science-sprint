@@ -59,8 +59,8 @@ with sync_playwright() as p:
   print('Scale',size,result,'wall',round(time.monotonic()-start,2))
   assert not result.get('error') or (not result.get('saved') and result.get('retained')),result
   if result.get('saved'):
-   assert result['cards']==size+60 and result['lookup'] and result['valid'] and result['query']==size
-   snap=ev('localStorage.getItem(KEY)');ctx.set_offline(True);reload();assert ev('localStorage.getItem(KEY)')==snap and ev('cards.length')==size+60
+   assert result['cards']==size+260 and result['lookup'] and result['valid'] and result['query']==size
+   snap=ev('localStorage.getItem(KEY)');ctx.set_offline(True);reload();assert ev('localStorage.getItem(KEY)')==snap and ev('cards.length')==size+260
   ctx.close()
  assert not errors,errors
  b.close()

@@ -60,7 +60,7 @@ def context(width):
     return ctx
 
 def check_count():
-    assert t.evaluate('cards.length')==60+len(pack['cards'])
+    assert t.evaluate('cards.length')==260+len(pack['cards'])
     assert t.evaluate('state.custom.map(c=>c.id)')==[c['cardId'] for c in pack['cards']]
     assert t.evaluate('document.documentElement.scrollWidth<=innerWidth')
 
@@ -88,7 +88,7 @@ with sync_playwright() as p:
         click('nav:settings')
         import_file()
         before=t.evaluate('state')
-        t=change_build('.','5.2.1')
+        t=change_build('.','5.2.2')
         assert t.evaluate('state')==before
         assert len(json.loads(t.evaluate('portablePack(state.packs[0])'))['cards'])==len(pack['cards'])
         click('nav:settings')
@@ -102,7 +102,7 @@ with sync_playwright() as p:
     deploy('.')
     src = context(375)
     t = open_page(src)
-    click('tab:japanese')
+    click('tab:math')
     t.locator('main [data-act="nav:settings"]').first.click()
     assert t.locator('#file').get_attribute('accept') is None
     src.set_offline(True)
@@ -122,7 +122,7 @@ with sync_playwright() as p:
     dest=context(320)
     dest.add_init_script('Object.defineProperty(navigator,"standalone",{value:true})')
     t=open_page(dest)
-    assert t.evaluate('cards.length')==60
+    assert t.evaluate('cards.length')==260
     click('start:daily')
     click('answer:0')
     click('rate:0')

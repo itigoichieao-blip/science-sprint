@@ -57,7 +57,7 @@ with sync_playwright() as p:
     upload(new)
     assert t.evaluate('state.attempts')==before['attempts']
     assert t.evaluate('state.session')==before['session']
-    assert t.evaluate('cards.length')==60+len(new['cards'])
+    assert t.evaluate('cards.length')==260+len(new['cards'])
     assert t.evaluate('deepCards().length')==15
     assert json.loads(t.evaluate('portablePack(state.packs[0])'))['cards']==new['cards']
     for key in ['learningRole','visual']:
@@ -87,7 +87,7 @@ with sync_playwright() as p:
     assert t.evaluate('deepCards().every(c=>attempts(c.id).length===1)')
     assert t.evaluate('deepCards().filter(c=>attempts(c.id).at(-1).independent).length')<=5
     t.close();openapp()
-    assert t.evaluate('(n)=>cards.length===n&&deepCards().every(c=>attempts(c.id).length===1)',arg=60+len(new['cards']))
+    assert t.evaluate('(n)=>cards.length===n&&deepCards().every(c=>attempts(c.id).length===1)',arg=260+len(new['cards']))
     click('nav:review'); assert t.get_by_text('知識・理解・応用の記録').count()==1
     t.locator('.deep details summary').click();assert t.locator('.concept').count()==5
     # v4.1.4: automatic lessons wait 12 hours from display, so midnight alone is not enough.

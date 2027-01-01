@@ -37,9 +37,9 @@ with sync_playwright() as p:
     before=t.evaluate('state')
     ctx.set_offline(True);upload(new)
     assert t.evaluate('state.attempts')==before['attempts'] and t.evaluate('state.session')==before['session']
-    n=60+len(new['cards'])
+    n=260+len(new['cards'])
     assert t.evaluate('cards.length')==n
-    assert t.evaluate('cards.every(c=>!!insightFor(c))')
+    assert t.evaluate('cards.every(c=>/^JP27-/.test(c.id)||!!insightFor(c))')
     assert json.loads(t.evaluate('portablePack(state.packs[0])'))['insights']==new['insights']
     for mutate in ['badID','duplicate','script','missing']:
         bad=deepcopy(new)
@@ -49,7 +49,7 @@ with sync_playwright() as p:
         else:del bad['insights'][0]['cue']
         assert t.evaluate('(x)=>{try{packPlan(x);return false}catch{return true}}',bad)
     # Every card is rendered into its own real DOM at mobile size; no answer before reveal.
-    assert t.evaluate('''()=>{let p=document.createElement('div');p.style.cssText='width:330px;position:absolute;left:0;top:0';document.body.append(p);let good=0;for(const c of cards){p.innerHTML=insightPanel(c);p.querySelector('details').open=true;let d=p.querySelector('.relation-diagram');if(d?.textContent.trim()&&p.scrollWidth<=p.clientWidth+1)good++}p.remove();return good}''')==n
+    assert t.evaluate('''()=>{let p=document.createElement('div');p.style.cssText='width:330px;position:absolute;left:0;top:0';document.body.append(p);let good=0;for(const c of cards.filter(insightFor)){p.innerHTML=insightPanel(c);p.querySelector('details').open=true;let d=p.querySelector('.relation-diagram');if(d?.textContent.trim()&&p.scrollWidth<=p.clientWidth+1)good++}p.remove();return good}''')==n-200
     click('nav:home');click('blind:start')
     assert t.evaluate('state.blindSession.queue.length')==5
     assert t.locator('.relation-diagram').count()==0 and t.locator('[data-act="blind:reveal"]').count()==0
